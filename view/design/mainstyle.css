@@ -1,0 +1,83 @@
+/* 1. Configuration de la page entière */
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%; /* Indispensable pour le plein écran */
+    background-color: #ffffff;
+    font-family: sans-serif;
+}
+
+/* 2. Le conteneur principal qui prend tout l'écran */
+.container {
+    /* Force le conteneur à prendre 100% de la hauteur de l'écran */
+    height: 100vh; 
+    width: 100%;
+    
+    /* Utilise Flexbox pour espacer les éléments (Haut - Milieu - Bas) */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; /* Écarte les éléments au maximum */
+    align-items: center; /* Centre tout horizontalement */
+    
+    padding: 40px 20px; /* Ajoute de l'espace sur les bords */
+    box-sizing: border-box; /* Empêche le padding de casser la largeur */
+}
+
+/* 3. Le Titre */
+.title {
+    font-size: 40px;
+    font-weight: 800;
+    color: #1A202C;
+    margin-top: 20px;
+    text-align: center;
+}
+
+/* 4. L'Avatar (Cercle vert) */
+.avatar {
+    /* Création du cercle */
+    width: 180px;
+    height: 180px;
+    background-color: #DDEBE6; /* Le fond vert pâle */
+    border-radius: 50%; /* Rend le carré parfaitement rond */
+    
+    /* Centre l'image dans le cercle */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.avatar img {
+    width: 80px; /* Taille du bonhomme */
+    height: auto;
+}
+
+/* 5. Le bloc des boutons */
+.button {
+    width: 100%;
+    /* CRUCIAL : Pour empiler les boutons l'un sur l'autre */
+    display: flex;
+    flex-direction: column; 
+    gap: 15px; /* Espace entre les deux boutons */
+    margin-bottom: 20px;
+}
+
+/* 6. Style des boutons individuels */
+.btn {
+    margin-top: 10px;
+    width: 100%;
+    padding: 15px;
+    background-color: #6C5CE7;
+    color: white;
+    
+    /* MODIFICATIONS ICI */
+    border: 0 !important; /* Force la suppression de la bordure grise/noire */
+    outline: none; /* Enlève le contour bleu/noir au clic */
+    box-shadow: none; /* Par sécurité, enlève les ombres éventuelles */
+    
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}

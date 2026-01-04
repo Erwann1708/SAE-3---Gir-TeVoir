@@ -1,0 +1,282 @@
+/* --- Reset et Police --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    /* On force une police sans empattement pour éviter l'effet "bizarre" */
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background-color: #f0f2f5;
+    color: #2c3e50;
+    padding-top: 80px; /* Espace pour le header fixe */
+}
+
+/* --- Fil d'Ariane --- */
+.breadcrumb {
+    padding: 10px 20px;
+    font-size: 0.9rem;
+}
+
+.breadcrumb a {
+    color: #6c5ce7;
+    text-decoration: none;
+}
+
+.breadcrumb .separator {
+    margin: 0 5px;
+    color: #95a5a6;
+}
+
+/* --- Sélecteur de période --- */
+.period-selector {
+    padding: 0 15px;
+    margin-bottom: 20px;
+}
+
+.nav-bar {
+    background: #bdc3c7;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 15px;
+    border-radius: 8px;
+}
+
+.arrow {
+    background: none;
+    border: none;
+    font-size: 1.2rem;
+    cursor: pointer;
+    color: #2c3e50;
+}
+
+/* --- Cercle du Solde --- */
+.circle-container {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 25px;
+}
+
+.balance-circle {
+    width: 160px;
+    height: 160px;
+    background: white;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.balance-circle .amount {
+    font-size: 2rem;
+    font-weight: bold;
+    color: #000;
+}
+
+.balance-circle .label {
+    font-size: 1rem;
+    color: #7f8c8d;
+}
+
+/* --- Boutons Action (Violets) --- */
+.budget-actions {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.btn-budget {
+    background-color: #6c5ce7;
+    color: white;
+    border: none;
+    border-radius: 25px;
+    padding: 10px 20px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    font-size: 1rem;
+    box-shadow: 0 4px 0px #5a4bcf;
+}
+
+/* --- Liste des catégories --- */
+.category-card {
+    background: white;
+    margin: 0 15px 25px;
+    border-radius: 12px;
+    border: 1px solid #dcdde1;
+    overflow: hidden;
+}
+
+.item {
+    display: flex;
+    align-items: center;
+    padding: 15px;
+    border-bottom: 1px solid #f1f2f6;
+}
+
+.item:last-child { border-bottom: none; }
+
+.item-name {
+    flex-grow: 1;
+    font-weight: 500;
+}
+
+.price {
+    font-weight: bold;
+    font-size: 1.1rem;
+}
+
+.icon-box {
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
+    margin-right: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+}
+
+/* Couleurs des icônes */
+.yellow { background: #f1c40f; }
+.blue { background: #3498db; }
+.green { background: #2ecc71; }
+.orange { background: #e67e22; }
+.grey { background: #95a5a6; }
+
+/* --- Historique --- */
+.history-container {
+    margin: 0 15px 40px;
+    border: 2px solid #6c5ce7;
+    border-radius: 12px 12px 0 0;
+    background: #fdfbff;
+}
+
+.history-header {
+    background: #6c5ce7;
+    color: white;
+    padding: 12px 15px;
+    display: flex;
+    justify-content: space-between;
+    font-weight: bold;
+}
+
+.empty-text {
+    padding: 30px;
+    text-align: center;
+    color: #95a5a6;
+    font-style: italic;
+}
+
+/* --- Styles de la Modale (Pop-up) --- */
+.modal {
+    display: none; /* Masqué par défaut */
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.6);
+    z-index: 10000;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-content {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    width: 85%;
+    max-width: 400px;
+}
+
+.modal-content h3 { margin-bottom: 20px; color: #6c5ce7; }
+
+.form-group { margin-bottom: 15px; text-align: left; }
+
+.form-group label { display: block; font-weight: bold; margin-bottom: 5px; }
+
+.form-group input, .form-group select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-family: inherit;
+}
+
+.modal-btns {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.btn-valider { flex: 1; background: #27ae60; color: white; border: none; padding: 12px; border-radius: 8px; font-weight: bold; cursor: pointer; }
+.btn-annuler { flex: 1; background: #e74c3c; color: white; border: none; padding: 12px; border-radius: 8px; font-weight: bold; cursor: pointer; }
+
+/* --- Sélecteur de date --- */
+
+/* --- Sélecteur de date (Onglets + Barre) --- */
+
+.filter-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.tab-btn {
+    background: #bdc3c7;
+    border: none;
+    padding: 5px 15px;
+    border-radius: 15px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    color: #2c3e50;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.tab-btn.active {
+    background: #6c5ce7;
+    color: white;
+}
+
+/* Zone de texte de la date */
+.date-display-box {
+    position: relative;
+    flex-grow: 1;
+    text-align: center;
+    font-weight: bold;
+    padding: 5px 0;
+    cursor: default; /* Pas de main par défaut */
+}
+
+/* Style spécifique quand on est en mode "Jour" (ajouté par JS) */
+.date-display-box.clickable {
+    cursor: pointer;
+    text-decoration: underline dotted #6c5ce7;
+}
+
+/* L'input calendrier caché */
+.calendar-hidden {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0; /* On ne le voit pas */
+    cursor: pointer;
+    display: none; /* Désactivé totalement en mode Mois/Année */
+    pointer-events: none;
+}
+
+/* On active l'input SEULEMENT quand la box est en mode clickable */
+.date-display-box.clickable .calendar-hidden {
+    display: block;
+    pointer-events: auto;
+}

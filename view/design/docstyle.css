@@ -1,0 +1,72 @@
+body {
+    background-color: #f0f2f5;
+    font-family: 'Segoe UI', sans-serif;
+    padding-top: 70px;
+}
+
+/* Fil d'Ariane */
+.breadcrumb { padding: 10px 20px; font-size: 0.85rem; color: #7f8c8d; }
+.breadcrumb a { color: #6c5ce7; text-decoration: none; font-weight: bold; }
+
+/* Carte Intro */
+.intro-card-doc {
+    background: #ecf0f1;
+    margin: 10px 15px 20px;
+    padding: 15px;
+    border-radius: 12px;
+    border: 1px solid #bdc3c7;
+}
+.intro-flex { display: flex; align-items: center; justify-content: space-between; }
+.intro-icon { width: 60px; }
+
+/* Cartes Documents/Dossiers */
+.doc-card {
+    background: white;
+    margin: 10px 15px;
+    padding: 15px;
+    border-radius: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.file-item { align-items: flex-start; }
+.file-info { display: flex; flex-direction: column; }
+.file-info small { color: #7f8c8d; font-size: 0.75rem; }
+
+.doc-label { font-weight: bold; font-size: 1.1rem; }
+
+/* Boutons */
+.doc-btns { display: flex; gap: 8px; }
+.doc-btns.vertical { flex-direction: column; width: 120px; }
+
+.btn-doc {
+    border: none;
+    padding: 8px 12px;
+    border-radius: 15px;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    font-size: 0.9rem;
+}
+
+.btn-doc.purple { background: #6c5ce7; }
+.btn-doc.red { background: #e74c3c; }
+.btn-doc.small { padding: 5px 10px; font-size: 0.8rem; }
+
+/* Retour et Titre Dossier */
+.btn-retour-doc {
+    background: #6c5ce7;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 15px;
+    margin: 10px 15px;
+    cursor: pointer;
+}
+.folder-title { text-align: center; color: #2c3e50; font-size: 1.2rem; margin-bottom: 20px; }

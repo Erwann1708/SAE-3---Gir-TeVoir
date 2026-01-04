@@ -1,0 +1,94 @@
+body {
+    background-color: #f0f2f5;
+    font-family: 'Segoe UI', sans-serif;
+    padding-top: 70px;
+}
+
+.breadcrumb { padding: 10px 20px; font-size: 0.9rem; color: #7f8c8d; }
+.breadcrumb a { color: #6c5ce7; text-decoration: none; }
+
+/* --- Carte Intro --- */
+.intro-card {
+    background: #ecf0f1;
+    margin: 15px;
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid #bdc3c7;
+}
+.intro-content { display: flex; align-items: center; justify-content: space-between; }
+.intro-img { width: 80px; opacity: 0.7; }
+
+/* --- Liste des aides --- */
+.aide-item {
+    background: white;
+    margin: 10px 15px;
+    padding: 15px;
+    border-radius: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+.aide-title { font-weight: bold; margin-bottom: 5px; }
+.status { font-weight: bold; }
+.status.orange { color: #e67e22; }
+.status.green { color: #27ae60; }
+.status.red { color: #e74c3c; }
+
+.btn-ouvrir {
+    background: #6c5ce7;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 15px;
+    cursor: pointer;
+}
+
+/* --- Détail de l'aide --- */
+.btn-revenir {
+    background: #6c5ce7;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 20px;
+    margin: 15px;
+    cursor: pointer;
+}
+
+.detail-header {
+    background: #7f8c8d;
+    color: white;
+    text-align: center;
+    padding: 12px;
+    margin: 0 15px;
+    font-weight: bold;
+}
+
+.detail-card {
+    background: white;
+    margin: 0 15px 15px 15px;
+    padding: 20px;
+    border: 1px solid #bdc3c7;
+}
+
+.action-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 15px;
+}
+
+.btn-action {
+    border: none;
+    padding: 12px;
+    border-radius: 20px;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+.btn-action.red { background: #e74c3c; }
+.btn-action.purple { background: #6c5ce7; }
+
+/* Placeholder visuel pour la maquette */
+.line { height: 10px; background: #bdc3c7; margin: 10px 0; border-radius: 5px; width: 100%; }
+.line.short { width: 60%; }

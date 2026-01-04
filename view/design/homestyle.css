@@ -1,0 +1,130 @@
+/* --- Base --- */
+html, body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    /* Couleur de fond grise qui entoure les cartes */
+    background-color: #ffffff; 
+    color: #2c3e50;
+    overflow-x: hidden;
+    padding-top: 20px; 
+}
+
+/* --- Cartes (Sections) --- */
+.card {
+    background: white;
+    border-radius: 10px;
+    border: 3px solid #dcdde1;
+    overflow: hidden;
+    padding: 15px;
+    /* C'est cette marge qui crée l'espace gris entre les blocs */
+    margin: 0 15px 25px 15px; 
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.card-title {
+    font-size: 1rem;
+    font-weight: bold;
+    background: #ecf0f1;
+    /* On force le titre à coller aux bords de la carte */
+    margin: -15px -15px 15px -15px;
+    padding: 12px 15px;
+    border-bottom: 1px solid #bdc3c7;
+    color: #34495e;
+}
+
+/* --- Section Simulateur --- */
+.card-body {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 15px;
+}
+
+.card-body p {
+    font-weight: 600;
+    font-size: 1.1rem;
+    margin: 0;
+    flex: 1;
+    line-height: 1.3;
+}
+
+.card-icon {
+    width: 65px;
+    height: auto;
+    margin-left: 10px;
+}
+
+.btn.secondary {
+    background-color: #6c5ce7;
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 25px;
+    width: 100%;
+    font-weight: bold;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+/* --- Section Alertes --- */
+.alert-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.alert-list li {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    font-size: 0.95rem;
+    border-bottom: 1px solid #f1f2f6;
+}
+
+.alert-list li:last-child {
+    border-bottom: none;
+}
+
+.date.red {
+    color: #e74c3c;
+    font-weight: bold;
+}
+
+/* --- Section Profil --- */
+.profile-main {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.profile-pic {
+    width: 80px;
+    height: 80px;
+    background: #f0f2f5;
+    border-radius: 50%;
+    margin: 0 auto 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #6c5ce7;
+}
+
+.profile-pic img {
+    width: 50px;
+}
+
+.profile-name {
+    font-size: 1.1rem;
+    font-weight: bold;
+    margin: 0;
+}
+
+.profile-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #34495e;
+    border-top: 1px solid #f1f2f6;
+    padding-top: 15px;
+}

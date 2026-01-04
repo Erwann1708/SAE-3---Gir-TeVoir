@@ -1,0 +1,162 @@
+/* --- Base --- */
+body {
+    background-color: #f0f2f5;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding-top: 70px;
+}
+
+/* --- Fil d'Ariane --- */
+.breadcrumb { padding: 10px 20px; font-size: 0.85rem; color: #7f8c8d; }
+.breadcrumb a { color: #6c5ce7; text-decoration: none; font-weight: bold; }
+.breadcrumb .separator { margin: 0 5px; }
+
+/* --- Header Profil --- */
+.profile-header {
+    text-align: center;
+    margin: 20px 0 30px;
+}
+.avatar-large {
+    width: 110px;
+    height: 110px;
+    background: #dff9fb;
+    border-radius: 50%;
+    margin: 0 auto 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #6c5ce7;
+}
+.avatar-large img { width: 70px; }
+.user-name { font-size: 1.3rem; font-weight: bold; color: #2c3e50; }
+.edit-icon { font-size: 1rem; cursor: pointer; margin-left: 5px; }
+
+/* --- Accordéons --- */
+.accordion {
+    margin: 0 15px 15px;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+.accordion-header {
+    padding: 15px;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+}
+.header-left { display: flex; align-items: center; gap: 10px; }
+.header-icon { width: 24px; filter: brightness(0) invert(1); }
+.header-icon-plus { font-size: 1.4rem; }
+.header-title { font-weight: bold; font-size: 1rem; }
+
+.accordion-header.purple { background: #6c5ce7; }
+.accordion-header.purple-light { background: #8e82ee; }
+
+.accordion-content {
+    background: white;
+    display: none;
+}
+.accordion-content.open { display: block; }
+
+/* --- Membres Famille --- */
+.member-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 15px;
+    border-bottom: 1px solid #f1f2f6;
+}
+.member-info { display: flex; flex-direction: column; }
+.member-info .name { font-weight: bold; font-size: 0.95rem; }
+.member-info small { color: #7f8c8d; font-size: 0.8rem; }
+
+.btn-delete {
+    background: #e74c3c;
+    color: white;
+    border: none;
+    padding: 6px 15px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+/* --- Ajouter Membre --- */
+.add-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    border-bottom: 1px solid #f1f2f6;
+    font-weight: 500;
+}
+.btn-add-member {
+    background: #6c5ce7;
+    color: white;
+    border: none;
+    padding: 6px 15px;
+    border-radius: 20px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* --- Déconnexion --- */
+.logout-container {
+    padding: 0 15px;
+    margin-top: 30px;
+    margin-bottom: 40px;
+}
+.btn-logout {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    background-color: #6c5ce7;
+    color: white;
+    text-decoration: none;
+    padding: 15px;
+    border-radius: 10px;
+    font-weight: bold;
+    font-size: 1.1rem;
+    border: none;
+    width: 100%;
+    box-sizing: border-box;
+}
+.logout-svg { width: 24px; height: 24px; }
+
+/* --- Modale --- */
+.modal {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.5);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+}
+.modal-card {
+    background: #e8eaf6;
+    padding: 25px;
+    border-radius: 12px;
+    width: 85%;
+    max-width: 350px;
+    border: 2px solid #6c5ce7;
+    text-align: center;
+}
+.modal-card input {
+    width: 100%;
+    padding: 10px;
+    margin: 20px 0;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    box-sizing: border-box;
+}
+.modal-footer { display: flex; justify-content: space-between; gap: 10px; }
+.btn-cancel { background: #e74c3c; flex: 1; color: white; border: none; padding: 10px; border-radius: 8px; font-weight: bold; cursor: pointer; }
+.btn-send { background: #6c5ce7; flex: 1; color: white; border: none; padding: 10px; border-radius: 8px; font-weight: bold; cursor: pointer; }
+

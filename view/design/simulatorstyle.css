@@ -1,0 +1,140 @@
+/* --- Base --- */
+html, body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background-color: #f0f2f5;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* --- Header Violet --- */
+.main-header {
+    background-color: #6c5ce7;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 15px;
+    position: relative;
+    z-index: 3000;
+}
+
+.header-logo {
+    color: white;
+    font-size: 1.2rem;
+    font-weight: bold;
+    margin: 0;
+}
+
+.user-badge img {
+    width: 35px;
+    height: 35px;
+    background: white;
+    border-radius: 50%;
+}
+
+.menu-burger {
+    background: none;
+    border: none;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    cursor: pointer;
+}
+
+.menu-burger span {
+    width: 25px;
+    height: 3px;
+    background: white;
+    border-radius: 2px;
+}
+
+/* --- Zone Grise du Simulateur --- */
+.content-area {
+    padding: 15px;
+    height: calc(100vh - 60px);
+    box-sizing: border-box;
+}
+
+.simulator-box {
+    background-color: #cfd8dc; /* Gris bleuté de la maquette */
+    border-radius: 10px;
+    height: 100%;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+}
+
+.breadcrumb {
+    font-size: 0.85rem;
+    font-weight: bold;
+    color: #455a64;
+    margin: 0 0 40px 0;
+}
+
+.welcome-section {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.main-question {
+    font-size: 1.8rem;
+    color: #263238;
+    margin-bottom: 50px;
+    line-height: 1.2;
+    font-weight: 600;
+}
+
+/* --- Boutons --- */
+.actions {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    align-items: center;
+}
+
+.btn {
+    text-decoration: none;
+    width: 90%;
+    max-width: 300px;
+    padding: 14px;
+    border-radius: 25px;
+    font-weight: bold;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s;
+}
+
+.btn-start {
+    background-color: #6c5ce7;
+    color: white;
+    box-shadow: 0 4px 10px rgba(108, 92, 231, 0.3);
+}
+
+.btn-cancel {
+    background-color: #e57373; /* Rouge corail */
+    color: white;
+    box-shadow: 0 4px 10px rgba(229, 115, 115, 0.3);
+}
+
+.icon-close {
+    background: white;
+    color: #e57373;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 10px;
+    font-size: 0.7rem;
+}

@@ -1,0 +1,123 @@
+/* 1. Reset et base de la page */
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    font-family: 'Segoe UI', sans-serif;
+    background-color: #ffffff;
+    overflow: hidden; /* Empêche le défilement pour garder l'aspect App */
+}
+
+/* 2. Conteneur principal */
+.container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    height: 100vh; /* Prend toute la hauteur de l'écran */
+    padding: 40px 30px;
+    box-sizing: border-box;
+}
+
+/* 3. Titre et Sous-titre */
+.title {
+    font-size: 3.2rem;
+    color: #2c3e50;
+    margin-top: 20px;
+    margin-bottom: 50px;
+    font-weight: bold;
+    text-align: center;
+}
+
+.subtitle {
+    font-size: 1.5rem;
+    color: #2c3e50;
+    margin-bottom: 40px;
+    font-weight: 600;
+}
+
+/* 4. Formulaire flexible */
+.form {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 400px;
+    flex-grow: 1; /* Permet au formulaire d'occuper tout l'espace restant */
+}
+
+/* 5. Champs de saisie */
+.input-group {
+    display: flex;
+    align-items: center;
+    border: 1.5px solid #ced4da;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    padding: 12px 15px;
+}
+
+.input-group .icon {
+    margin-right: 12px;
+    font-size: 1.2rem;
+    color: #555;
+    /* Rendre grisé */
+    filter: grayscale(100%);
+    opacity: 0.4;
+    display: flex;
+    align-items: center;
+}
+
+.input-group input {
+    border: none;
+    outline: none;
+    width: 100%;
+    font-size: 1.1rem;
+}
+
+/* 6. Checkbox "Se rappeler" */
+.remember-me {
+    display: flex;
+    align-items: center;
+    font-size: 1rem;
+    margin-top: 5px;
+    margin-bottom: 60px; /* Espace important pour descendre le bouton */
+    color: #2c3e50;
+}
+
+.remember-me input {
+    margin-right: 10px;
+    width: 18px;
+    height: 18px;
+}
+
+/* 7. Bouton de connexion */
+.btn-primary {
+    background-color: #6c5ce7;
+    color: white;
+    border: none;
+    width: 100%;
+    padding: 16px;
+    border-radius: 10px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 6px rgba(108, 92, 231, 0.2);
+}
+
+/* 8. Pied de page (Pas de compte ? S'inscrire) */
+.footer-text {
+    margin-top: auto; /* Pousse l'élément tout en bas du formulaire */
+    margin-bottom: 20px;
+    text-align: center;
+    font-size: 1rem;
+    color: #2c3e50;
+}
+
+.footer-text a {
+    color: #2c3e50;
+    text-decoration: none;
+}
+
+.footer-text a:hover {
+    text-decoration: underline;
+}
