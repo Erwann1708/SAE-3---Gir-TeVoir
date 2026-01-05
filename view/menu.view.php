@@ -1,5 +1,7 @@
 <style>
-/* --- 1. Header de Base (Mobile) --- */
+/* =========================================
+   1. HEADER MOBILE (Fixe & Violet)
+   ========================================= */
 .main-header {
     background-color: #6c5ce7;
     height: 60px;
@@ -11,11 +13,10 @@
     top: 0;
     left: 0;
     width: 100%;
-    z-index: 5000;
+    z-index: 10000 !important; 
     box-sizing: border-box;
 }
 
-/* Titre mobile (centré par défaut) */
 .header-logo {
     position: absolute;
     left: 50%;
@@ -26,6 +27,7 @@
     margin: 0;
     text-decoration: none;
     white-space: nowrap;
+    z-index: 10001;
 }
 
 .user-badge img {
@@ -43,6 +45,7 @@
     flex-direction: column;
     gap: 5px;
     cursor: pointer;
+    z-index: 10001;
 }
 
 .menu-burger span {
@@ -53,7 +56,7 @@
     border-radius: 2px;
 }
 
-/* --- 2. Navigation Mobile (Drawer) --- */
+/* Side-nav Mobile */
 .side-nav {
     position: fixed;
     top: 0;
@@ -61,7 +64,7 @@
     width: 100%;
     height: 100%;
     background-color: rgba(0, 0, 0, 0.4); 
-    z-index: 4000;
+    z-index: 9000; 
     transition: right 0.3s ease-in-out;
 }
 
@@ -73,7 +76,8 @@
     width: 80%;
     height: 100%;
     background-color: #6c5ce7;
-    padding: 70px 0 20px 0; 
+    margin-top: 60px; 
+    padding: 10px 0 100px 0;
     display: flex;
     flex-direction: column;
 }
@@ -83,27 +87,28 @@
     align-items: center;
     color: white !important;
     text-decoration: none !important;
-    padding: 15px 25px;
+    padding: 18px 25px;
     border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
-.nav-icon { margin-right: 15px; }
+.nav-icon { width: 30px; margin-right: 15px; text-align: center; }
 
-/* --- 3. VERSION PC (Tout aligné à gauche + Animations) --- */
+/* =========================================
+   2. VERSION PC (Animations sans conflits)
+   ========================================= */
 @media (min-width: 1024px) {
     .main-header {
-        height: 80px;
-        justify-content: flex-start; /* Aligne tout le contenu à gauche */
+        height: 65px;
+        justify-content: flex-start;
         padding: 0 30px;
     }
 
-    /* Le titre n'est plus au milieu mais suit l'avatar */
     .header-logo {
-        position: static; /* Retire le centrage absolu */
+        position: static; 
         transform: none;
-        margin-left: 20px; /* Espace après l'avatar */
-        font-size: 1.6rem;
-        margin-right: 40px; /* Espace avant les icônes */
+        margin-left: 20px; 
+        font-size: 1.5rem;
+        margin-right: 30px; 
     }
 
     .menu-burger { display: none; }
@@ -121,6 +126,7 @@
         flex-direction: row;
         background: none;
         width: auto;
+        margin-top: 0;
         padding: 0;
     }
 
@@ -128,36 +134,36 @@
         flex-direction: column;
         justify-content: center;
         border: none;
-        height: 80px;
+        height: 65px;
         padding: 0 15px;
         font-size: 0.8rem;
-        gap: 5px;
+        gap: 2px; /* Réduit pour laisser de la place au trait */
         min-width: 90px;
-        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); /* Animation fluide */
         position: relative;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     }
 
     .nav-icon {
         margin-right: 0;
-        font-size: 1.5rem;
+        font-size: 1.4rem;
         transition: transform 0.3s ease;
     }
 
     /* --- ANIMATIONS AU SURVOL --- */
     .nav-item:hover {
         background-color: rgba(255, 255, 255, 0.15);
-        transform: translateY(-3px); /* Petit saut vers le haut */
+        transform: translateY(-3px);
     }
 
     .nav-item:hover .nav-icon {
-        transform: scale(1.2); /* Zoom sur l'icône */
+        transform: scale(1.1);
     }
 
-    /* Soulignement animé */
+    /* Trait de soulignement (Ajusté pour éviter le conflit) */
     .nav-item::after {
         content: '';
         position: absolute;
-        bottom: 10px;
+        bottom: 2px; /* Descendu au maximum pour ne pas toucher le texte */
         left: 50%;
         width: 0;
         height: 2px;
@@ -167,10 +173,10 @@
     }
 
     .nav-item:hover::after {
-        width: 60%;
+        width: 70%;
     }
 
-    /* État actif (Page actuelle) */
+    /* État actif */
     .nav-item.active {
         background-color: rgba(255, 255, 255, 0.25);
         font-weight: bold;
@@ -178,19 +184,17 @@
 }
 
 body { padding-top: 60px; }
-@media (min-width: 1024px) { body { padding-top: 80px; } }
+@media (min-width: 1024px) { body { padding-top: 65px; } }
 </style>
 
 <header class="main-header">
-  <a href="/SAE_3.01/controler/account.ctrl.php" class="user-link">
-    <div class="user-badge">
+  <div class="user-badge">
+    <a href="/SAE_3.01/controler/account.ctrl.php">
       <img src="https://cdn-icons-png.flaticon.com/512/1144/1144760.png" alt="User">
-    </div>
-  </a>
+    </a>
+  </div>
 
-  <h1 class="header-logo">
-      <?php echo $pageTitle ?? 'GIR & te voir'; ?>
-  </h1>
+  <h1 class="header-logo"><?php echo $pageTitle ?? 'GIR & te voir'; ?></h1>
 
   <div class="menu-burger" id="burgerBtn">
     <span></span><span></span><span></span>
@@ -199,7 +203,6 @@ body { padding-top: 60px; }
   <nav id="sideMenu" class="side-nav">
     <div class="side-nav-content">
       <?php $current = basename($_SERVER['PHP_SELF']); ?>
-      
       <a href="/SAE_3.01/controler/home.ctrl.php" class="nav-item <?= ($current == 'home.view.php') ? 'active' : '' ?>">
           <span class="nav-icon">🏠</span> <span>Accueil</span>
       </a>

@@ -6,11 +6,10 @@
 }
 
 body {
-    /* On force une police sans empattement pour éviter l'effet "bizarre" */
     font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
     background-color: #f0f2f5;
     color: #2c3e50;
-    padding-top: 80px; /* Espace pour le header fixe */
+    padding-top: 60px; /* Taille standard mobile */
 }
 
 /* --- Fil d'Ariane --- */
@@ -144,7 +143,6 @@ body {
     font-size: 1.2rem;
 }
 
-/* Couleurs des icônes */
 .yellow { background: #f1c40f; }
 .blue { background: #3498db; }
 .green { background: #2ecc71; }
@@ -175,9 +173,9 @@ body {
     font-style: italic;
 }
 
-/* --- Styles de la Modale (Pop-up) --- */
+/* --- Modale --- */
 .modal {
-    display: none; /* Masqué par défaut */
+    display: none;
     position: fixed;
     top: 0; left: 0;
     width: 100%; height: 100%;
@@ -195,33 +193,7 @@ body {
     max-width: 400px;
 }
 
-.modal-content h3 { margin-bottom: 20px; color: #6c5ce7; }
-
-.form-group { margin-bottom: 15px; text-align: left; }
-
-.form-group label { display: block; font-weight: bold; margin-bottom: 5px; }
-
-.form-group input, .form-group select {
-    width: 100%;
-    padding: 10px;
-    border: 1px solid #ccc;
-    border-radius: 8px;
-    font-family: inherit;
-}
-
-.modal-btns {
-    display: flex;
-    gap: 10px;
-    margin-top: 20px;
-}
-
-.btn-valider { flex: 1; background: #27ae60; color: white; border: none; padding: 12px; border-radius: 8px; font-weight: bold; cursor: pointer; }
-.btn-annuler { flex: 1; background: #e74c3c; color: white; border: none; padding: 12px; border-radius: 8px; font-weight: bold; cursor: pointer; }
-
-/* --- Sélecteur de date --- */
-
-/* --- Sélecteur de date (Onglets + Barre) --- */
-
+/* --- Onglets de filtrage --- */
 .filter-tabs {
     display: flex;
     justify-content: center;
@@ -246,37 +218,83 @@ body {
     color: white;
 }
 
-/* Zone de texte de la date */
 .date-display-box {
     position: relative;
     flex-grow: 1;
     text-align: center;
     font-weight: bold;
     padding: 5px 0;
-    cursor: default; /* Pas de main par défaut */
 }
 
-/* Style spécifique quand on est en mode "Jour" (ajouté par JS) */
-.date-display-box.clickable {
-    cursor: pointer;
-    text-decoration: underline dotted #6c5ce7;
-}
-
-/* L'input calendrier caché */
 .calendar-hidden {
     position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    opacity: 0; /* On ne le voit pas */
-    cursor: pointer;
-    display: none; /* Désactivé totalement en mode Mois/Année */
-    pointer-events: none;
+    top: 0; left: 0; width: 100%; height: 100%;
+    opacity: 0; cursor: pointer; display: none;
 }
 
-/* On active l'input SEULEMENT quand la box est en mode clickable */
-.date-display-box.clickable .calendar-hidden {
-    display: block;
-    pointer-events: auto;
+.date-display-box.clickable .calendar-hidden { display: block; pointer-events: auto; }
+
+/* =========================================
+   CSS pour les écrans PC (min-width: 1024px)
+   ========================================= */
+@media (min-width: 1024px) {
+    body {
+        background-color: #cfd8dc; /* Fond gris bleuté maquette */
+        padding-top: 85px; /* Ajusté pour le menu PC */
+    }
+
+    /* Conteneur principal en Grille */
+    .content-area {
+        display: grid;
+        grid-template-columns: 1fr 1fr; /* 2 colonnes égales */
+        grid-template-areas: 
+            "ariane ariane"
+            "gauche droite";
+        max-width: 1200px;
+        margin: 0 auto;
+        gap: 20px;
+        padding: 20px;
+    }
+
+    .breadcrumb { grid-area: ariane; padding: 0; margin-bottom: 10px; }
+
+    /* --- Colonne Gauche --- */
+    .period-selector, .balance-display, .budget-actions, .history-container {
+        grid-column: 1;
+        margin: 0;
+    }
+
+    .balance-circle {
+        width: 250px; /* Plus grand sur PC */
+        height: 250px;
+    }
+    .balance-circle .amount { font-size: 3.5rem; }
+
+    /* --- Colonne Droite --- */
+    .category-section {
+        grid-column: 2;
+        grid-row: 2 / 5; /* S'étend vers le bas */
+    }
+
+    .category-card {
+        margin: 0;
+        background: transparent;
+        border: none;
+    }
+
+    /* Style des items façon "cartes blanches" sur PC */
+    .item {
+        background: white;
+        margin-bottom: 10px;
+        border-radius: 8px;
+        border: none;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    }
+
+    /* --- Chatbot (Simulation visuelle pour PC) --- */
+    /* On utilise l'historique ou un nouveau bloc pour le chatbot */
+    .history-container {
+        border-radius: 12px;
+        overflow: hidden;
+    }
 }

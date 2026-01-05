@@ -9,7 +9,7 @@
 <body>
 
     <?php 
-      $pageTitle = "Vos documents"; 
+      $pageTitle = "Vos documents "; 
       include_once(__DIR__ . '/menu.view.php'); 
     ?>
 

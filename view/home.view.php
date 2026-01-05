@@ -9,46 +9,60 @@
 <body>
 
     <?php 
-      $pageTitle = "GIR & te voir"; // Change selon la page
+      $pageTitle = "GIR & te voir"; 
       include_once(__DIR__ . '/menu.view.php'); 
     ?>
   
-    <section class="card simulator-card">
-      <h3 class="card-title">Simulateur d’aides</h3>
-      <div class="card-body">
-        <p>Profites enfin des aides auquel tu a le droit !</p>
-        <img src="https://cdn-icons-png.flaticon.com/512/2454/2454282.png" alt="Aides" class="card-icon">
-      </div>
-      <button class="btn secondary" onclick="window.location.href='/SAE_3.01/controler/simulator.ctrl.php'">Je fais la simulation</button>
-    </section>
+    <main class="home-container">
+        <section class="card simulator-card">
+          <h3 class="card-title">Simulateur d’aides</h3>
+          <div class="card-body">
+            <div class="card-text">
+                <p>Profites enfin des aides auquel tu a le droit !</p>
+                <button class="btn-main" onclick="window.location.href='/SAE_3.01/controler/simulator.ctrl.php'">Je fais la simulation</button>
+            </div>
+            <img src="https://cdn-icons-png.flaticon.com/512/2454/2454282.png" alt="Aides" class="card-icon">
+          </div>
+        </section>
 
-    <section class="card alerts-card">
-      <h3 class="card-title">Vos alertes</h3>
-      <ul class="alert-list">
-        <li><span>Aide n°X prend fin le :</span> <span class="date red">XX/XX/XXXX</span></li>
-        <li><span>Document n°X prend fin le :</span> <span class="date red">XX/XX/XXXX</span></li>
-        <li><span>Document n°X prend fin le :</span> <span class="date red">XX/XX/XXXX</span></li>
-      </ul>
-    </section>
+        <section class="card alerts-card">
+          <h3 class="card-title">Vos alertes</h3>
+          <ul class="alert-list">
+            <li><span>Aide n°X prend fin le :</span> <span class="date-alert">XX/XX/XXXX</span></li>
+            <li><span>Document n°X prends fin le :</span> <span class="date-alert">XX/XX/XXXX</span></li>
+            <li><span>Document n°X prend fin le :</span> <span class="date-alert">XX/XX/XXXX</span></li>
+          </ul>
+        </section>
 
-    <section class="card profile-card">
-      <h3 class="card-title">Profile aidé</h3>
-      <div class="profile-main">
-        <div class="profile-pic">
-           <img src="https://cdn-icons-png.flaticon.com/512/1144/1144760.png" alt="Photo">
-        </div>
-        <p class="profile-name">Prénom Nom</p>
-      </div>
-      <div class="profile-info">
-        <p>Statut : XXXX</p>
-        <p>Age : XXX</p>
-        <p>GIR : XXX</p>
-      </div>
+        <section class="card profile-card">
+          <h3 class="card-title">Profile aidé</h3>
+          <div class="profile-layout">
+            <div class="profile-pic-box">
+               <img src="https://cdn-icons-png.flaticon.com/512/1144/1144760.png" alt="Photo" class="profile-avatar">
+            </div>
+            <div class="profile-details">
+                <p>Prénom : <span>XXX</span></p>
+                <p>Nom : <span>XXXX</span></p>
+                <p>Statut : <span>XXXX</span></p>
+                <p>GIR : <span>XXX</span></p>
+                <p>Age : <span>XXX</span></p>
+                <p>Autorisation restreinte : <span>NON</span></p>
+            </div>
+          </div>
+        </section>
 
-    </section>
-
-  </main>
-
+        <section class="card chat-card">
+            <h3 class="card-title purple-header">
+                <span class="bot-icon">🤖</span> Avez vous des questions ?
+            </h3>
+            <div class="chat-area">
+                <div class="chat-input-wrapper">
+                    <input type="text" placeholder="Posez votre question ici !">
+                    <button class="btn-send">✈️</button>
+                </div>
+            </div>
+        </section>
+    </main>
 
 </body>
 </html>
