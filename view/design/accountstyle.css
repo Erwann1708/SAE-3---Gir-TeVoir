@@ -160,3 +160,144 @@ body {
 .btn-cancel { background: #e74c3c; flex: 1; color: white; border: none; padding: 10px; border-radius: 8px; font-weight: bold; cursor: pointer; }
 .btn-send { background: #6c5ce7; flex: 1; color: white; border: none; padding: 10px; border-radius: 8px; font-weight: bold; cursor: pointer; }
 
+/* --- Animation Accordéon Mobile --- */
+
+/* 1. État fermé : on cache le contenu avec max-height */
+.accordion-content {
+    display: block; /* On remplace display: none par block pour permettre l'animation */
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    background: white;
+}
+
+/* 2. État ouvert : on donne une hauteur suffisante */
+.accordion-content.open {
+    max-height: 1000px; /* Valeur arbitraire haute pour laisser le contenu se dérouler */
+    border-top: 1px solid #f1f2f6;
+}
+
+/* 3. Animation du chevron (optionnel) */
+.chevron {
+    display: inline-block;
+    transition: transform 0.3s ease;
+}
+
+/* Ajoute cette classe au header via JS pour faire tourner le chevron */
+.accordion-header.active .chevron {
+    transform: rotate(180deg);
+}
+
+.footer{
+    display: none;
+}
+
+/* =========================================
+   VERSION PC (Dès 1024px)
+   ========================================= */
+@media (min-width: 1024px) {
+    /* 1. Fond et Structure Globale */
+    body {
+        background-color: #f0f2f5; /* Couleur de fond de page */
+        padding-top: 65px; /* Hauteur du header PC */
+    }
+
+    .content-area {
+        background-color: #b0bec5; /* Fond gris bleuté de la zone contenu */
+        margin: 20px auto;
+        padding: 40px;
+        border-radius: 8px;
+        max-width: 1800px;
+        min-height: 85vh;
+        
+        /* Grille principale calquée sur la maquette */
+        display: grid;
+        grid-template-columns: 1fr 1fr; 
+        grid-template-rows: auto auto auto;
+        gap: 30px 60px;
+        align-items: start;
+    }
+
+    /* 2. Fil d'Ariane */
+    .breadcrumb {
+        grid-column: 1 / span 2; /* Prend toute la largeur en haut */
+        margin-bottom: 20px;
+    }
+
+    /* 3. Colonne de GAUCHE (Profil + Famille) */
+    .profile-header {
+        grid-column: 1;
+        grid-row: 2;
+        text-align: center;
+    }
+
+    .avatar-large {
+        width: 220px; /* Taille augmentée */
+        height: 220px;
+        background-color: #dff9fb;
+        margin: 0 auto 15px;
+    }
+
+    .accordion:has(#family-list) {
+        grid-column: 1;
+        grid-row: 3;
+        width: 100%;
+        margin: 0;
+    }
+
+    /* 4. Colonne de DROITE (Ajout + Déconnexion) */
+    .accordion:has(#add-member) {
+        grid-column: 2;
+        grid-row: 2;
+        margin: 0;
+    }
+
+    .logout-container {
+        grid-column: 2;
+        grid-row: 3;
+        margin: 0;
+        padding: 0;
+    }
+
+    .btn-logout {
+        width: 100%;
+        justify-content: flex-start; /* Icône à gauche */
+        padding-left: 20px;
+    }
+
+    /* 5. Système d'Animation et Correction du bug */
+    .accordion-content {
+        display: block !important; /* On force le block pour l'animation */
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        background: white;
+    }
+
+    .accordion-content.open {
+        max-height: 1000px; /* Hauteur max pour permettre le déploiement */
+        border-top: 1px solid #eee;
+    }
+
+    /* Rotation du chevron */
+    .chevron {
+        transition: transform 0.1s ease;
+    }
+
+    .accordion-header.active .chevron {
+        transform: rotate(180deg);
+    }
+
+    .footer {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        bottom: 0;
+        width: 100%;
+        height: 60px;
+        background-color: #cbd5e0;
+        color: #4a5568;
+        font-size: 14px;
+        letter-spacing: 2px;
+    }
+}

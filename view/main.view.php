@@ -41,6 +41,5 @@
         </div>
     </div>
     
-    <footer class="main-footer">FOOTER</footer>
 </body>
 </html>
