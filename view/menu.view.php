@@ -1,5 +1,5 @@
 <style>
-/* --- 1. Header (Fixe et toujours au-dessus) --- */
+/* --- 1. Header de Base (Mobile) --- */
 .main-header {
     background-color: #6c5ce7;
     height: 60px;
@@ -7,19 +7,25 @@
     align-items: center;
     justify-content: space-between;
     padding: 0 15px;
-    position: fixed; /* Fixé en haut de l'écran */
+    position: fixed;
     top: 0;
     left: 0;
     width: 100%;
-    z-index: 5000; /* Valeur très haute pour rester au-dessus du menu */
+    z-index: 5000;
     box-sizing: border-box;
 }
 
+/* Titre mobile (centré par défaut) */
 .header-logo {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
     color: white;
     font-size: 1.2rem;
     font-weight: bold;
     margin: 0;
+    text-decoration: none;
+    white-space: nowrap;
 }
 
 .user-badge img {
@@ -27,6 +33,7 @@
     height: 35px;
     background: white;
     border-radius: 50%;
+    display: block;
 }
 
 .menu-burger {
@@ -46,7 +53,7 @@
     border-radius: 2px;
 }
 
-/* --- 2. Menu Latéral (Coulisse sous le header) --- */
+/* --- 2. Navigation Mobile (Drawer) --- */
 .side-nav {
     position: fixed;
     top: 0;
@@ -54,54 +61,124 @@
     width: 100%;
     height: 100%;
     background-color: rgba(0, 0, 0, 0.4); 
-    z-index: 4000; /* Plus bas que le header (5000) */
+    z-index: 4000;
     transition: right 0.3s ease-in-out;
 }
 
-.side-nav.active {
-    right: 0;
-}
+.side-nav.active { right: 0; }
 
 .side-nav-content {
     position: absolute;
     right: 0;
-    width: 80%; /* Largeur du volet violet */
+    width: 80%;
     height: 100%;
     background-color: #6c5ce7;
-    /* On commence le padding APRES le header (60px) */
-    padding: 60px 0 20px 0; 
+    padding: 70px 0 20px 0; 
     display: flex;
     flex-direction: column;
-    box-sizing: border-box;
-    box-shadow: -5px 0 15px rgba(0,0,0,0.2);
 }
 
-/* --- 3. Liens du Menu --- */
 .nav-item {
     display: flex;
     align-items: center;
     color: white !important;
     text-decoration: none !important;
-    font-size: 1.15rem;
-    font-weight: 600;
-    padding: 20px 25px;
+    padding: 15px 25px;
     border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-    width: 100%;
-    box-sizing: border-box;
 }
 
-.nav-icon {
-    display: inline-block;
-    width: 35px;
-    margin-right: 15px;
-    text-align: center;
+.nav-icon { margin-right: 15px; }
+
+/* --- 3. VERSION PC (Tout aligné à gauche + Animations) --- */
+@media (min-width: 1024px) {
+    .main-header {
+        height: 80px;
+        justify-content: flex-start; /* Aligne tout le contenu à gauche */
+        padding: 0 30px;
+    }
+
+    /* Le titre n'est plus au milieu mais suit l'avatar */
+    .header-logo {
+        position: static; /* Retire le centrage absolu */
+        transform: none;
+        margin-left: 20px; /* Espace après l'avatar */
+        font-size: 1.6rem;
+        margin-right: 40px; /* Espace avant les icônes */
+    }
+
+    .menu-burger { display: none; }
+
+    .side-nav {
+        position: static;
+        width: auto;
+        height: auto;
+        background: none;
+        display: flex !important;
+    }
+
+    .side-nav-content {
+        position: static;
+        flex-direction: row;
+        background: none;
+        width: auto;
+        padding: 0;
+    }
+
+    .nav-item {
+        flex-direction: column;
+        justify-content: center;
+        border: none;
+        height: 80px;
+        padding: 0 15px;
+        font-size: 0.8rem;
+        gap: 5px;
+        min-width: 90px;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); /* Animation fluide */
+        position: relative;
+    }
+
+    .nav-icon {
+        margin-right: 0;
+        font-size: 1.5rem;
+        transition: transform 0.3s ease;
+    }
+
+    /* --- ANIMATIONS AU SURVOL --- */
+    .nav-item:hover {
+        background-color: rgba(255, 255, 255, 0.15);
+        transform: translateY(-3px); /* Petit saut vers le haut */
+    }
+
+    .nav-item:hover .nav-icon {
+        transform: scale(1.2); /* Zoom sur l'icône */
+    }
+
+    /* Soulignement animé */
+    .nav-item::after {
+        content: '';
+        position: absolute;
+        bottom: 10px;
+        left: 50%;
+        width: 0;
+        height: 2px;
+        background-color: white;
+        transition: all 0.3s ease;
+        transform: translateX(-50%);
+    }
+
+    .nav-item:hover::after {
+        width: 60%;
+    }
+
+    /* État actif (Page actuelle) */
+    .nav-item.active {
+        background-color: rgba(255, 255, 255, 0.25);
+        font-weight: bold;
+    }
 }
 
-/* Ajustement pour le contenu de la page pour ne pas être caché sous le header fixe */
-body {
-    padding-top: 60px;
-}
-
+body { padding-top: 60px; }
+@media (min-width: 1024px) { body { padding-top: 80px; } }
 </style>
 
 <header class="main-header">
@@ -111,49 +188,54 @@ body {
     </div>
   </a>
 
-  <h1 class="header-logo"><?php echo $pageTitle ?? 'GIR & te voir'; ?></h1>
+  <h1 class="header-logo">
+      <?php echo $pageTitle ?? 'GIR & te voir'; ?>
+  </h1>
 
   <div class="menu-burger" id="burgerBtn">
     <span></span><span></span><span></span>
   </div>
-</header>
 
-<nav id="sideMenu" class="side-nav">
-  <div class="side-nav-content">
-    <a href="/SAE_3.01/controler/home.ctrl.php" class="nav-item">
-        <span class="nav-icon">🏠</span> Accueil
-    </a>
-    <a href="/SAE_3.01/controler/simulator.ctrl.php" class="nav-item">
-        <span class="nav-icon">❓</span> Simulateur
-    </a>
-    <a href="/SAE_3.01/controler/budget.ctrl.php" class="nav-item">
-        <span class="nav-icon">💳</span> Budget
-    </a>
-    <a href="/SAE_3.01/controler/aides.ctrl.php" class="nav-item">
-        <span class="nav-icon">📋</span> Aides financières
-    </a>
-    <a href="/SAE_3.01/controler/document.ctrl.php" class="nav-item">
-        <span class="nav-icon">📁</span> Documents partagés
-    </a>
-    <a href="/SAE_3.01/controler/account.ctrl.php" class="nav-item">
-        <span class="nav-icon">👤</span> Mon compte
-    </a>
-  </div>
-</nav>
+  <nav id="sideMenu" class="side-nav">
+    <div class="side-nav-content">
+      <?php $current = basename($_SERVER['PHP_SELF']); ?>
+      
+      <a href="/SAE_3.01/controler/home.ctrl.php" class="nav-item <?= ($current == 'home.view.php') ? 'active' : '' ?>">
+          <span class="nav-icon">🏠</span> <span>Accueil</span>
+      </a>
+      <a href="/SAE_3.01/controler/simulator.ctrl.php" class="nav-item <?= ($current == 'simulator.view.php') ? 'active' : '' ?>">
+          <span class="nav-icon">❓</span> <span>Simulateur</span>
+      </a>
+      <a href="/SAE_3.01/controler/budget.ctrl.php" class="nav-item <?= ($current == 'budget.view.php') ? 'active' : '' ?>">
+          <span class="nav-icon">💳</span> <span>Budget</span>
+      </a>
+      <a href="/SAE_3.01/controler/aides.ctrl.php" class="nav-item <?= ($current == 'aides.view.php') ? 'active' : '' ?>">
+          <span class="nav-icon">📋</span> <span>Aides financières</span>
+      </a>
+      <a href="/SAE_3.01/controler/document.ctrl.php" class="nav-item <?= ($current == 'document.view.php') ? 'active' : '' ?>">
+          <span class="nav-icon">📁</span> <span>Documents</span>
+      </a>
+      <a href="/SAE_3.01/controler/account.ctrl.php" class="nav-item <?= ($current == 'account.view.php') ? 'active' : '' ?>">
+          <span class="nav-icon">👤</span> <span>Mon compte</span>
+      </a>
+    </div>
+  </nav>
+</header>
 
 <script>
   (function() {
     const burgerBtn = document.getElementById('burgerBtn');
     const sideMenu = document.getElementById('sideMenu');
 
-    burgerBtn.onclick = function(e) {
-      sideMenu.classList.toggle('active');
-      e.stopPropagation();
-    };
+    if(burgerBtn) {
+        burgerBtn.onclick = function(e) {
+          sideMenu.classList.toggle('active');
+          e.stopPropagation();
+        };
+    }
 
-    // Fermer si on clique sur l'ombre à gauche du menu
     document.onclick = function(e) {
-      if (!sideMenu.contains(e.target) && sideMenu.classList.contains('active')) {
+      if (sideMenu && sideMenu.classList.contains('active') && !sideMenu.contains(e.target)) {
         sideMenu.classList.remove('active');
       }
     };

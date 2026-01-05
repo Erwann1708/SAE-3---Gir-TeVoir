@@ -1,83 +1,174 @@
-/* 1. Configuration de la page entière */
+/* --- CONFIGURATION MOBILE --- */
 html, body {
     margin: 0;
     padding: 0;
     width: 100%;
-    height: 100%; /* Indispensable pour le plein écran */
+    height: 100%;
+    font-family: 'Segoe UI', Tahoma, sans-serif;
     background-color: #ffffff;
-    font-family: sans-serif;
 }
 
-/* 2. Le conteneur principal qui prend tout l'écran */
-.container {
-    /* Force le conteneur à prendre 100% de la hauteur de l'écran */
-    height: 100vh; 
-    width: 100%;
-    
-    /* Utilise Flexbox pour espacer les éléments (Haut - Milieu - Bas) */
+.main-header {
+    display: flex;
+    justify-content: center;
+    padding-top: 40px;
+}
+
+.header-content {
     display: flex;
     flex-direction: column;
-    justify-content: space-between; /* Écarte les éléments au maximum */
-    align-items: center; /* Centre tout horizontalement */
-    
-    padding: 40px 20px; /* Ajoute de l'espace sur les bords */
-    box-sizing: border-box; /* Empêche le padding de casser la largeur */
+    align-items: center;
 }
 
-/* 3. Le Titre */
+.slogan, .intro-section, .auth-label, .main-footer {
+    display: none; /* Cachés sur mobile comme dans la capture 1 */
+}
+
 .title {
     font-size: 40px;
     font-weight: 800;
     color: #1A202C;
     margin-top: 20px;
-    text-align: center;
 }
 
-/* 4. L'Avatar (Cercle vert) */
 .avatar {
-    /* Création du cercle */
     width: 180px;
     height: 180px;
-    background-color: #DDEBE6; /* Le fond vert pâle */
-    border-radius: 50%; /* Rend le carré parfaitement rond */
-    
-    /* Centre l'image dans le cercle */
+    background-color: #DDEBE6;
+    border-radius: 50%;
     display: flex;
     justify-content: center;
     align-items: center;
 }
 
 .avatar img {
-    width: 80px; /* Taille du bonhomme */
-    height: auto;
+    width: 80px;
 }
 
-/* 5. Le bloc des boutons */
-.button {
-    width: 100%;
-    /* CRUCIAL : Pour empiler les boutons l'un sur l'autre */
+.container {
+    padding: 20px;
     display: flex;
-    flex-direction: column; 
-    gap: 15px; /* Espace entre les deux boutons */
-    margin-bottom: 20px;
+    flex-direction: column;
+    align-items: center;
 }
 
-/* 6. Style des boutons individuels */
+.button-container {
+    width: 100%;
+    max-width: 350px;
+    position: fixed;
+    bottom: 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
 .btn {
-    margin-top: 10px;
     width: 100%;
     padding: 15px;
     background-color: #6C5CE7;
     color: white;
-    
-    /* MODIFICATIONS ICI */
-    border: 0 !important; /* Force la suppression de la bordure grise/noire */
-    outline: none; /* Enlève le contour bleu/noir au clic */
-    box-shadow: none; /* Par sécurité, enlève les ombres éventuelles */
-    
-    border-radius: 6px;
+    border: none;
+    border-radius: 8px;
     font-size: 16px;
     font-weight: bold;
     cursor: pointer;
-    transition: background-color 0.2s;
+}
+
+/* --- CONFIGURATION PC (- Dès 1024px) --- */
+@media (min-width: 1024px) {
+    .main-header {
+        background-color: #6c5ce7; /* Bandeau violet */
+        padding: 20px 50px;
+        justify-content: flex-start;
+    }
+
+    .header-content {
+        flex-direction: row; /* Avatar à gauche du texte */
+        gap: 20px;
+    }
+
+    .header-text {
+        text-align: left;
+    }
+
+    .title {
+        color: #2c3e50;
+        font-size: 80px;
+        margin: 0;
+    }
+
+    .slogan {
+        display: block;
+        color: white;
+        font-style: italic;
+        margin-top: -10px;
+    }
+
+    .avatar {
+        width: 120px;
+        height: 120px;
+    }
+
+    .container {
+        height: auto;
+        padding-top: 80px;
+    }
+
+    .intro-section {
+        display: block; /* Visible sur PC */
+        text-align: center;
+        margin-bottom: 80px;
+    }
+
+    .main-intro {
+        font-size: 45px;
+        color: #2c3e50;
+        margin-bottom: 10px;
+    }
+
+    .sub-intro {
+        font-size: 18px;
+        font-style: italic;
+        color: #4a5568;
+    }
+
+    .button-container {
+        position: static;
+        flex-direction: row; /* Boutons côte à côte */
+        max-width: 900px;
+        gap: 50px;
+        justify-content: center;
+    }
+
+    .auth-column {
+        flex: 1;
+        text-align: center;
+    }
+
+    .auth-label {
+        display: block;
+        margin-bottom: 30px;
+        font-weight: bold;
+        color: #4a5568;
+    }
+
+    .btn {
+        padding: 25px;
+        font-size: 18px;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+
+    .main-footer {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        position: fixed;
+        bottom: 0;
+        width: 100%;
+        height: 60px;
+        background-color: #cbd5e0;
+        color: #4a5568;
+        font-size: 14px;
+        letter-spacing: 2px;
+    }
 }
