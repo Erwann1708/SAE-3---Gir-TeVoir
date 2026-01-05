@@ -10,7 +10,7 @@
     <header class="main-header">
         <div class="header-content">
             <div class="avatar">
-                <img src="https://img.icons8.com/ios-filled/100/4caf50/user.png" alt="user icon">
+                <img src="../view/img/logo_app.png" alt="Logo GIR & te voir">
             </div>
             <div class="header-text">
                 <h1 class="title">GIR &amp; te voir</h1>

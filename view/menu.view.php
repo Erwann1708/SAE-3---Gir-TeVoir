@@ -31,11 +31,12 @@
 }
 
 .user-badge img {
-    width: 35px;
-    height: 35px;
-    background: white;
-    border-radius: 50%;
+    width: 70px;          /* Augmenté de 35px à 45px */
+    height: 70px;         /* Augmenté de 35px à 45px */
+    background: none;     /* Supprime le fond blanc pour utiliser la transparence du PNG */
+    border-radius: 0;     /* Plus besoin d'arrondir le fond si on l'enlève */
     display: block;
+    object-fit: contain;  /* Assure que le paresseux ne soit pas déformé */
 }
 
 .menu-burger {
@@ -76,8 +77,8 @@
     width: 80%;
     height: 100%;
     background-color: #6c5ce7;
-    margin-top: 60px; 
-    padding: 10px 0 100px 0;
+    margin-top: 60px; /* Vérifiez que cette valeur est EXACTEMENT la même que .main-header { height: 60px; } */
+    padding: 0;       /* Supprimez les paddings excessifs si nécessaire */
     display: flex;
     flex-direction: column;
 }
@@ -189,8 +190,8 @@ body { padding-top: 60px; }
 
 <header class="main-header">
   <div class="user-badge">
-    <a href="/SAE_3.01/controler/account.ctrl.php">
-      <img src="https://cdn-icons-png.flaticon.com/512/1144/1144760.png" alt="User">
+    <a href="/SAE_3.01/controler/home.ctrl.php">
+      <img src="../view/img/logo_app.png" alt="Logo GIR & te voir">
     </a>
   </div>
 
