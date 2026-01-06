@@ -269,3 +269,38 @@ select:focus {
 .hidden-question label {
     color: #5e35b1;
 }
+
+/* =========================================
+   --- GESTION DES ERREURS & OBLIGATOIRE ---
+   ========================================= */
+
+/* L'astérisque rouge */
+.required-star {
+    color: #e57373;
+    font-weight: bold;
+    margin-left: 4px;
+}
+
+/* La note d'information au dessus du bouton */
+.form-note {
+    font-size: 0.9rem;
+    color: #546e7a;
+    margin-bottom: 15px;
+    font-style: italic;
+}
+
+/* L'état d'erreur appliqué au form-group (Juste le rouge, pas de texte) */
+.form-group.error {
+    border: 2px solid #e57373; /* Rouge */
+    background-color: #ffebee; /* Fond rouge très pâle */
+    animation: shake 0.3s ease-in-out;
+}
+
+/* Animation de vibration */
+@keyframes shake {
+    0% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    50% { transform: translateX(5px); }
+    75% { transform: translateX(-5px); }
+    100% { transform: translateX(0); }
+}
