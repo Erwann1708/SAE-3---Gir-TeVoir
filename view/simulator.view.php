@@ -25,7 +25,7 @@
         <h2 class="main-question">Prêt à déterminer les aides auxquelles vous avez droit ?</h2>
 
         <div class="actions">
-          <a href="#" class="btn btn-start">Oui, je commence</a>
+          <a href="/SAE_3.01/view/question.view.php" class="btn btn-start">Oui, je commence</a>
           
           <a href="/SAE_3.01/controler/home.ctrl.php" class="btn btn-cancel">
             <span class="icon-close">✖</span> Non, revenir à l’accueil

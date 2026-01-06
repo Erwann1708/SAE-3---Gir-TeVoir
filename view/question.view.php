@@ -8,24 +8,19 @@
 </head>
 <body>
 
-    <header class="main-header">
-        <div style="display:flex; align-items:center; gap:15px;">
-            <div class="user-badge">
-                <img src="../view/img/logo_app.png" alt="Logo">
-            </div>
-        </div>
-        <h1 class="header-logo">Simulateur</h1>
-        <button class="menu-burger">
-            <span></span><span></span><span></span>
-        </button>
-    </header>
+    <?php 
+    $pageTitle = "Question"; 
+    include_once(__DIR__ . '/menu.view.php'); 
+  ?>
 
     <div class="content-area">
         <div class="simulator-box">
             
-            <div class="breadcrumb">
-                <a href="#">Accueil</a> > Simulateur
-            </div>
+            <nav class="breadcrumb">
+        <a href="/SAE_3.01/controler/home.ctrl.php">Accueil</a> 
+        <span class="separator">></span> 
+        <span class="current">Simulateur</span>
+      </nav>
 
             <div class="form-container">
                 <h2 class="form-title">Vos informations</h2>

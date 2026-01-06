@@ -79,23 +79,16 @@ $isVacancesEligible = $isAidant;
 </head>
 <body>
 
-    <header class="main-header">
-        <div style="display:flex; align-items:center; gap:15px;">
-            <div class="user-badge">
-                <img src="../view/img/logo_app.pngp" alt="Logo">
-            </div>
-        </div>
-        <h1 class="header-logo">Simulateur</h1>
-        <button class="menu-burger">
-            <span></span><span></span><span></span>
-        </button>
-    </header>
+    <?php 
+    $pageTitle = "Resultat"; 
+    include_once(__DIR__ . '/menu.view.php'); 
+  ?>
 
     <div class="content-area">
         <div class="simulator-box">
             
             <div class="breadcrumb">
-                <a href="#">Accueil</a> > <a href="question.view.php">Simulateur</a> > Résultats
+                <a href="/SAE_3.01/controler/home.ctrl.php">Accueil</a> > <a href="question.view.php">Simulateur</a> > Résultats
             </div>
 
             <div class="form-container">
