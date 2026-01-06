@@ -82,7 +82,7 @@ $isVacancesEligible = $isAidant;
     <header class="main-header">
         <div style="display:flex; align-items:center; gap:15px;">
             <div class="user-badge">
-                <img src="https://via.placeholder.com/35/333333/ffffff?text=S" alt="Logo">
+                <img src="../view/img/logo_app.pngp" alt="Logo">
             </div>
         </div>
         <h1 class="header-logo">Simulateur</h1>
