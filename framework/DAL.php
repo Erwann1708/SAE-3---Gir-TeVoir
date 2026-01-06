@@ -21,7 +21,7 @@ class DAL
     private function __construct()
     {
         // --- CONFIGURATION POSTGRESQL ---
-        $host = '152.77.90.125';
+        $host = 'localhost';
         $port = '5432';
         $dbName = 'girtevoir_db'; // Nom de la base
         $user = 'kochoedj';           //login pgAdmin
