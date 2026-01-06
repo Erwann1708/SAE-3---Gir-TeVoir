@@ -8,7 +8,7 @@ class Utilisateur{
     private $dateDeNaissance;
     private $familles = array();
 
-    private bool $Vivant;
+    private bool $vivant;
 
     public function __construct(string $nom, string $prenom, string $email, string $id, string $motDePasse, DateTime $dateDeNaissance, Famille $famille)
     {
@@ -19,7 +19,7 @@ class Utilisateur{
         $this->motDePasse = $motDePasse;
         $this->dateDeNaissance = $dateDeNaissance;
         $this->familles[] = $famille;
-        $this->Vivant = true;
+        $this->vivant = true;
     }
 
     public function getNom()
@@ -72,7 +72,13 @@ class Utilisateur{
         $this->dateDeNaissance = $Date;
     }
 
-    
+    public function setMort(){
+        $this->vivant = false;
+    }
+
+    public function setVivant(){
+        $this->vivant = true;
+    }
 
     public function ajouterFamille(Famille $famille)
     {
@@ -91,7 +97,7 @@ class Utilisateur{
 
     public function estVivant()
     {
-        /******A COMPLETER ******/
+        return $this->vivant;
     }
     
 }
