@@ -8,6 +8,8 @@ class Utilisateur{
     private $dateDeNaissance;
     private $familles = array();
 
+    private bool $Vivant;
+
     public function __construct(string $nom, string $prenom, string $email, string $id, string $motDePasse, DateTime $dateDeNaissance, Famille $famille)
     {
         $this->nom = $nom;
@@ -17,6 +19,7 @@ class Utilisateur{
         $this->motDePasse = $motDePasse;
         $this->dateDeNaissance = $dateDeNaissance;
         $this->familles[] = $famille;
+        $this->Vivant = true;
     }
 
     public function getNom()
@@ -68,6 +71,8 @@ class Utilisateur{
     {
         $this->dateDeNaissance = $Date;
     }
+
+    
 
     public function ajouterFamille(Famille $famille)
     {

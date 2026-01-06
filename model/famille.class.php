@@ -69,52 +69,56 @@ class Famille{
                     $this->aidantAdmin = $user;
                     break;
                 }else{
-                    throw new Exception("La famille dispose déjà d'un aidant admin!");     
+                    throw new Exception("La famille dispose déjà d'un aidant admin !");     
                 }
         }
     }  
      
     public function supprimerMembre(Utilisateur $user, Role $role){
-        
-        if ($user === $this->aidantAdmin) {
-            if(!$user->estVivant()){
-                unset($this->aidantAdmin);
-            }else{
-                //Si l'Admin n'est pas mort, il ne peut pas être supprimé
-                throw new Exception("Impossible de supprimer l'administrateur de la famille");
+        switch ($role){
+
+        case Role::ADMIN:
+            // On ne peut supprimer l'admin que s'il est mort
+            if ($user === $this->aidantAdmin) {
+                if (!$user->estVivant()) {
+                    unset($this->aidantAdmin);
+                    return;
+                }
+                throw new Exception("Impossible de supprimer l'admin vivant");
             }
-        }
+            break;
 
-        // Supprimer la personne aidée
-        if (isset($this->personneAides) && $user === $this->personneAides) {
-            $this->personneAides = null;
-            return;
-        }
-
-        // Supprimer un aidant
-        foreach ($this->aidants as $index => $aidant) {
-            if ($aidant === $user) {
-                unset($this->aidants[$index]);
-                $this->aidants = array_values($this->aidants);
+        case Role::AIDE:
+            if (isset($this->personneAides) && $user === $this->personneAides) {
+                unset($this->personneAides);
                 return;
             }
-        }
+            break;
 
-        // Supprimer un personnel pro
-        foreach ($this->personnelsPro as $index => $pro) {
-            if ($pro === $user) {
-                unset($this->personnelsPro[$index]);
-                $this->personnelsPro = array_values($this->personnelsPro);
-                return;
+        case Role::AIDANT:
+            foreach ($this->aidants as $unAidant) {
+                if ($unAidant === $user) {
+                    unset($this->aidants[$unAidant]);
+                    $this->aidants = array_values($this->aidants);
+                    return;
+                }
             }
-        }
+            break;
 
-}}
+        case Role::PERSONNEL_PRO:
+            foreach ($this->personnelsPro as $pro) {
+                if ($pro === $user) {
+                    unset($this->personnelsPro[$pro]);
+                    $this->personnelsPro = array_values($this->personnelsPro);
+                    return;
+                }
+            }
+            break;
+    }
+    throw new Exception("Le membre n'existe pas dans ce rôle"); 
+    }
 
-/*
-
-+ getMembres() : vector<String>
-+ supprimerMembre(u: Utilisateur) : void
-+ setCodeInvitation(code: String) : void
-
-*/
+    public function setCodeInvitation(string $code){
+        /**** Code inutile ****/
+    }
+}

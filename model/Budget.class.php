@@ -24,27 +24,28 @@ class Budget{
     }
 
     public function afficherBudget(){
-        foreach ($this->depenses as $uneDepense) {
+        foreach ($this->depenses as $index=>$uneDepense) {
             echo $uneDepense->getTitre() . $uneDepense->getCategorie() . $uneDepense->getMontant() .  "\n";
         }
-        foreach ($this->aides as $uneAide) {
+        foreach ($this->aides as $index=>$uneAide) {
             echo $uneAide->getNom() . $uneAide->getCategorie() . $uneAide->getMontant() .  "\n";
         }
     }
 
     public function retirerDepense(Depense $depense){
-        foreach ($this->depenses as $uneDepense) {
-            if($uneDepense == $depense){
-                unset($this->depenses[$uneDepense]); // suppr la depense
+        foreach ($this->depenses as $index=>$uneDepense) {
+            if($uneDepense === $depense){
+                unset($this->depenses[$index]); // suppr la depense
                 $this->depenses = array_values($this->depenses); //re indexer le tableau
+                return;
             }
         }
     }
 
     public function retirerAide(Aide $aide){
-        foreach ($this->aides as $uneAide) {
+        foreach ($this->aides as $index=>$uneAide) {
             if($uneAide == $aide){
-                unset($this->aides[$uneAide]); // suppr l'aide financière
+                unset($this->aides[$index]); // suppr l'aide financière
                 $this->aides = array_values($this->aides); //re indexer le tableau
             }
         }
@@ -52,7 +53,7 @@ class Budget{
 
     public function calculerBudget(){
         $somme = 0;
-        foreach ($this->aides as $uneAide) {
+        foreach ($this->aides as $index=> $uneAide) {
             $somme = $somme + $uneAide->getMontant();
         }
 
