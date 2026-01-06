@@ -1,6 +1,5 @@
 <?php
-class Budget
-{
+class Budget{
     private $depenses;
     private $aides;
 
