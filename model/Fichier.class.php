@@ -1,14 +1,14 @@
 <?php
 
- require_once 'element.php';
-// require_once 'Utilisateur.php'; // À décommenter
+ require_once 'Element.class.php';
+ require_once 'Utilisateur.class.php';
 
 class Fichier extends Element {
     private float $taille;
     private string $dateModification;
     private string $contenu; // extension
 
-    public function __construct(string $nom, string $dateModification, Usager $proprietaire) {
+    public function __construct(string $nom, string $dateModification, Utilisateur $proprietaire) {
         parent::__construct($nom, $proprietaire); 
         $this->dateModification = $dateModification;
         $this->taille = 0.0;

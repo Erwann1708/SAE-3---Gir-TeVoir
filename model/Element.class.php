@@ -1,6 +1,6 @@
 <?php
 
-// require_once 'Utilisateur.php'; // À décommenter
+require_once 'Utilisateur.class.php';
 
 abstract class Element {
     protected string $nom;

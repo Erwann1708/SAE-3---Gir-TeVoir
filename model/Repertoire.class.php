@@ -1,6 +1,7 @@
 <?php
 
-require_once 'element.php';
+require_once 'Element.class.php';
+require_once 'Utilisateur.class.php';
 
 class Repertoire extends Element {
     // constantes
@@ -8,7 +9,7 @@ class Repertoire extends Element {
     private const DATE_DEFAUT = "1970-01-01";
     private array $m_contenu = [];
 
-    public function __construct(string $nom, Usager $proprietaire) {
+    public function __construct(string $nom, Utilisateur $proprietaire) {
         parent::__construct($nom, $proprietaire);
     }
 
