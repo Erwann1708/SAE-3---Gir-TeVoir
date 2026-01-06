@@ -1,0 +1,3 @@
+1|1|Aide CAF|Aide financière CAF|Avis imposition|2026-12-31|250.00
+2|1|Aide logement|APL logement|Contrat location|2025-10-01|180.00
+3|2|Aide départementale|Aide sociale locale|Justificatif domicile|2025-09-30|120.00
