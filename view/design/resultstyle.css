@@ -123,7 +123,7 @@
     background-color: #5b4cc4;
 }
 
-/* Bouton recommencer en bas de page */
+
 .btn-restart {
     background-color: #455a64; 
     color: white; 
@@ -133,4 +133,18 @@
     border-radius: 25px;
     font-weight: bold;
     display: inline-block;
+}
+
+.btn-details.suivi {
+    background-color: #27ae60 !important;
+    color: white;
+    cursor: default;
+    pointer-events: none;
+    opacity: 0.9;
+    border: 1px solid #219150;
+    transition: all 0.3s ease;
+}
+
+.btn-details.suivi i {
+    margin-right: 5px;
 }

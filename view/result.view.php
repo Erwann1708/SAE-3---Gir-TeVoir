@@ -1,72 +1,3 @@
-<?php
-if ($_SERVER["REQUEST_METHOD"] != "POST") {
-    header("Location: question.view.php");
-    exit;
-}
-
-// ============================================================
-// RÉCUPÉRATION DES VARIABLES
-// ============================================================
-$q1_accompagne = $_POST['aidant1'] ?? 'non';
-$q2_non_pro    = $_POST['sub-q1_1'] ?? 'non';
-$q3_quotidien  = $_POST['sub-q1_2'] ?? 'non';
-
-$fonction      = $_POST['fonction'] ?? 'non'; // Salarié/Fonctionnaire ?
-$age           = isset($_POST['user_age']) ? intval($_POST['user_age']) : 0;
-$pays          = $_POST['pays'] ?? '';
-$nationalite   = $_POST['nationalite'] ?? '';
-$titreSejour   = $_POST['rep-q3'] ?? 'non';
-$logement      = $_POST['user_logement'] ?? '';
-$gir           = isset($_POST['user_Gir']) ? intval($_POST['user_Gir']) : 0;
-$frais         = $_POST['frais'] ?? 'non';
-
-// Vérification Situation Régulière (Socle commun)
-$isSituationReguliere = ($nationalite === 'France') || ($nationalite === 'autreNat' && $titreSejour === 'oui');
-
-// ============================================================
-// "PROCHE AIDANT"
-// ============================================================
-$isAidant = ($q1_accompagne === 'oui' && $q2_non_pro === 'oui' && $q3_quotidien === 'oui');
-
-// ============================================================
-// (APA / ASH)
-// ============================================================
-
-// --- APA ---
-$eligibleLogementAPA  = in_array($logement, ['domPerso', 'proche', 'autonomie']);
-$eligibleGirAPA       = ($gir >= 1 && $gir <= 4);
-
-$isApaEligible = ($age >= 60 && $pays === 'France' && $isSituationReguliere && $eligibleLogementAPA && $eligibleGirAPA);
-
-// --- ASH ---
-$eligibleLogementASH     = in_array($logement, ['ephad', 'autonomie']);
-$ressourcesInsuffisantes = ($frais === 'oui');
-// Age ASH souvent 65 ans
-$isAshEligible = ($age >= 65 && $pays === 'France' && $isSituationReguliere && $eligibleLogementASH && $ressourcesInsuffisantes);
-
-// ============================================================
-// AJPA, Prime Adapt, APL, Vacances
-// ============================================================
-
-// --- AJPA ---
-// Conditions : Etre Aidant + Salarié/Fonctionnaire + GIR 1-4
-$isAjpaEligible = ($isAidant && $fonction === 'oui' && $gir >= 1 && $gir <= 4);
-
-// --- Ma Prime Adapt' ---
-// Conditions : Age >= 70 (On se base sur l'âge renseigné dans le form)
-$isPrimeAdaptEligible = ($age >= 70);
-
-// --- APL (Aide Personnalisée au Logement) ---
-// Conditions : France + Domicile ou Proche (On exclut EPHAD ici)
-$eligibleLogementAPL = in_array($logement, ['domPerso', 'proche']);
-$isAplEligible = ($pays === 'France' && $isSituationReguliere && $eligibleLogementAPL);
-
-// --- Aides aux Vacances / Répit ---
-// Conditions : Etre Aidant
-$isVacancesEligible = $isAidant;
-
-?>
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -82,13 +13,14 @@ $isVacancesEligible = $isAidant;
     <?php 
     $pageTitle = "Resultat"; 
     include_once(__DIR__ . '/menu.view.php'); 
-  ?>
+    ?>
 
     <div class="content-area">
         <div class="simulator-box">
             
             <div class="breadcrumb">
-                <a href="/SAE_3.01/controler/home.ctrl.php">Accueil</a> > <a href="/SAE_3.01/controler/question.ctrl.php">Simulateur</a> > Résultats
+                <a href="/SAE_3.01/controler/home.ctrl.php">Accueil</a> > 
+                <a href="/SAE_3.01/controler/question.ctrl.php">Simulateur</a> > Résultats
             </div>
 
             <div class="form-container">
@@ -106,8 +38,15 @@ $isVacancesEligible = $isAidant;
                             <?php if ($isAidant): ?>
                                 <p class="aid-description"><strong>Statut Validé.</strong> Vous remplissez les conditions pour être reconnu comme proche aidant.</p>
                                 <div class="aid-tags"><span class="tag tag-success">Validé</span></div>
+                                
+                                <form action="aides.ctrl.php" method="POST">
+                                    <input type="hidden" name="action" value="add_aide">
+                                    <input type="hidden" name="nom_aide" value="Statut Proche Aidant">
+                                    <button type="submit" class="btn-details">Suivre cette démarche</button>
+                                </form>
+
                             <?php else: ?>
-                                <p class="aid-description">Vous ne semblez pas remplir la définition stricte de "Proche Aidant".</p>
+                                <p class="aid-description">D'après vos réponses, vous ne semblez pas remplir la définition stricte de "Proche Aidant".</p>
                                 <div class="aid-tags"><span class="tag">Non validé</span></div>
                             <?php endif; ?>
                         </div>
@@ -122,16 +61,17 @@ $isVacancesEligible = $isAidant;
                         </div>
                         <div class="aid-body">
                             <?php if ($isAjpaEligible): ?>
-                                <p class="aid-description">Vous êtes salarié/fonctionnaire, aidant d'une personne dépendante (GIR 1-4). Vous pouvez être indemnisé pour vos congés d'aidant.</p>
+                                <p class="aid-description">Indemnisation pour congés de proche aidant (Vous êtes salarié/fonctionnaire et aidez un proche GIR 1-4).</p>
                                 <div class="aid-tags"><span class="tag tag-success">Eligible</span></div>
-                                <a href="#" class="btn-details">En savoir plus</a>
+                                
+                                <form action="aides.ctrl.php" method="POST">
+                                    <input type="hidden" name="action" value="add_aide">
+                                    <input type="hidden" name="nom_aide" value="AJPA">
+                                    <button type="submit" class="btn-details">Suivre cette aide</button>
+                                </form>
+
                             <?php else: ?>
-                                <p class="aid-description">Conditions non remplies.</p>
-                                <ul class="reasons-list">
-                                    <?php if (!$isAidant) echo "<li>Vous n'avez pas le statut d'aidant.</li>"; ?>
-                                    <?php if ($fonction !== 'oui') echo "<li>Il faut être salarié ou fonctionnaire (ou chômeur indemnisé).</li>"; ?>
-                                    <?php if ($gir > 4 || $gir == 0) echo "<li>La personne aidée doit être GIR 1 à 4.</li>"; ?>
-                                </ul>
+                                <p class="aid-description">Conditions non remplies (Statut professionnel ou GIR).</p>
                                 <div class="aid-tags"><span class="tag tag-error">Non éligible</span></div>
                             <?php endif; ?>
                         </div>
@@ -146,8 +86,15 @@ $isVacancesEligible = $isAidant;
                         </div>
                         <div class="aid-body">
                             <?php if ($isAplEligible): ?>
-                                <p class="aid-description">Vous résidez en France dans un logement éligible (Domicile ou chez un proche).</p>
+                                <p class="aid-description">Aide au logement pour votre domicile ou celui d'un proche.</p>
                                 <div class="aid-tags"><span class="tag tag-success">Eligible</span></div>
+                                
+                                <form action="aides.ctrl.php" method="POST">
+                                    <input type="hidden" name="action" value="add_aide">
+                                    <input type="hidden" name="nom_aide" value="APL">
+                                    <button type="submit" class="btn-details">Suivre cette aide</button>
+                                </form>
+
                             <?php else: ?>
                                 <p class="aid-description">Logement ou résidence incompatible.</p>
                                 <div class="aid-tags"><span class="tag tag-error">Non éligible</span></div>
@@ -164,11 +111,17 @@ $isVacancesEligible = $isAidant;
                         </div>
                         <div class="aid-body">
                             <?php if ($isPrimeAdaptEligible): ?>
-                                <p class="aid-description">La personne a 70 ans ou plus. Cette aide finance l'adaptation du logement (douche, monte-escalier...).</p>
+                                <p class="aid-description">Financement pour l'adaptation du logement (Personne de 70 ans et plus).</p>
                                 <div class="aid-tags"><span class="tag tag-success">Eligible</span></div>
-                                <a href="#" class="btn-details">Voir les travaux</a>
+                                
+                                <form action="aides.ctrl.php" method="POST">
+                                    <input type="hidden" name="action" value="add_aide">
+                                    <input type="hidden" name="nom_aide" value="Ma Prime Adapt'">
+                                    <button type="submit" class="btn-details">Suivre cette aide</button>
+                                </form>
+
                             <?php else: ?>
-                                <p class="aid-description">Il faut avoir au moins 70 ans (ou GIR 1-4 dès 60 ans, selon cas).</p>
+                                <p class="aid-description">Condition d'âge non remplie (-70 ans).</p>
                                 <div class="aid-tags"><span class="tag tag-error">Non éligible</span></div>
                             <?php endif; ?>
                         </div>
@@ -183,8 +136,15 @@ $isVacancesEligible = $isAidant;
                         </div>
                         <div class="aid-body">
                             <?php if ($isVacancesEligible): ?>
-                                <p class="aid-description">En tant qu'Aidant, vous avez droit à des solutions de répit et des aides pour partir en vacances (BSV, séjours adaptés).</p>
+                                <p class="aid-description">En tant qu'Aidant, vous avez droit à des solutions de répit et des aides pour partir en vacances.</p>
                                 <div class="aid-tags"><span class="tag tag-success">Eligible</span></div>
+                                
+                                <form action="aides.ctrl.php" method="POST">
+                                    <input type="hidden" name="action" value="add_aide">
+                                    <input type="hidden" name="nom_aide" value="Aide au Répit">
+                                    <button type="submit" class="btn-details">Suivre cette aide</button>
+                                </form>
+
                             <?php else: ?>
                                 <p class="aid-description">Réservé aux personnes ayant le statut d'Aidant.</p>
                                 <div class="aid-tags"><span class="tag tag-error">Non éligible</span></div>
@@ -201,10 +161,17 @@ $isVacancesEligible = $isAidant;
                         </div>
                         <div class="aid-body">
                             <?php if ($isApaEligible): ?>
-                                <p class="aid-description">Aide au maintien à domicile.</p>
-                                <div class="aid-tags"><span class="tag tag-success">Eligible</span></div>
+                                <p class="aid-description">Aide au maintien à domicile (GIR 1-4, +60 ans).</p>
+                                <div class="aid-tags"><span class="tag tag-success">Eligible</span> <span class="tag">GIR <?php echo isset($gir) ? $gir : '?'; ?></span></div>
+                                
+                                <form action="aides.ctrl.php" method="POST">
+                                    <input type="hidden" name="action" value="add_aide">
+                                    <input type="hidden" name="nom_aide" value="APA">
+                                    <button type="submit" class="btn-details">Suivre cette aide</button>
+                                </form>
+
                             <?php else: ?>
-                                <p class="aid-description">Conditions non remplies (Age, GIR ou Logement).</p>
+                                <p class="aid-description">Conditions non remplies (Âge, GIR ou Logement).</p>
                                 <div class="aid-tags"><span class="tag tag-error">Non éligible</span></div>
                             <?php endif; ?>
                         </div>
@@ -219,10 +186,17 @@ $isVacancesEligible = $isAidant;
                         </div>
                         <div class="aid-body">
                             <?php if ($isAshEligible): ?>
-                                <p class="aid-description">Aide financière pour l'hébergement en établissement.</p>
+                                <p class="aid-description">Aide financière pour l'hébergement en établissement (si revenus insuffisants).</p>
                                 <div class="aid-tags"><span class="tag tag-success">Eligible</span></div>
+                                
+                                <form action="aides.ctrl.php" method="POST">
+                                    <input type="hidden" name="action" value="add_aide">
+                                    <input type="hidden" name="nom_aide" value="ASH">
+                                    <button type="submit" class="btn-details">Suivre cette aide</button>
+                                </form>
+
                             <?php else: ?>
-                                <p class="aid-description">Concerne uniquement les EHPAD/Autonomie avec faibles revenus.</p>
+                                <p class="aid-description">Conditions non remplies (Ressources ou Logement).</p>
                                 <div class="aid-tags"><span class="tag tag-error">Non éligible</span></div>
                             <?php endif; ?>
                         </div>
@@ -235,6 +209,5 @@ $isVacancesEligible = $isAidant;
             </div>
         </div>
     </div>
-
 </body>
 </html>
