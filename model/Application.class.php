@@ -45,7 +45,7 @@ class Application
     private function __clone() {}
 
     // Empêche d'obtenir une autre instance en deserialisant
-    private function __wakeup() {}
+    public function __wakeup() {}
 
 
     //Lancer la SESSION dans index et eteindre avec ça :
