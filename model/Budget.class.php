@@ -3,14 +3,14 @@ class Budget
 {
     private $depenses;
     private $aides;
-
+    private $montant;
     private $utilisateur;
 
-    public function __construct(array $depenses, array $aides, Utilisateur $utilisateur)
+    public function __construct(float $montant = 0)
     {
-        $this->depenses = $depenses;
-        $this->aides = $aides;
-        $this->utilisateur = $utilisateur;
+        $this->montant = $montant;
+        $this->depenses = [];
+        $this->aides = [];
     }
 
     public function getByUser() {
@@ -18,21 +18,30 @@ class Budget
 
     public function ajouterDepense(Depense $depense) {
         $this->depenses[] = $depense;
+        // on soustrait la dépense au budget directement plus besoin de la calcuer après
+        $this->montant -= $depense->getMontant();
     }
 
     public function ajouterAide(Aide $aide){
         $this->aides[] = $aide;
+        // on ajoute l'aide au budget directement plus besoin de la calcuer après
+        $this->montant += $aide->getMontant();
     }
 
-    public function afficherBudget(){
+    public function historiqueBudget(): string {
+        $historique = "--- HISTORIQUE DES DÉPENSES ---\n";
         foreach ($this->depenses as $uneDepense) {
-            echo $uneDepense->getTitre() . $uneDepense->getCategorie() . $uneDepense->getMontant() .  "\n";
+            $historique .= "- " . $uneDepense->getTitre() . " [" . $uneDepense->getCategorie()->name . "] : " . $uneDepense->getMontant() . "€\n";
         }
+        
+        $historique .= "\n--- HISTORIQUE DES AIDES ---\n";
         foreach ($this->aides as $uneAide) {
-            echo $uneAide->getNom() . $uneAide->getCategorie() . $uneAide->getMontant() .  "\n";
+            $historique .= "- " . $uneAide->getNom() . " [" . $uneAide->getCategorie()->name . "] : " . $uneAide->getMontant() . "€\n";
         }
-    }
 
+        return $historique;
+    }
+/*
     public function retirerDepense(Depense $depense){
         foreach ($this->depenses as $uneDepense) {
             if($uneDepense == $depense){
@@ -50,17 +59,35 @@ class Budget
             }
         }
     }
-
-    public function calculerBudget(){
-        $somme = 0;
-        foreach ($this->aides as $uneAide) {
-            $somme = $somme + $uneAide->getMontant();
+        */
+    public function retirerDepense(Depense $depense) {
+        // On cherche la clé ($key) associée à la dépense
+        foreach ($this->depenses as $key => $uneDepense) {
+            // Identité stricte : est-ce exactement le même objet ?
+            if ($uneDepense === $depense) {
+                unset($this->depenses[$key]); // On retire l'élément à cet index
+                $this->depenses = array_values($this->depenses); // On bouche le trou
+                break; // On arrête de chercher, on l'a trouvé !
+            }
         }
-
-        foreach ($this->depenses as $uneDepense) {
-            $somme = $somme + $uneDepense->getMontant();
-        }
-
-        return $somme;
+        $this->montant += $depense->getMontant(); // On ajoute la dépense retirée au budget
     }
+
+    public function retirerAide(Aide $aide) {
+        foreach ($this->aides as $key => $uneAide) {
+            if ($uneAide === $aide) {
+                unset($this->aides[$key]); 
+                $this->aides = array_values($this->aides);
+                break;
+            }
+        }
+        $this->montant -= $aide->getMontant(); // On soustrait l'aide retirée du budget
+    }
+
+    public function getMontant(): float {
+        return $this->montant;
+    }
+        
+
+    
 }
