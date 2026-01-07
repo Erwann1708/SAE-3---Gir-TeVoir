@@ -1,6 +1,5 @@
 <?php
-class Budget
-{
+class Budget{
     private $depenses;
     private $aides;
     private $montant;
@@ -43,18 +42,19 @@ class Budget
     }
 /*
     public function retirerDepense(Depense $depense){
-        foreach ($this->depenses as $uneDepense) {
-            if($uneDepense == $depense){
-                unset($this->depenses[$uneDepense]); // suppr la depense
+        foreach ($this->depenses as $index=>$uneDepense) {
+            if($uneDepense === $depense){
+                unset($this->depenses[$index]); // suppr la depense
                 $this->depenses = array_values($this->depenses); //re indexer le tableau
+                return;
             }
         }
     }
 
     public function retirerAide(Aide $aide){
-        foreach ($this->aides as $uneAide) {
+        foreach ($this->aides as $index=>$uneAide) {
             if($uneAide == $aide){
-                unset($this->aides[$uneAide]); // suppr l'aide financière
+                unset($this->aides[$index]); // suppr l'aide financière
                 $this->aides = array_values($this->aides); //re indexer le tableau
             }
         }

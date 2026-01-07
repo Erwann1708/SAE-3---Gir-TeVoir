@@ -1,0 +1,5 @@
+1|mdp123|Dupont|Jean|2003-04-12
+2|mdp456|Dupont|Marie|2005-06-20
+3|mdp789|Martin|Paul|2000-01-15
+4|mdp111|Durand|Alice|1998-09-03
+5|mdp222|Bernard|Lucas|2002-11-22

@@ -1,5 +1,6 @@
 <?php
-class Aide{
+require_once(__DIR__ . '/Categorie.enum.php');
+class Aide {
     private $nom;
     private $montant;
     private $categorie;
