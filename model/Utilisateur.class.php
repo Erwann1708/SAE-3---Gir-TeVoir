@@ -1,23 +1,23 @@
 <?php
 class Utilisateur{
-    private $nom;
-    private $prenom;
-    private $email;
-    private $id;
-    private $motDePasse;
-    private $dateDeNaissance;
-    private $familles = array();
+    private string $nom;
+    private string $prenom;
+    private string $email;
+    private string $id;
+    private string $motDePasse;
+    private DateTime $dateDeNaissance;
+    private array $familles = [];
+
 
     private bool $vivant;
 
-    public function __construct(string $nom, string $prenom, string $email, string $id, string $motDePasse, DateTime $dateDeNaissance, Famille $famille)
+    public function __construct(string $nom, string $prenom, string $email, string $id, string $motDePasse, Famille $famille)
     {
         $this->nom = $nom;
         $this->prenom = $prenom;
         $this->email = $email;
         $this->id = $id;
-        $this->motDePasse = $motDePasse;
-        $this->dateDeNaissance = $dateDeNaissance;
+        $this->motDePasse = $this->setMotDePasse($motDePasse);
         $this->familles[] = $famille;
         $this->vivant = true;
     }
@@ -42,14 +42,14 @@ class Utilisateur{
         return $this->id;
     }
     
-    public function getDateDeNaissance()
-    {
-        return $this->dateDeNaissance;
-    }
-    
     public function getFamilles()
     {
         return $this->familles;
+    }
+
+    public function getNom(): string
+    {
+        return $this->nom;
     }
 
     public function setNom(string $nom)
@@ -62,21 +62,21 @@ class Utilisateur{
         $this->prenom = $prenom;
     }
 
-    public function setMotDePasse(string $mdp)
+    public function setMotDePasse(string $mdp, PASSWORD_DEFAULT)
     {
-        $this->motDePasse = $mdp;
+        $this->motDePasse = password_hash($mdp, PASSWORD_DEFAULT);
     }
 
-    public function setDateDeNaissance(string $Date)
+    public function verifierMotDePasse(string $mdp): bool
     {
-        $this->dateDeNaissance = $Date;
+        return password_verify($mdp, $this->motDePasse);
     }
 
-    public function setMort(){
+    public function mourir(){
         $this->vivant = false;
     }
 
-    public function setVivant(){
+    public function vivre(){
         $this->vivant = true;
     }
 
@@ -87,10 +87,11 @@ class Utilisateur{
 
     public function supprimerFamille(Famille $famille)
     {
-        foreach ($this->familles as $uneFamille) {
-            if($uneFamille == $famille){
-                unset($this->familles[$uneFamille]); // suppr l'aide financière
+        foreach ($this->familles as $index => $uneFamille) {
+            if($uneFamille === $famille){
+                unset($this->familles[$index]); // suppr l'aide financière
                 $this->familles = array_values($this->familles); //re indexer le tableau
+                return;
             }
         }
     }
