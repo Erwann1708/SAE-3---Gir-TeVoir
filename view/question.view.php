@@ -25,7 +25,7 @@
             <div class="form-container">
                 <h2 class="form-title">Vos informations</h2>
                 
-                <form id="simulatorForm" action="result.view.php" method="POST" class="question-form">
+                <form id="simulatorForm" action="/SAE_3.01/controler/result.ctrl.php" method="POST" class="question-form">
                     
                     <div class="form-group">
                         <label>Vous accompagnez un proche en situation de handicap, malade ou en perte d'autonomie ? <span class="required-star">*</span></label>

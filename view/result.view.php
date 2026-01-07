@@ -88,7 +88,7 @@ $isVacancesEligible = $isAidant;
         <div class="simulator-box">
             
             <div class="breadcrumb">
-                <a href="/SAE_3.01/controler/home.ctrl.php">Accueil</a> > <a href="question.view.php">Simulateur</a> > Résultats
+                <a href="/SAE_3.01/controler/home.ctrl.php">Accueil</a> > <a href="/SAE_3.01/controler/question.ctrl.php">Simulateur</a> > Résultats
             </div>
 
             <div class="form-container">
@@ -229,7 +229,7 @@ $isVacancesEligible = $isAidant;
                     </div>
 
                 </div> <div class="actions form-actions">
-                    <a href="question.view.php" class="btn btn-restart">Modifier mes réponses</a>
+                    <a href="/SAE_3.01/controler/question.ctrl.php" class="btn btn-restart">Modifier mes réponses</a>
                 </div>
 
             </div>
