@@ -8,13 +8,13 @@ try {
     printCol("=== TESTS DES CLASSES DE DONNÉES (ENTITÉS) ===\n", 'green');
 
     // On prépare une catégorie pour nos objets
-    $cat = Categorie::cases()[0]; 
+    $cat = Categorie::cases()[1]; 
 
     // --- TEST CLASSE DEPENSE ---
     print("Test de la classe Depense (Constructeur et Getters) : ");
     $titre = "Achat Croquettes";
     $montant = 45.50;
-    $uneDepense = new Depense($titre, $montant, $cat);
+    $uneDepense = new Depense($titre, $montant, $cat,1);
 
     if ($uneDepense->getTitre() !== $titre) {
         throw new Exception("Le titre de la dépense est incorrect.");
