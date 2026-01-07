@@ -17,7 +17,8 @@ class Utilisateur{
         $this->prenom = $prenom;
         $this->email = $email;
         $this->id = $id;
-        $this->motDePasse = $this->setMotDePasse($motDePasse);
+        $this->motDePasse = $motDePasse;
+        $this->setMotDePasse($motDePasse);
         $this->familles[] = $famille;
         $this->vivant = true;
     }
@@ -47,11 +48,6 @@ class Utilisateur{
         return $this->familles;
     }
 
-    public function getNom(): string
-    {
-        return $this->nom;
-    }
-
     public function setNom(string $nom)
     {
         $this->nom = $nom;
@@ -62,7 +58,7 @@ class Utilisateur{
         $this->prenom = $prenom;
     }
 
-    public function setMotDePasse(string $mdp, PASSWORD_DEFAULT)
+    public function setMotDePasse(string $mdp): void
     {
         $this->motDePasse = password_hash($mdp, PASSWORD_DEFAULT);
     }
@@ -100,5 +96,5 @@ class Utilisateur{
     {
         return $this->vivant;
     }
-    
+
 }
