@@ -5,13 +5,13 @@ services:
     container_name: projet_db_dev
     restart: always
     environment:
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: password_dev  # Mot de passe simple pour le dev
-      POSTGRES_DB: nom_de_votre_base
+      POSTGRES_USER: kochoedj
+      POSTGRES_PASSWORD: team10Girtevoir  # Mot de passe simple pour le dev
+      POSTGRES_DB: girtevoir_db
     volumes:
       - db_data_dev:/var/lib/postgresql/data
-      # Optionnel : Charger un jeu de données au démarrage 
-      - ./dump_dev.sql:/docker-entrypoint-initdb.d/init.sql
+      # Optionnel : Charger un jeu de données au démarrage
+      - ./database:/docker-entrypoint-initdb.d
     ports:
       - "5432:5432"
 
@@ -27,9 +27,9 @@ services:
     environment:
       - DB_HOST=db
       - DB_PORT=5432
-      - DB_NAME=nom_de_votre_base
-      - DB_USER=postgres
-      - DB_PASS=password_dev
+      - DB_NAME=girtevoir_db
+      - DB_USER=kochoedj
+      - DB_PASS=team10Girtevoir
       - APP_ENV=development
     volumes:
       - .:/var/www/html  # Montage du dossier courant pour voir les modifs de code en direct
