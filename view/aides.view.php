@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Vos aides - GIR & te voir</title>
-    <link rel="stylesheet" href="/SAE_3.01/view/design/aidestyle.css">
+    <link rel="stylesheet" href="/view/design/aidestyle.css">
 </head>
 <body>
 
@@ -15,7 +15,7 @@
 
     <main class="content-area">
         <nav class="breadcrumb">
-            <a href="/SAE_3.01/controler/home.ctrl.php">Accueil</a> 
+            <a href="/controler/home.ctrl.php">Accueil</a> 
             <span class="separator">></span> 
             <span class="current" id="breadcrumb-current">Vos aides</span>
         </nav>
@@ -34,7 +34,6 @@
                     <?php foreach ($mesAides as $aide): ?>
                         <?php
                             $statut = $aide['statut'];
-                            // Choix de la couleur selon le statut SQL
                             $classColor = ($statut === 'EN_COURS') ? 'orange' : 'green';
                             $textStatut = ($statut === 'EN_COURS') ? 'En cours' : 'Terminé';
                         ?>
@@ -49,7 +48,7 @@
                 <?php else: ?>
                     <p style="text-align:center; padding:30px; color:#7f8c8d;">
                         Aucune aide suivie. <br>
-                        <a href="/SAE_3.01/controler/question.ctrl.php" style="color:#6c5ce7; font-weight:bold;">Faire une simulation</a>
+                        <a href="/controler/question.ctrl.php" style="color:#6c5ce7; font-weight:bold;">Faire une simulation</a>
                     </p>
                 <?php endif; ?>
 

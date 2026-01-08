@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Connexion - GIR & te voir</title>
-  <link rel="stylesheet" href="/SAE_3.01/view/design/loginstyle.css">
+  <link rel="stylesheet" href="/view/design/loginstyle.css">
 </head>
 <body>
 
@@ -12,7 +12,7 @@
     <h1 class="title">GIR &amp; te voir</h1>
     <h2 class="subtitle">Se connecter</h2>
 
-    <form class="form" action="/SAE_3.01/controler/home.ctrl.php">
+    <form class="form" action="/controler/home.ctrl.php">
       <div class="input-group">
         <span class="icon">✉️</span>
         <input type="email" placeholder="Adresse mail" required>
@@ -30,7 +30,7 @@
 
       <button class="btn-primary" type="submit">Se connecter</button>
 
-      <p class="footer-text">Pas de compte ?<a href="/SAE_3.01/controler/createaccount.ctrl.php"><strong> S'inscrire</strong></a></p>
+      <p class="footer-text">Pas de compte ?<a href="/controler/createaccount.ctrl.php"><strong> S'inscrire</strong></a></p>
     </form>
   </div>
 
