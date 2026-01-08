@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Budget - GIR & te voir</title>
-    <link rel="stylesheet" href="/SAE_3.01/view/design/budgetstyle.css">
+    <link rel="stylesheet" href="/view/design/budgetstyle.css">
 </head>
 <body>
 
@@ -15,7 +15,7 @@
 
     <main class="content-area">
         <nav class="breadcrumb">
-            <a href="/SAE_3.01/controler/home.ctrl.php">Accueil</a> 
+            <a href="/controler/home.ctrl.php">Accueil</a> 
             <span class="separator">></span> 
             <span class="current">Budget</span>
         </nav>

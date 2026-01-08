@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mon compte - GIR & te voir</title>
-    <link rel="stylesheet" href="/SAE_3.01/view/design/accountstyle.css">
+    <link rel="stylesheet" href="/view/design/accountstyle.css">
 </head>
 <body>
 
@@ -15,7 +15,7 @@
 
     <main class="content-area">
         <nav class="breadcrumb">
-            <a href="/SAE_3.01/controler/home.ctrl.php">Accueil</a> 
+            <a href="/controler/home.ctrl.php">Accueil</a> 
             <span class="separator">></span> 
             <span class="current">Mon compte</span>
         </nav>
@@ -81,7 +81,7 @@
         </div>
 
         <div class="logout-container">
-            <a href="/SAE_3.01/view/main.view.php" class="btn-logout">
+            <a href="/view/main.view.php" class="btn-logout">
                 <svg class="logout-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M15 3H19C20.1046 3 21 3.89543 21 5V19C21 20.1046 20.1046 21 19 21H15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                     <path d="M10 17L15 12L10 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
