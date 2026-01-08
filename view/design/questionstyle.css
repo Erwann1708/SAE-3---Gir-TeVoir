@@ -1,0 +1,306 @@
+/* --- Base --- */
+html, body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background-color: #f0f2f5;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* --- Header Violet --- */
+.main-header {
+    background-color: #6c5ce7;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 15px;
+    position: relative;
+    z-index: 3000;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.header-logo {
+    color: white;
+    font-size: 1.2rem;
+    font-weight: bold;
+    margin: 0;
+    flex-grow: 1;
+    text-align: center; /* Centrer le titre comme sur l'app mobile souvent */
+}
+
+/* Ajustement pour que le logo soit bien placé si on veut le centrer parfaitement */
+.main-header > div:first-child {
+    flex: 0 0 50px;
+}
+.main-header > .menu-burger {
+    flex: 0 0 50px;
+    align-items: flex-end;
+}
+
+.user-badge img {
+    width: 35px;
+    height: 35px;
+    background: white;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.menu-burger {
+    background: none;
+    border: none;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    cursor: pointer;
+    padding: 0;
+}
+
+.menu-burger span {
+    width: 25px;
+    height: 3px;
+    background: white;
+    border-radius: 2px;
+}
+
+/* --- Zone Grise du Simulateur --- */
+.content-area {
+    padding: 15px;
+    height: calc(100vh - 60px);
+    box-sizing: border-box;
+}
+
+.simulator-box {
+    background-color: #cfd8dc; /* Gris bleuté de la maquette */
+    border-radius: 10px;
+    height: 100%;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    /* Ajout important : permet de scroller si le formulaire est long */
+    overflow-y: auto; 
+}
+
+.breadcrumb {
+    font-size: 0.85rem;
+    font-weight: bold;
+    color: #455a64;
+    margin: 0 0 20px 0; /* Réduit un peu par rapport à la maquette vide */
+}
+
+.breadcrumb a {
+    text-decoration: none;
+    color: #6c5ce7;
+}
+
+/* --- Boutons Généraux --- */
+.actions {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    align-items: center;
+}
+
+.btn {
+    text-decoration: none;
+    width: 100%;
+    max-width: 300px;
+    padding: 14px;
+    border-radius: 25px;
+    font-weight: bold;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s, box-shadow 0.2s;
+    border: none;
+    cursor: pointer;
+}
+
+.btn:active {
+    transform: scale(0.98);
+}
+
+.btn-start {
+    background-color: #6c5ce7;
+    color: white;
+    box-shadow: 0 4px 10px rgba(108, 92, 231, 0.3);
+}
+
+.btn-cancel {
+    background-color: #e57373; /* Rouge corail */
+    color: white;
+    box-shadow: 0 4px 10px rgba(229, 115, 115, 0.3);
+}
+
+.icon-close {
+    background: white;
+    color: #e57373;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 10px;
+    font-size: 0.7rem;
+    font-weight: bold;
+}
+
+/* =========================================
+   --- AJOUTS SPÉCIFIQUES FORMULAIRE ---
+   ========================================= */
+
+.form-container {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 600px; /* Limite la largeur sur grand écran */
+    margin: 0 auto;
+}
+
+.form-title {
+    font-size: 1.5rem;
+    color: #263238;
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+.question-form {
+    width: 100%;
+}
+
+.form-group {
+    margin-bottom: 20px;
+    background-color: rgba(255, 255, 255, 0.6); /* Fond blanc translucide pour les questions */
+    padding: 15px;
+    border-radius: 8px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #37474f;
+    font-size: 0.95rem;
+}
+
+/* Styles des Inputs */
+input[type="text"],
+input[type="number"],
+select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #b0bec5;
+    border-radius: 6px;
+    font-size: 1rem;
+    box-sizing: border-box;
+    font-family: inherit;
+    background-color: #fff;
+    transition: border-color 0.2s;
+}
+
+input[type="text"]:focus,
+input[type="number"]:focus,
+select:focus {
+    border-color: #6c5ce7;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(108, 92, 231, 0.1);
+}
+
+/* Style spécifique pour les boutons Radio */
+.radio-group {
+    display: flex;
+    gap: 15px;
+}
+
+.radio-option {
+    flex: 1;
+    cursor: pointer;
+    position: relative;
+}
+
+.radio-option input[type="radio"] {
+    display: none; /* Cache le vrai bouton radio */
+}
+
+.radio-option span {
+    display: block;
+    text-align: center;
+    padding: 10px;
+    background: white;
+    border: 1px solid #b0bec5;
+    border-radius: 6px;
+    color: #455a64;
+    transition: all 0.2s;
+}
+
+/* Quand le radio est checké */
+.radio-option input[type="radio"]:checked + span {
+    background-color: #6c5ce7;
+    color: white;
+    border-color: #6c5ce7;
+    box-shadow: 0 2px 5px rgba(108, 92, 231, 0.3);
+}
+
+.form-actions {
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+
+/* Classe pour cacher les sous-questions au chargement */
+.hidden-question {
+    display: none;
+    opacity: 0;
+    transition: opacity 0.3s ease-in-out;
+    
+    /* Un style un peu différent pour montrer que c'est une sous-question */
+    border-left: 4px solid #6c5ce7; 
+    background-color: #f1f2f6; /* Un gris très clair, différent du blanc */
+    margin-left: 20px; /* Décalage vers la droite */
+}
+
+/* Optionnel : changer la couleur du label des sous-questions */
+.hidden-question label {
+    color: #5e35b1;
+}
+
+/* =========================================
+   --- GESTION DES ERREURS & OBLIGATOIRE ---
+   ========================================= */
+
+/* L'astérisque rouge */
+.required-star {
+    color: #e57373;
+    font-weight: bold;
+    margin-left: 4px;
+}
+
+/* La note d'information au dessus du bouton */
+.form-note {
+    font-size: 0.9rem;
+    color: #546e7a;
+    margin-bottom: 15px;
+    font-style: italic;
+}
+
+/* L'état d'erreur appliqué au form-group (Juste le rouge, pas de texte) */
+.form-group.error {
+    border: 2px solid #e57373; /* Rouge */
+    background-color: #ffebee; /* Fond rouge très pâle */
+    animation: shake 0.3s ease-in-out;
+}
+
+/* Animation de vibration */
+@keyframes shake {
+    0% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    50% { transform: translateX(5px); }
+    75% { transform: translateX(-5px); }
+    100% { transform: translateX(0); }
+}

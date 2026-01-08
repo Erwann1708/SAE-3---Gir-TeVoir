@@ -3,7 +3,7 @@
 class ResultatAide{
 
     private date $dateSimulation;
-    private array = array(); $aidesTrouvees;
+    private array $aidesTrouvees;
 
 
 
