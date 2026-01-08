@@ -1,13 +1,9 @@
 <?php
 
 require_once(__DIR__ . '/../framework/DAL.php');
-// On inclut les fichiers nécessaires (vérifie bien tes chemins !)
 require_once(__DIR__ . '/../model/DepenseDAO.php');
 require_once(__DIR__ . '/../model/Depense.class.php');
-// Vérifie que le nom de ton fichier est bien celui-ci
 require_once(__DIR__ . '/../model/Categorie.enum.php'); 
-
-// Fonctions d'aide (OK, printCol...) fournies par le prof
 require_once(__DIR__ . '/../test/helper.php');
 
 try {
@@ -25,9 +21,6 @@ try {
     // --- 1. Test d'INSERTION (save) ---
     print("Test d'insertion (save) : ");
     
-    // CORRECTION 1 : Ajout du point-virgule à la fin
-    // Note : Pour que "->value" fonctionne, ton Enum doit être "enum Categorie: string"
-    // Si tu as laissé l'Enum simple, utilise "Categorie::COURSES->name"
     $depense = new Depense("Kebab Test", 8.50, Categorie::COURSES->value); 
     
     // On tente la sauvegarde
@@ -55,7 +48,6 @@ try {
         throw new Exception("La dépense ID $newId est introuvable en base.");
     }
 
-    // CORRECTION 2 : On attend "Kebab Test" (ce qu'on a inséré), pas "Test Pizza"
     $expectedTitre = "Kebab Test";
     
     if ($readDepense->getTitre() != $expectedTitre) {

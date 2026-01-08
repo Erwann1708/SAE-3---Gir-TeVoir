@@ -1,5 +1,6 @@
 <?php
 
+require_once 'model/DepenseDAO.php';
 // Inclusion du framework
 include_once(__DIR__."/../framework/view.class.php");
 

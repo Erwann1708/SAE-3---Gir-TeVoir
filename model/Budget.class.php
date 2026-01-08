@@ -1,9 +1,14 @@
 <?php
-class Budget{
+class Budget {
     private $depenses;
     private $aides;
     private $montant;
-    private $utilisateur;
+    
+    // Identifiants BDD
+    private int $id = -1; 
+    
+    // --- MODIFICATION ICI : On stocke l'ID de la famille ---
+    private int $familleId = -1; 
 
     public function __construct(float $montant = 0)
     {
@@ -12,46 +17,86 @@ class Budget{
         $this->aides = [];
     }
 
-    public function getByUser() {
+    // =========================================================
+    // 1. GETTERS / SETTERS POUR LA BASE DE DONNÉES (DAO)
+    // =========================================================
+
+    public function setId(int $id): void { 
+        $this->id = $id; 
     }
+    
+    public function getId(): int { 
+        return $this->id; 
+    }
+
+    // C'est ici qu'on fait le lien avec ta table 'famille' dans la BDD
+    public function setFamilleId(int $id): void { 
+        $this->familleId = $id; 
+    }
+
+    public function getFamilleId(): int { 
+        return $this->familleId; 
+    }
+
+    // =========================================================
+    // 2. GETTERS POUR LA VUE (AFFICHAGE)
+    // =========================================================
+
+    public function getDepenses(): array { 
+        return $this->depenses; 
+    }
+    
+    public function getAides(): array { 
+        return $this->aides; 
+    }
+
+    // =========================================================
+    // 3. LOGIQUE MÉTIER (CALCULS)
+    // =========================================================
 
     public function ajouterDepense(Depense $depense) {
         $this->depenses[] = $depense;
-        // on soustrait la dépense au budget directement plus besoin de la calcuer après
+        // Calcul automatique du reste à vivre
         $this->montant -= $depense->getMontant();
     }
 
     public function ajouterAide(Aide $aide){
         $this->aides[] = $aide;
-        // on ajoute l'aide au budget directement plus besoin de la calcuer après
+        // Calcul automatique
         $this->montant += $aide->getMontant();
     }
 
     public function historiqueBudget(): string {
         $historique = "--- HISTORIQUE DES DÉPENSES ---\n";
         foreach ($this->depenses as $uneDepense) {
-            $historique .= "- " . $uneDepense->getTitre() . " [" . $uneDepense->getCategorie()->name . "] : " . $uneDepense->getMontant() . "€\n";
+            // Petite sécurité si getCategorie renvoie une string ou un objet
+            $cat = $uneDepense->getCategorie();
+            // Si c'est un objet (Enum ou classe), on prend ->name, sinon on affiche direct
+            $nomCat = is_object($cat) ? $cat->name : $cat; 
+            
+            $historique .= "- " . $uneDepense->getTitre() . " [" . $nomCat . "] : " . $uneDepense->getMontant() . "€\n";
         }
         
         $historique .= "\n--- HISTORIQUE DES AIDES ---\n";
         foreach ($this->aides as $uneAide) {
-            $historique .= "- " . $uneAide->getNom() . " [" . $uneAide->getCategorie()->name . "] : " . $uneAide->getMontant() . "€\n";
+            $cat = $uneAide->getCategorie();
+            $nomCat = is_object($cat) ? $cat->name : $cat;
+
+            $historique .= "- " . $uneAide->getNom() . " [" . $nomCat . "] : " . $uneAide->getMontant() . "€\n";
         }
 
         return $historique;
     }
 
     public function retirerDepense(Depense $depense) {
-        // On cherche la clé ($key) associée à la dépense
         foreach ($this->depenses as $key => $uneDepense) {
-            // Identité stricte : est-ce exactement le même objet ?
             if ($uneDepense === $depense) {
-                unset($this->depenses[$key]); // On retire l'élément à cet index
-                $this->depenses = array_values($this->depenses); // On bouche le trou
-                break; // On arrête de chercher, on l'a trouvé !
+                unset($this->depenses[$key]); 
+                $this->depenses = array_values($this->depenses); 
+                break; 
             }
         }
-        $this->montant += $depense->getMontant(); // On ajoute la dépense retirée au budget
+        $this->montant += $depense->getMontant(); 
     }
 
     public function retirerAide(Aide $aide) {
@@ -62,11 +107,11 @@ class Budget{
                 break;
             }
         }
-        $this->montant -= $aide->getMontant(); // On soustrait l'aide retirée du budget
+        $this->montant -= $aide->getMontant(); 
     }
 
     public function getMontant(): float {
         return $this->montant;
     }
-        
 }
+?>
