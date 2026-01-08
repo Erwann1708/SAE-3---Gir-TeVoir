@@ -44,7 +44,7 @@ try {
     }
     OK();
 
-    //printCol("\nBravo mon petit chat ! Tes objets sont solides comme un arbre à chat ! 🐈✨\n", 'green');
+
 
     } catch (Exception $e) {
     FAILED();

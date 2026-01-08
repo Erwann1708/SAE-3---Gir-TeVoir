@@ -5,13 +5,13 @@ class Depense {
     private ?int $id;
     private string $titre;
     private float $montant;
-    private Categorie $categorie;
+    private string $categorie;
 
     /**
      * Le constructeur tel qu'utilisé dans ton DAO :
      * new Depense($titre, $montant, $categorie, $id)
      */
-    public function __construct(string $titre, float $montant, Categorie $categorie, int $id) {
+    public function __construct(string $titre, float $montant, string $categorie, int $id = -1) {
         $this->id = $id;
         $this->titre = $titre;
         $this->montant = $montant;
@@ -34,7 +34,7 @@ class Depense {
         return $this->montant;
     }
 
-    public function getCategorie(): Categorie {
+    public function getCategorie(): string {
         return $this->categorie;
     }
 

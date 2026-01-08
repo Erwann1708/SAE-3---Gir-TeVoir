@@ -1,10 +1,14 @@
 <?php
-enum Categorie
+
+//string pour récupérer la valeur textuelle
+enum Categorie: string 
 {    
-    case COURSES;
-    case LOYER;
-    case MEDICAMENTS;
-    case MATERIEL_MEDICAL;
-    case DIVERS;
-    case AIDE;
+    //Valeur qui correspondent aux check de la bd
+    case COURSES          = 'COURSES';
+    case LOYER            = 'LOYER';
+    case MEDICAMENTS      = 'MEDICAMENTS';
+    case MATERIEL_MEDICAL = 'MATERIEL_MEDICAL';
+    case DIVERS           = 'DIVERS';
+    case AIDE             = 'AIDE';
 }
+?>

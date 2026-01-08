@@ -30,7 +30,7 @@ create table depense(
     depense_id SERIAL PRIMARY KEY,
     budget_id INTEGER NOT NULL REFERENCES budget(budget_id), 
     utilisateur_id INTEGER NOT NULL REFERENCES utilisateur(utilisateur_id),
-    categorie VARCHAR(50) CHECK (categorie IN ('Logement', 'Santé', 'Vie quotidienne', 'Transports et véhicules', 'Loisirs')),
+    categorie VARCHAR(50) CHECK (categorie IN ('COURSES', 'LOYER', 'MEDICAMENTS', 'MATERIEL_MEDICAL', 'DIVERS', 'AIDE')),
     nom VARCHAR(100),
     montant NUMERIC(10,2),
     date_dep DATE
