@@ -4,11 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Accueil - GIR & te voir</title>
-<<<<<<< HEAD
-  <link rel="stylesheet" href="/SAE/view/design/homestyle.css">
-=======
-  <link rel="stylesheet" href="/view/design/homestyle.css">
->>>>>>> 94c21245bbf5da2ee5b45a69b2e9dc6a53ce9c7b
+  <link rel="stylesheet" href="../view/design/homestyle.css">
 </head>
 <body>
 
