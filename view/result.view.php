@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Simulateur - Résultats</title>
     
-    <link rel="stylesheet" href="/SAE_3.01/view/design/questionstyle.css">
-    <link rel="stylesheet" href="/SAE_3.01/view/design/resultstyle.css">
+    <link rel="stylesheet" href="../view/design/questionstyle.css">
+    <link rel="stylesheet" href="../view/design/resultstyle.css">
     
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
 </head>
@@ -21,8 +21,8 @@
         <div class="simulator-box">
             
             <div class="breadcrumb">
-                <a href="/SAE_3.01/controler/home.ctrl.php">Accueil</a> > 
-                <a href="/SAE_3.01/controler/question.ctrl.php">Simulateur</a> > Résultats
+                <a href="../controler/home.ctrl.php">Accueil</a> > 
+                <a href="../controler/question.ctrl.php">Simulateur</a> > Résultats
             </div>
 
             <div class="form-container">
@@ -194,7 +194,7 @@
                 </div>
                 
                 <div class="actions form-actions">
-                    <a href="/SAE_3.01/controler/question.ctrl.php" class="btn btn-restart">Modifier mes réponses</a>
+                    <a href="../controler/question.ctrl.php" class="btn btn-restart">Modifier mes réponses</a>
                 </div>
 
             </div>
@@ -217,7 +217,7 @@
             formData.append('is_ajax', '1');
 
             // 3. Envoyer vers le contrôleur
-            fetch('/SAE_3.01/controler/aides.ctrl.php', {
+            fetch('../controler/aides.ctrl.php', {
                 method: 'POST',
                 body: formData
             })
