@@ -15,6 +15,9 @@ RUN docker-php-ext-install pdo pdo_pgsql pgsql
 # 3. Activation du module Apache Rewrite
 RUN a2enmod rewrite
 
+# Autoriser Git à faire confiance au dossier monté
+RUN git config --global --add safe.directory /var/www/html
+
 # 4. === AJOUT ICI : INSTALLATION DE COMPOSER ===
 # On copie l'exécutable Composer depuis l'image officielle Docker de Composer
 COPY --from=composer:latest /usr/bin/composer /usr/bin/composer

@@ -1,0 +1,150 @@
+/* --- Conteneur grille pour les cartes (au cas où il y en ait plusieurs) --- */
+.results-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 100%;
+    margin-bottom: 30px;
+}
+
+/* --- Style de la Carte --- */
+.aid-card {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    overflow: hidden;
+    transition: transform 0.2s;
+    border-left: 6px solid #ccc; /* Couleur par défaut */
+}
+
+.aid-card:hover {
+    transform: translateY(-3px);
+}
+
+/* --- Variations Eligible / Non Eligible --- */
+
+/* VERT pour Eligible */
+.aid-card.eligible {
+    border-left-color: #27ae60;
+}
+.aid-card.eligible .aid-icon {
+    color: #27ae60;
+}
+
+/* ROUGE pour Non Eligible */
+.aid-card.not-eligible {
+    border-left-color: #e74c3c;
+    background-color: #fafafa; /* Fond légèrement grisé pour montrer que c'est inactif */
+}
+.aid-card.not-eligible .aid-icon {
+    color: #e74c3c;
+}
+.aid-card.not-eligible .aid-title {
+    color: #7f8c8d;
+}
+
+/* --- Header de la carte --- */
+.aid-header {
+    display: flex;
+    align-items: center;
+    padding: 20px;
+    border-bottom: 1px solid #f0f2f5;
+}
+
+.aid-icon {
+    font-size: 1.8rem;
+    margin-right: 15px;
+}
+
+.aid-title {
+    margin: 0;
+    font-size: 1.2rem;
+    color: #2c3e50;
+}
+
+/* --- Corps de la carte --- */
+.aid-body {
+    padding: 20px;
+}
+
+.aid-description {
+    margin: 0 0 15px 0;
+    color: #546e7a;
+    line-height: 1.5;
+}
+
+/* Liste des raisons du refus */
+.reasons-list {
+    margin: 10px 0;
+    padding-left: 20px;
+    color: #e74c3c;
+    font-size: 0.9rem;
+}
+
+/* --- Tags / Badges --- */
+.aid-tags {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.tag {
+    font-size: 0.8rem;
+    padding: 5px 10px;
+    border-radius: 15px;
+    background-color: #eceff1;
+    color: #455a64;
+    font-weight: bold;
+}
+
+.tag-success {
+    background-color: #d4edda;
+    color: #155724;
+}
+
+.tag-error {
+    background-color: #f8d7da;
+    color: #721c24;
+}
+
+/* --- Bouton d'action dans la carte --- */
+.btn-details {
+    display: inline-block;
+    background-color: #6c5ce7;
+    color: white;
+    padding: 8px 16px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: background 0.2s;
+}
+
+.btn-details:hover {
+    background-color: #5b4cc4;
+}
+
+
+.btn-restart {
+    background-color: #455a64; 
+    color: white; 
+    text-align: center;
+    text-decoration: none;
+    padding: 12px 24px;
+    border-radius: 25px;
+    font-weight: bold;
+    display: inline-block;
+}
+
+.btn-details.suivi {
+    background-color: #27ae60 !important;
+    color: white;
+    cursor: default;
+    pointer-events: none;
+    opacity: 0.9;
+    border: 1px solid #219150;
+    transition: all 0.3s ease;
+}
+
+.btn-details.suivi i {
+    margin-right: 5px;
+}
