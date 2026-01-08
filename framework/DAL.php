@@ -13,6 +13,7 @@ class DAL {
 
         $dsn = "pgsql:host=$host;port=$port;dbname=$dbName";
 
+
         try {
             $this->db = new PDO($dsn, $user, $password);
             $this->db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
