@@ -1,6 +1,6 @@
 <?php
 class Famille{
-    private int $id;
+    private static int $nextId = 1;
     private string $nom;
     private ?Utilisateur $personneAides = null;
     private array $aidants;
@@ -11,11 +11,11 @@ class Famille{
     public function __construct(Utilisateur $aidantAdmin, string $nom)
     {
         $this->aidantAdmin = $aidantAdmin;
-        //$aidantAdmin->ajouterFamille($this,ROLE::ADMIN);
+        $aidantAdmin->ajouterFamille($this,ROLE::ADMIN);
         $this->nom = $nom;
         $this->aidants = [];
         $this->personnelsPro = [];
-        $this->id = -1;
+        $this->id = self::$nextId++; //Incremente l'Id à chaque nouvelle famille. Pour remplacer la BD le temps des tests
         $this->codeInvitation = rand(100000, 999999);
     }
 
@@ -124,7 +124,7 @@ class Famille{
             $this->personnelsPro = array_values($this->personnelsPro);
             return;
         }
-}
+        }
     }
     throw new Exception("Le membre n'existe pas dans ce rôle"); 
     }

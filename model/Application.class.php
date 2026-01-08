@@ -26,18 +26,23 @@ class Application
     {
         $familles = $utilisateur->getFamilles();
 
-        if (count($familles) === 1) {
-            return reset($familles);
+        if (count($familles) === 0) {
+            throw new RuntimeException("L'utilisateur n'appartient à aucune famille");
         }
+
         if ($familleIdChoisie === null) {
-            throw new RuntimeException('Erreur : Il y plusieurs familles, il faut en choisir une.');
+            if (count($familles) === 1) {
+                return $familles[0];
+            }
+            throw new RuntimeException("Plusieurs familles, ID obligatoire");
         }
 
-        if (!isset($familles[$familleIdChoisie])) {
-            throw new InvalidArgumentException('Famille invalide.');
+        foreach ($familles as $famille) {
+                if ($famille->getId() === $familleIdChoisie) {
+                    return $famille;
+                }
         }
-
-        return $familles[$familleIdChoisie];
+        throw new InvalidArgumentException("Famille introuvable");
     }
 
 

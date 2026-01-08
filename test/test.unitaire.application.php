@@ -17,20 +17,13 @@ $app1 = Application::getInstance();
 $app2 = Application::getInstance();
 assertTrue($app1 === $app2, "Application::getInstance() renvoie toujours la même instance");
 
-// Test 2 : choisirFamille avec une seule famille
+//ChoisirFamille avec l'utilisateurs qui est dans une seule famille
 $admin = new Utilisateur("Dupont", "Jean", "admin@test.com", "secret");
 $famille = new Famille($admin, "FamilleTest");
+$choisie = $app1->choisirFamille($admin);
+assertTrue($famille === $choisie, "La seule famille de l'user à bien été choisie");
 
-// Une seule famille -> doit retourner cette famille
-try {
-    $choisie = $app1->choisirFamille($admin);
-    echo "ECHEC : Exception attendue pour plusieurs familles sans ID\n";
-} catch (RuntimeException $e) {
-    echo "OK : Exception levée pour plusieurs familles sans ID\n";
-}
-
-/*
-// Test 3 : choisirFamille avec plusieurs familles sans ID -> exception attendue
+//ChoisirFamille avec plusieurs familles sans ID : Exception attendue
 $famille2 = new Famille($admin, "DeuxièmeFamille");
 try {
     $app1->choisirFamille($admin);
@@ -39,7 +32,7 @@ try {
     echo "OK : Exception levée pour plusieurs familles sans ID\n";
 }
 
-// Test 4 : choisirFamille avec ID invalide -> exception attendue
+//ChoisirFamille avec ID invalide -> exception attendue
 try {
     $app1->choisirFamille($admin, 999); // ID inexistant
     echo "ECHEC : Exception attendue pour ID invalide\n";
@@ -47,11 +40,11 @@ try {
     echo "OK : Exception levée pour ID invalide\n";
 }
 
-// Test 5 : detruireSession (on peut juste appeler pour vérifier qu'il n'y a pas d'erreur)
+// Detruire la session en cours (peut pas tester car il faut session_start() de lancé)
 $app1->detruireSession();
 echo "OK : detruireSession() appelé sans erreur\n";
-
-// Tests non implémentés : creerCompte et authentifier
+/*
+// creerCompte et authentifier
 try {
     $app1->creerCompte("Test", "test@test.com", "pwd", new DateTime());
     echo "ECHEC : creerCompte devrait lever LogicException\n";

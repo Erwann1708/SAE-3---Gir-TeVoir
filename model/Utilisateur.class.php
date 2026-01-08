@@ -95,5 +95,4 @@ class Utilisateur{
     {
         return $this->vivant;
     }
-
 }
