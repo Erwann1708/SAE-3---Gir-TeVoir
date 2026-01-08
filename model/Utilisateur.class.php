@@ -3,11 +3,9 @@ class Utilisateur{
     private string $nom;
     private string $prenom;
     private string $email;
-    private string $id;
+    private int $id;
     private string $motDePasse;
     private array $familles;
-
-
     private bool $vivant;
 
     public function __construct(string $nom, string $prenom, string $email, string $motDePasse)

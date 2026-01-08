@@ -3,11 +3,13 @@ utilisateur_id SERIAL UNIQUE NOT NULL primary key,
 mdp VARCHAR(100),
 nom varchar(50),
 prenom varchar(50), 
+mail varchar,
 datenaissance date
 );
 
 create table famille(
-famille_id SERIAL UNIQUE NOT NULL primary key
+famille_id SERIAL UNIQUE NOT NULL primary key,
+nom varchar(50)
 );
 
 create table budget(

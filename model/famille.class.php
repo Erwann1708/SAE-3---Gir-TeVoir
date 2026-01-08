@@ -1,6 +1,6 @@
 <?php
 class Famille{
-    private static int $nextId = 1;
+    private int $id;
     private string $nom;
     private ?Utilisateur $personneAides = null;
     private array $aidants;
@@ -15,13 +15,8 @@ class Famille{
         $this->nom = $nom;
         $this->aidants = [];
         $this->personnelsPro = [];
-        $this->id = self::$nextId++; //Incremente l'Id à chaque nouvelle famille. Pour remplacer la BD le temps des tests
+        $this->id = -1; //self::$nextId++; //Incremente l'Id à chaque nouvelle famille. Pour remplacer la BD le temps des tests
         $this->codeInvitation = rand(100000, 999999);
-    }
-
-    public function getMembres(){
-        /***** INUTILE *****/
-
     }
 
     public function getId():int{
@@ -50,6 +45,10 @@ class Famille{
 
     public function getCodeInvitation():int{
         return $this->codeInvitation;
+    }
+
+    public function setId(int $id){
+        $this->id = $id;
     }
 
     public function ajouterMembre(Utilisateur $user, Role $role){
