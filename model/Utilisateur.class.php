@@ -5,21 +5,20 @@ class Utilisateur{
     private string $email;
     private string $id;
     private string $motDePasse;
-    private DateTime $dateDeNaissance;
-    private array $familles = [];
+    private array $familles;
 
 
     private bool $vivant;
 
-    public function __construct(string $nom, string $prenom, string $email, string $id, string $motDePasse, Famille $famille)
+    public function __construct(string $nom, string $prenom, string $email, string $motDePasse)
     {
         $this->nom = $nom;
         $this->prenom = $prenom;
         $this->email = $email;
-        $this->id = $id;
+        $this->id = -1;
         $this->motDePasse = $motDePasse;
         $this->setMotDePasse($motDePasse);
-        $this->familles[] = $famille;
+        $this->familles = [];
         $this->vivant = true;
     }
 
@@ -76,7 +75,7 @@ class Utilisateur{
         $this->vivant = true;
     }
 
-    public function ajouterFamille(Famille $famille)
+    public function ajouterFamille(Famille $famille, Role $role)
     {
         $this->familles[] = $famille;
     }
