@@ -1,25 +1,25 @@
 <?php
 
+
+
 require_once (__DIR__ . '/../model/Repertoire.class.php');
 require_once (__DIR__ . '/../model/Utilisateur.class.php');
 require_once (__DIR__ . '/../model/Element.class.php');
 
-class RepertoireTest extends TestCase {
-    
-    private $utilisateur;
+    $admin = new Utilisateur("Dupont", "Jean", "admin@test.com", "secret");
 
     //on créer une copie de l'utilisateur
-    protected function setUp(): void {
-        $this->utilisateur = $this->createMock(Utilisateur::class);
+     function setUp(): void {
+        $this->$admin = $this->createMock(Utilisateur::class);
     }
 
     //test sur le calcul de la taille
-    public function testGetTailleCalcule() {
+     function testGetTailleCalcule() {
         $repertoire = new Repertoire("rep1", $this->utilisateur);
         
         // on créer 2 éléments qu'on va ajt dans le répertoire
         $f1 = $this->createMock(Element::class);
-        $f1->method('getTaille')->willReturn(10);
+        $f1->method('getTaille')->willReturn(10); // on donne une taille de 10 à l'élément f1
         
         $f2 = $this->createMock(Element::class);
         $f2->method('getTaille')->willReturn(20);
@@ -27,12 +27,12 @@ class RepertoireTest extends TestCase {
         $repertoire->ajouter($f1);
         $repertoire->ajouter($f2);
 
-        // Taille attendue = 0 (dossier) + 10 + 20 = 34
+        // taille attendue = 0 (dossier) + 10 + 20 = 34
         $this->assertEquals(30, $repertoire->getTaille());
     }
 
     // date la plus récente
-    public function testGetDateModifRec() {
+     function testGetDateModifRec() {
         $repertoire = new Repertoire("rep2", $this->utilisateur);
         
         $ancien = $this->createMock(Element::class);
@@ -49,7 +49,7 @@ class RepertoireTest extends TestCase {
 
     // recherche d'un élément existant
 
-    public function testRechercherElement() {
+     function testRechercherElement() {
         $repertoire = new Repertoire("rep3", $this->utilisateur); // dossier parent
         $sous_rep = new Repertoire("docs", $this->utilisateur); // dossier dans "rep3" 
         
@@ -66,8 +66,7 @@ class RepertoireTest extends TestCase {
     }
 
     // recherche d'un élément qui existe pas
-    public function testRechercherElementInexistant() {
+     function testRechercherElementInexistant() {
         $repertoire = new Repertoire("rep4", $this->utilisateur);
         $this->assertEquals("", $repertoire->rechercher("fantome.txt"));
     }
-}

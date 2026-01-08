@@ -12,5 +12,7 @@
             "name": "kochoedj"
         }
     ],
-    "require": {}
+    "require-dev": {
+        "phpunit/phpunit": "*"
+    }
 }
