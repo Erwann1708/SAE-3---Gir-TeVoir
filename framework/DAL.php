@@ -5,13 +5,14 @@ class DAL {
 
     private function __construct() {
         
-        $host = '127.0.0.1';
+        $host = 'db';
         $port = '5432';
-        $dbName = 'girtevoir_db';
-        $user = 'kochoedj';
-        $password = 'team10Girtevoir';
+        $dbName = getenv('DB_NAME');
+        $user = getenv('DB_USER');
+        $password = getenv('DB_PASS');
 
         $dsn = "pgsql:host=$host;port=$port;dbname=$dbName";
+
 
         try {
             $this->db = new PDO($dsn, $user, $password);

@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Simulateur - Questionnaire</title>
-    <link rel="stylesheet" href="/view/design/questionstyle.css">
+    <link rel="stylesheet" href="../view/design/questionstyle.css">
 </head>
 <body>
 
@@ -25,7 +25,7 @@
             <div class="form-container">
                 <h2 class="form-title">Vos informations</h2>
                 
-                <form id="simulatorForm" action="/controler/result.ctrl.php" method="POST" class="question-form">
+                <form id="simulatorForm" action="../controler/result.ctrl.php" method="POST" class="question-form">
                     
                     <div class="form-group">
                         <label>Vous accompagnez un proche en situation de handicap, malade ou en perte d'autonomie ? <span class="required-star">*</span></label>

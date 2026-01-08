@@ -4,8 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Simulateur - Résultats</title>
-    <link rel="stylesheet" href="/view/design/questionstyle.css">
-    <link rel="stylesheet" href="/view/design/resultstyle.css">
+    
+    <link rel="stylesheet" href="../view/design/questionstyle.css">
+    <link rel="stylesheet" href="../view/design/resultstyle.css">
+    
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
 </head>
 <body>
@@ -19,34 +21,33 @@
         <div class="simulator-box">
             
             <div class="breadcrumb">
-                <a href="/controler/home.ctrl.php">Accueil</a> > 
-                <a href="/controler/question.ctrl.php">Simulateur</a> > Résultats
+                <a href="../controler/home.ctrl.php">Accueil</a> > 
+                <a href="../controler/question.ctrl.php">Simulateur</a> > Résultats
             </div>
 
             <div class="form-container">
-                
                 <h2 class="form-title">Diagnostic de votre situation</h2>
-                
                 <div class="results-grid">
                     
-                    <div class="aid-card <?php echo $isAidant ? 'eligible' : 'not-eligible'; ?>" style="border-left-width: 8px;">
+                    <div class="aid-card <?php echo $isAidant ? 'eligible' : 'not-eligible'; ?>">
                         <div class="aid-header">
                             <div class="aid-icon"><i class="fas fa-hands-helping"></i></div>
                             <h3 class="aid-title">Statut de Proche Aidant</h3>
                         </div>
                         <div class="aid-body">
                             <?php if ($isAidant): ?>
-                                <p class="aid-description"><strong>Statut Validé.</strong> Vous remplissez les conditions pour être reconnu comme proche aidant.</p>
+                                <p class="aid-description"><strong>Statut Validé.</strong> Vous remplissez les 3 critères : lien familial, aide régulière et non professionnelle.</p>
                                 <div class="aid-tags"><span class="tag tag-success">Validé</span></div>
                                 
-                                <form action="aides.ctrl.php" method="POST">
-                                    <input type="hidden" name="action" value="add_aide">
-                                    <input type="hidden" name="nom_aide" value="Statut Proche Aidant">
-                                    <button type="submit" class="btn-details">Suivre cette démarche</button>
-                                </form>
+                                <div class="choix-suivi">
+                                    <span class="choix-label">Suivre cette aide ?</span>
+                                    <label class="radio-option"><input type="radio" name="rad_statut" value="non" checked> Non</label>
+                                    <label class="radio-option"><input type="radio" name="rad_statut" value="oui" onchange="sauvegarderAide('Statut Proche Aidant', this)"> Oui</label>
+                                    <span class="feedback"></span>
+                                </div>
 
                             <?php else: ?>
-                                <p class="aid-description">D'après vos réponses, vous ne semblez pas remplir la définition stricte de "Proche Aidant".</p>
+                                <p class="aid-description"><strong>Non validé.</strong> Il semble vous manquer un critère (fréquence de l'aide ou lien avec le proche).</p>
                                 <div class="aid-tags"><span class="tag">Non validé</span></div>
                             <?php endif; ?>
                         </div>
@@ -54,24 +55,22 @@
 
                     <div class="aid-card <?php echo $isAjpaEligible ? 'eligible' : 'not-eligible'; ?>">
                         <div class="aid-header">
-                            <div class="aid-icon">
-                                <?php echo $isAjpaEligible ? '<i class="fas fa-check-circle"></i>' : '<i class="fas fa-times-circle"></i>'; ?>
-                            </div>
+                            <div class="aid-icon"><?php echo $isAjpaEligible ? '<i class="fas fa-check-circle"></i>' : '<i class="fas fa-times-circle"></i>'; ?></div>
                             <h3 class="aid-title">AJPA (Allocation Journalière)</h3>
                         </div>
                         <div class="aid-body">
                             <?php if ($isAjpaEligible): ?>
-                                <p class="aid-description">Indemnisation pour congés de proche aidant (Vous êtes salarié/fonctionnaire et aidez un proche GIR 1-4).</p>
+                                <p class="aid-description">Indemnisation journalière pour compenser une perte de salaire lors de congés de proche aidant (GIR 1-4).</p>
                                 <div class="aid-tags"><span class="tag tag-success">Eligible</span></div>
                                 
-                                <form action="aides.ctrl.php" method="POST">
-                                    <input type="hidden" name="action" value="add_aide">
-                                    <input type="hidden" name="nom_aide" value="AJPA">
-                                    <button type="submit" class="btn-details">Suivre cette aide</button>
-                                </form>
-
+                                <div class="choix-suivi">
+                                    <span class="choix-label">Suivre cette aide ?</span>
+                                    <label class="radio-option"><input type="radio" name="rad_ajpa" value="non" checked> Non</label>
+                                    <label class="radio-option"><input type="radio" name="rad_ajpa" value="oui" onchange="sauvegarderAide('AJPA', this)"> Oui</label>
+                                    <span class="feedback"></span>
+                                </div>
                             <?php else: ?>
-                                <p class="aid-description">Conditions non remplies (Statut professionnel ou GIR).</p>
+                                <p class="aid-description">Conditions non remplies : Vous devez être salarié/chômeur et aider un proche en GIR 1 à 4.</p>
                                 <div class="aid-tags"><span class="tag tag-error">Non éligible</span></div>
                             <?php endif; ?>
                         </div>
@@ -79,24 +78,22 @@
 
                     <div class="aid-card <?php echo $isAplEligible ? 'eligible' : 'not-eligible'; ?>">
                         <div class="aid-header">
-                            <div class="aid-icon">
-                                <?php echo $isAplEligible ? '<i class="fas fa-check-circle"></i>' : '<i class="fas fa-times-circle"></i>'; ?>
-                            </div>
+                            <div class="aid-icon"><?php echo $isAplEligible ? '<i class="fas fa-check-circle"></i>' : '<i class="fas fa-times-circle"></i>'; ?></div>
                             <h3 class="aid-title">APL (Aide au Logement)</h3>
                         </div>
                         <div class="aid-body">
                             <?php if ($isAplEligible): ?>
-                                <p class="aid-description">Aide au logement pour votre domicile ou celui d'un proche.</p>
+                                <p class="aid-description">Aide financière pour réduire le montant de votre loyer ou celui de votre proche.</p>
                                 <div class="aid-tags"><span class="tag tag-success">Eligible</span></div>
                                 
-                                <form action="aides.ctrl.php" method="POST">
-                                    <input type="hidden" name="action" value="add_aide">
-                                    <input type="hidden" name="nom_aide" value="APL">
-                                    <button type="submit" class="btn-details">Suivre cette aide</button>
-                                </form>
-
+                                <div class="choix-suivi">
+                                    <span class="choix-label">Suivre cette aide ?</span>
+                                    <label class="radio-option"><input type="radio" name="rad_apl" value="non" checked> Non</label>
+                                    <label class="radio-option"><input type="radio" name="rad_apl" value="oui" onchange="sauvegarderAide('APL', this)"> Oui</label>
+                                    <span class="feedback"></span>
+                                </div>
                             <?php else: ?>
-                                <p class="aid-description">Logement ou résidence incompatible.</p>
+                                <p class="aid-description">Logement incompatible (doit être conventionné) ou condition de résidence non remplie.</p>
                                 <div class="aid-tags"><span class="tag tag-error">Non éligible</span></div>
                             <?php endif; ?>
                         </div>
@@ -104,24 +101,22 @@
 
                     <div class="aid-card <?php echo $isPrimeAdaptEligible ? 'eligible' : 'not-eligible'; ?>">
                         <div class="aid-header">
-                            <div class="aid-icon">
-                                <?php echo $isPrimeAdaptEligible ? '<i class="fas fa-check-circle"></i>' : '<i class="fas fa-times-circle"></i>'; ?>
-                            </div>
+                            <div class="aid-icon"><?php echo $isPrimeAdaptEligible ? '<i class="fas fa-check-circle"></i>' : '<i class="fas fa-times-circle"></i>'; ?></div>
                             <h3 class="aid-title">Ma Prime Adapt'</h3>
                         </div>
                         <div class="aid-body">
                             <?php if ($isPrimeAdaptEligible): ?>
-                                <p class="aid-description">Financement pour l'adaptation du logement (Personne de 70 ans et plus).</p>
+                                <p class="aid-description">Financement de travaux (douche, monte-escalier) pour les +70 ans ou GIR 1-6.</p>
                                 <div class="aid-tags"><span class="tag tag-success">Eligible</span></div>
-                                
-                                <form action="aides.ctrl.php" method="POST">
-                                    <input type="hidden" name="action" value="add_aide">
-                                    <input type="hidden" name="nom_aide" value="Ma Prime Adapt'">
-                                    <button type="submit" class="btn-details">Suivre cette aide</button>
-                                </form>
 
+                                <div class="choix-suivi">
+                                    <span class="choix-label">Suivre cette aide ?</span>
+                                    <label class="radio-option"><input type="radio" name="rad_prime" value="non" checked> Non</label>
+                                    <label class="radio-option"><input type="radio" name="rad_prime" value="oui" onchange="sauvegarderAide('Ma Prime Adapt\'', this)"> Oui</label>
+                                    <span class="feedback"></span>
+                                </div>
                             <?php else: ?>
-                                <p class="aid-description">Condition d'âge non remplie (-70 ans).</p>
+                                <p class="aid-description">Critère d'âge non rempli (vous avez moins de 70 ans).</p>
                                 <div class="aid-tags"><span class="tag tag-error">Non éligible</span></div>
                             <?php endif; ?>
                         </div>
@@ -129,24 +124,22 @@
 
                     <div class="aid-card <?php echo $isVacancesEligible ? 'eligible' : 'not-eligible'; ?>">
                         <div class="aid-header">
-                            <div class="aid-icon">
-                                <?php echo $isVacancesEligible ? '<i class="fas fa-umbrella-beach"></i>' : '<i class="fas fa-times-circle"></i>'; ?>
-                            </div>
+                            <div class="aid-icon"><?php echo $isVacancesEligible ? '<i class="fas fa-umbrella-beach"></i>' : '<i class="fas fa-times-circle"></i>'; ?></div>
                             <h3 class="aid-title">Aides aux Vacances / Répit</h3>
                         </div>
                         <div class="aid-body">
                             <?php if ($isVacancesEligible): ?>
-                                <p class="aid-description">En tant qu'Aidant, vous avez droit à des solutions de répit et des aides pour partir en vacances.</p>
+                                <p class="aid-description">Solutions pour souffler : accueil de jour, hébergement temporaire ou aide financière vacances.</p>
                                 <div class="aid-tags"><span class="tag tag-success">Eligible</span></div>
-                                
-                                <form action="aides.ctrl.php" method="POST">
-                                    <input type="hidden" name="action" value="add_aide">
-                                    <input type="hidden" name="nom_aide" value="Aide au Répit">
-                                    <button type="submit" class="btn-details">Suivre cette aide</button>
-                                </form>
 
+                                <div class="choix-suivi">
+                                    <span class="choix-label">Suivre cette aide ?</span>
+                                    <label class="radio-option"><input type="radio" name="rad_repit" value="non" checked> Non</label>
+                                    <label class="radio-option"><input type="radio" name="rad_repit" value="oui" onchange="sauvegarderAide('Aide au Répit', this)"> Oui</label>
+                                    <span class="feedback"></span>
+                                </div>
                             <?php else: ?>
-                                <p class="aid-description">Réservé aux personnes ayant le statut d'Aidant.</p>
+                                <p class="aid-description">Vous devez avoir le statut officiel d'Aidant pour accéder à ces dispositifs.</p>
                                 <div class="aid-tags"><span class="tag tag-error">Non éligible</span></div>
                             <?php endif; ?>
                         </div>
@@ -154,24 +147,22 @@
 
                     <div class="aid-card <?php echo $isApaEligible ? 'eligible' : 'not-eligible'; ?>">
                         <div class="aid-header">
-                            <div class="aid-icon">
-                                <?php echo $isApaEligible ? '<i class="fas fa-check-circle"></i>' : '<i class="fas fa-times-circle"></i>'; ?>
-                            </div>
+                            <div class="aid-icon"><?php echo $isApaEligible ? '<i class="fas fa-check-circle"></i>' : '<i class="fas fa-times-circle"></i>'; ?></div>
                             <h3 class="aid-title">APA (Allocation Personnalisée d'Autonomie)</h3>
                         </div>
                         <div class="aid-body">
                             <?php if ($isApaEligible): ?>
-                                <p class="aid-description">Aide au maintien à domicile (GIR 1-4, +60 ans).</p>
-                                <div class="aid-tags"><span class="tag tag-success">Eligible</span> <span class="tag">GIR <?php echo isset($gir) ? $gir : '?'; ?></span></div>
-                                
-                                <form action="aides.ctrl.php" method="POST">
-                                    <input type="hidden" name="action" value="add_aide">
-                                    <input type="hidden" name="nom_aide" value="APA">
-                                    <button type="submit" class="btn-details">Suivre cette aide</button>
-                                </form>
+                                <p class="aid-description">L'aide principale pour le maintien à domicile des +60 ans en perte d'autonomie (GIR 1-4).</p>
+                                <div class="aid-tags"><span class="tag tag-success">Eligible</span></div>
 
+                                <div class="choix-suivi">
+                                    <span class="choix-label">Suivre cette aide ?</span>
+                                    <label class="radio-option"><input type="radio" name="rad_apa" value="non" checked> Non</label>
+                                    <label class="radio-option"><input type="radio" name="rad_apa" value="oui" onchange="sauvegarderAide('APA', this)"> Oui</label>
+                                    <span class="feedback"></span>
+                                </div>
                             <?php else: ?>
-                                <p class="aid-description">Conditions non remplies (Âge, GIR ou Logement).</p>
+                                <p class="aid-description">Critères non remplis : Âge (-60 ans) ou niveau de dépendance (GIR 5-6).</p>
                                 <div class="aid-tags"><span class="tag tag-error">Non éligible</span></div>
                             <?php endif; ?>
                         </div>
@@ -179,35 +170,73 @@
 
                     <div class="aid-card <?php echo $isAshEligible ? 'eligible' : 'not-eligible'; ?>">
                         <div class="aid-header">
-                            <div class="aid-icon">
-                                <?php echo $isAshEligible ? '<i class="fas fa-check-circle"></i>' : '<i class="fas fa-times-circle"></i>'; ?>
-                            </div>
+                            <div class="aid-icon"><?php echo $isAshEligible ? '<i class="fas fa-check-circle"></i>' : '<i class="fas fa-times-circle"></i>'; ?></div>
                             <h3 class="aid-title">ASH (Aide Sociale Hébergement)</h3>
                         </div>
                         <div class="aid-body">
                             <?php if ($isAshEligible): ?>
-                                <p class="aid-description">Aide financière pour l'hébergement en établissement (si revenus insuffisants).</p>
+                                <p class="aid-description">Prise en charge des frais d'EHPAD si les ressources du résident sont insuffisantes.</p>
                                 <div class="aid-tags"><span class="tag tag-success">Eligible</span></div>
-                                
-                                <form action="aides.ctrl.php" method="POST">
-                                    <input type="hidden" name="action" value="add_aide">
-                                    <input type="hidden" name="nom_aide" value="ASH">
-                                    <button type="submit" class="btn-details">Suivre cette aide</button>
-                                </form>
 
+                                <div class="choix-suivi">
+                                    <span class="choix-label">Suivre cette aide ?</span>
+                                    <label class="radio-option"><input type="radio" name="rad_ash" value="non" checked> Non</label>
+                                    <label class="radio-option"><input type="radio" name="rad_ash" value="oui" onchange="sauvegarderAide('ASH', this)"> Oui</label>
+                                    <span class="feedback"></span>
+                                </div>
                             <?php else: ?>
-                                <p class="aid-description">Conditions non remplies (Ressources ou Logement).</p>
+                                <p class="aid-description">Refus probable : Ressources trop élevées ou établissement non habilité.</p>
                                 <div class="aid-tags"><span class="tag tag-error">Non éligible</span></div>
                             <?php endif; ?>
                         </div>
                     </div>
 
-                </div> <div class="actions form-actions">
-                    <a href="/controler/question.ctrl.php" class="btn btn-restart">Modifier mes réponses</a>
+                </div>
+                
+                <div class="actions form-actions">
+                    <a href="../controler/question.ctrl.php" class="btn btn-restart">Modifier mes réponses</a>
                 </div>
 
             </div>
         </div>
     </div>
+
+    <script>
+        function sauvegarderAide(nomAide, radioElement) {
+            // 1. Trouver la zone pour afficher le petit message
+            const container = radioElement.closest('.choix-suivi');
+            const feedback = container.querySelector('.feedback');
+            
+            feedback.style.color = '#e67e22';
+            feedback.innerText = "Enregistrement...";
+
+            // 2. Préparer les données
+            const formData = new FormData();
+            formData.append('action', 'add_aide');
+            formData.append('nom_aide', nomAide);
+            formData.append('is_ajax', '1');
+
+            // 3. Envoyer vers le contrôleur
+            fetch('../controler/aides.ctrl.php', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.text())
+            .then(text => {
+                if(text.includes('success')) {
+                    feedback.style.color = '#27ae60';
+                    feedback.innerHTML = '<i class="fas fa-check"></i> Enregistré';
+                } else {
+                    feedback.style.color = 'red';
+                    feedback.innerText = "Erreur";
+                    console.error(text);
+                }
+            })
+            .catch(err => {
+                feedback.style.color = 'red';
+                feedback.innerText = "Erreur connexion";
+            });
+        }
+    </script>
 </body>
 </html>
