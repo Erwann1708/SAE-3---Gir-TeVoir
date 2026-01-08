@@ -1,10 +1,8 @@
 <?php
-// controler/result.ctrl.php
 
 include_once(__DIR__."/../framework/view.class.php");
 
 if ($_SERVER["REQUEST_METHOD"] != "POST") {
-    // On redirige vers le questionnaire
     header("Location: question.ctrl.php");
     exit;
 }
@@ -52,10 +50,8 @@ $isAplEligible       = ($pays === 'France' && $isSituationReguliere && $eligible
 $isVacancesEligible = $isAidant;
 
 
-// 4. Préparation et Affichage de la Vue
 $view = new View();
 
-// On passe toutes les variables calculées à la vue
 $view->assign('isAidant', $isAidant);
 $view->assign('isApaEligible', $isApaEligible);
 $view->assign('isAshEligible', $isAshEligible);
@@ -63,7 +59,6 @@ $view->assign('isAjpaEligible', $isAjpaEligible);
 $view->assign('isPrimeAdaptEligible', $isPrimeAdaptEligible);
 $view->assign('isAplEligible', $isAplEligible);
 $view->assign('isVacancesEligible', $isVacancesEligible);
-// On peut aussi passer le GIR pour l'affichage
 $view->assign('gir', $gir);
 
 $view->display("result.view.php");

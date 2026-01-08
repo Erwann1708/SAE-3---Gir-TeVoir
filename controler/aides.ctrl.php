@@ -7,7 +7,7 @@ include_once(__DIR__."/../model/aideDAO.php");
 // famille connectée (ID 1)
 $familleId = 1; 
 
-$dao = new AideDAO();
+$dao = new AideDAO(); 
 
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['action'] === 'add_aide') {

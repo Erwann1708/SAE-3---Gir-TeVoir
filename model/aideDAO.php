@@ -22,7 +22,7 @@ class AideDAO {
         $dal = DAL::get();
         
         try {
-            // 1. Récupérer ou Créer le Budget
+            //Récupérer ou Créer le Budget
             $sqlBudget = "SELECT budget_id FROM budget WHERE famille_id = :familleId LIMIT 1";
             $stmt = $dal->prepare($sqlBudget);
             $stmt->execute([':familleId' => $familleId]);
@@ -35,7 +35,7 @@ class AideDAO {
                 $budgetId = $dal->lastInsertId();
             }
 
-            // 2. Vérifier si l'aide existe déjà dans la table 'aide' (pour éviter les doublons de noms)
+            //Vérifier si l'aide existe déjà dans la table 'aide' (pour éviter les doublons de noms)
             $sqlCheck = "SELECT aide_id FROM aide WHERE nom = :nom AND budget_id = :bid";
             $stmtCheck = $dal->prepare($sqlCheck);
             $stmtCheck->execute([':nom' => $nomAide, ':bid' => $budgetId]);
@@ -55,7 +55,7 @@ class AideDAO {
                 $aideId = $dal->lastInsertId();
             }
 
-            // 3. Créer le lien de suivi
+            //Créer le lien de suivi
             $sqlSuivi = "INSERT INTO suivi_aide (aide_id, famille_id, statut, fichier_ajoute) 
                          VALUES (:aid, :fid, 'EN_COURS', FALSE)";
             return $dal->prepare($sqlSuivi)->execute([':aid' => $aideId, ':fid' => $familleId]);
