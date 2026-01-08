@@ -2,7 +2,8 @@ create table utilisateur(
 utilisateur_id SERIAL UNIQUE NOT NULL primary key,
 mdp VARCHAR(100),
 nom varchar(50),
-prenom varchar(50), 
+prenom varchar(50),
+email VARCHAR(255) NOT NULL UNIQUE,
 datenaissance date
 );
 
