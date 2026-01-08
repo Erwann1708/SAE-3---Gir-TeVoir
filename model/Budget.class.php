@@ -40,26 +40,7 @@ class Budget{
 
         return $historique;
     }
-/*
-    public function retirerDepense(Depense $depense){
-        foreach ($this->depenses as $index=>$uneDepense) {
-            if($uneDepense === $depense){
-                unset($this->depenses[$index]); // suppr la depense
-                $this->depenses = array_values($this->depenses); //re indexer le tableau
-                return;
-            }
-        }
-    }
 
-    public function retirerAide(Aide $aide){
-        foreach ($this->aides as $index=>$uneAide) {
-            if($uneAide == $aide){
-                unset($this->aides[$index]); // suppr l'aide financière
-                $this->aides = array_values($this->aides); //re indexer le tableau
-            }
-        }
-    }
-        */
     public function retirerDepense(Depense $depense) {
         // On cherche la clé ($key) associée à la dépense
         foreach ($this->depenses as $key => $uneDepense) {
@@ -88,6 +69,4 @@ class Budget{
         return $this->montant;
     }
         
-
-    
 }

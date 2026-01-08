@@ -74,6 +74,34 @@ class DepenseDAO {
     }
 
     /**
+     * READ : Récupère une seule dépense par son ID.
+     * Utile pour pré-remplir un formulaire de modification.
+     */
+    public function getById(int $depenseId): ?Depense {
+        $dal = DAL::get();
+        $sql = "SELECT * FROM depense WHERE depense_id = :id";
+        
+        try {
+            $stmt = $dal->prepare($sql);
+            $stmt->execute(['id' => $depenseId]);
+            $row = $stmt->fetch();
+
+            if ($row) {
+                return new Depense(
+                    $row['nom'], 
+                    (float)$row['montant'], 
+                    $row['categorie'], 
+                    (int)$row['depense_id']
+                );
+            }
+            return null; // Aucune dépense trouvée avec cet ID
+        } catch (PDOException $e) {
+            error_log("Erreur de lecture d'une dépense : " . $e->getMessage());
+            return null;
+        }
+    }
+
+    /**
      * DELETE : Supprime une dépense via son ID.
      */
     public function delete(int $depenseId): bool {
@@ -111,11 +139,6 @@ class DepenseDAO {
             return false;
         }
     }
-
-
-    
-
-
 
 }
 
