@@ -1,16 +1,14 @@
 <?php
 
-
-
 require_once (__DIR__ . '/../model/Repertoire.class.php');
 require_once (__DIR__ . '/../model/Utilisateur.class.php');
 require_once (__DIR__ . '/../model/Element.class.php');
 
-    $admin = new Utilisateur("Dupont", "Jean", "admin@test.com", "secret");
+    $utilisateur = new Utilisateur("Dupont", "Jean", "admin@test.com", "secret");
 
     //on créer une copie de l'utilisateur
      function setUp(): void {
-        $this->$admin = $this->createMock(Utilisateur::class);
+        $this->$utilisateur = $this->createMock(Utilisateur::class);
     }
 
     //test sur le calcul de la taille
@@ -70,3 +68,4 @@ require_once (__DIR__ . '/../model/Element.class.php');
         $repertoire = new Repertoire("rep4", $this->utilisateur);
         $this->assertEquals("", $repertoire->rechercher("fantome.txt"));
     }
+    echo "\n🎉 Tests Répertoire terminés\n\n";
