@@ -99,10 +99,10 @@ class UtilisateurDAO {
             $row['nom'],
             $row['prenom'],
             $row['email'],
-            (string)$row['utilisateur_id'],
             $row['mdp'], // Ici on passe le hash directement
-            new Famille() // Instance temporaire ou null selon votre logique
+            // Instance temporaire ou null selon votre logique
         );
+        
         $user->setId((int)$row['utilisateur_id']);
         return $user;
     }

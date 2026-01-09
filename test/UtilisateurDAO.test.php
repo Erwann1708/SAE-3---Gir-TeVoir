@@ -19,7 +19,7 @@ try {
     $user = new Utilisateur(
         "Dupont",
         "Jean",
-        "jean.dupont2@email.com",
+        "jean.yombe@email.com",
         "0", 
         "mon_mot_de_passe_secret",
     );

@@ -15,12 +15,15 @@ class Utilisateur{
         $this->nom = $nom;
         $this->prenom = $prenom;
         $this->email = $email;
-        $this->id = -1;
+        $this->id = "-1";
+        // IMPORTANT : On stocke la valeur telle quelle. 
+        // Si elle vient du DAO, c'est un hash. 
+        // Si elle vient du formulaire d'inscription, le contrôleur doit la hasher avant ou utiliser un setter.
         $this->motDePasse = $motDePasse;
-        $this->setMotDePasse($motDePasse);
-        $this->familles = [];
-        $this->vivant = true;
+         $this->familles = [];
+         $this->vivant = true;
     }
+   
 
     public function getNom()
     {
@@ -52,20 +55,32 @@ class Utilisateur{
         $this->nom = $nom;
     }
 
+    public function setId(int $id)
+    {
+        $this->id = $id;
+    }
+
     public function setPrenom(string $prenom)
     {
         $this->prenom = $prenom;
     }
 
-    public function setMotDePasse(string $mdp): void
-    {
-        $this->motDePasse = password_hash($mdp, PASSWORD_DEFAULT);
-    }
-
+    // Cette méthode reste correcte : $mdp est le clair (du POST), $this->motDePasse est le hash.
     public function verifierMotDePasse(string $mdp): bool
     {
         return password_verify($mdp, $this->motDePasse);
     }
+
+    // Utilisé UNIQUEMENT pour modifier un mot de passe ou lors de l'inscription
+    public function hacherEtFixerMotDePasse(string $mdpClair): void
+    {
+        $this->motDePasse = password_hash($mdpClair, PASSWORD_DEFAULT);
+    }
+    
+    public function getMotDePasse(): string {
+        return $this->motDePasse;
+    }
+ 
 
     public function mourir(){
         $this->vivant = false;
