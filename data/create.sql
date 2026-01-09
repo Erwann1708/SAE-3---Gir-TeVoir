@@ -1,13 +1,14 @@
-create table utilisateur(
-utilisateur_id SERIAL UNIQUE NOT NULL primary key,
-mdp VARCHAR(100),
-nom varchar(50),
-prenom varchar(50), 
-datenaissance date
+CREATE TABLE utilisateur (
+    utilisateur_id SERIAL PRIMARY KEY,
+    mdp VARCHAR(255) NOT NULL,
+    nom VARCHAR(100) NOT NULL,
+    prenom VARCHAR(100) NOT NULL,
+    email VARCHAR(150) UNIQUE NOT NULL,
 );
 
 create table famille(
 famille_id SERIAL UNIQUE NOT NULL primary key
+nom VARCHAR(100) NOT NULL
 );
 
 create table budget(
