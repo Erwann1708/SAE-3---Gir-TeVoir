@@ -2,12 +2,14 @@ create table utilisateur(
 utilisateur_id SERIAL UNIQUE NOT NULL primary key,
 mdp VARCHAR(100),
 nom varchar(50),
-prenom varchar(50), 
+prenom varchar(50),
+email VARCHAR(255) NOT NULL UNIQUE,
 datenaissance date
 );
 
 create table famille(
-famille_id SERIAL UNIQUE NOT NULL primary key
+famille_id SERIAL UNIQUE NOT NULL primary key,
+name VARCHAR
 );
 
 create table budget(
@@ -30,7 +32,7 @@ create table depense(
     depense_id SERIAL PRIMARY KEY,
     budget_id INTEGER NOT NULL REFERENCES budget(budget_id), 
     utilisateur_id INTEGER NOT NULL REFERENCES utilisateur(utilisateur_id),
-    categorie VARCHAR(50) CHECK (categorie IN ('Logement', 'Santé', 'Vie quotidienne', 'Transports et véhicules', 'Loisirs')),
+    categorie VARCHAR(50) CHECK (categorie IN ('COURSES', 'LOYER', 'MEDICAMENTS', 'MATERIEL_MEDICAL', 'DIVERS', 'AIDE')),
     nom VARCHAR(100),
     montant NUMERIC(10,2),
     date_dep DATE
@@ -90,3 +92,4 @@ CREATE TABLE membre_famille (
     FOREIGN KEY (utilisateur_id) REFERENCES utilisateur(utilisateur_id),
     FOREIGN KEY (famille_id) REFERENCES famille(famille_id)
 );
+
