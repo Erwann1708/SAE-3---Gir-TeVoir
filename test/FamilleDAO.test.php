@@ -21,7 +21,7 @@ if ($result && $famille->getId() > 0) {
 
 
 //Modification dans la BD
-
+/*
 $famille = $familleDAO->findById(1);
 $famille->setNom("Famille Modifiée");
 
@@ -30,3 +30,4 @@ $result = $familleDAO->update($famille);
 echo $result
     ? "UPDATE OK\n"
     : "UPDATE FAILED\n";
+*/

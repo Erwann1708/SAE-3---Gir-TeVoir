@@ -1,14 +1,14 @@
 <?php
-
-// Inclusion du framework
 include_once(__DIR__."/../framework/view.class.php");
 
-//
-// Construction de la vue
-//
 
+//Construction de l'appli unique
+$app = new Application();
+
+// Construction de la vue
 $view = new View();
 
+global $app, $view;
 //Charge la vue
-$view->display("main.view.php")
+$view->display("main.view.php");
 ?>
