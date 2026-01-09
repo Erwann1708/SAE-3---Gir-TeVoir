@@ -60,6 +60,14 @@ class Budget {
         $this->montant -= $depense->getMontant();
     }
 
+    /**
+     * Remplace la liste actuelle des dépenses par une nouvelle liste filtrée.
+     * Utile pour l'affichage par date.
+     */
+    public function setDepenses(array $nouvellesDepenses) {
+        $this->depenses = $nouvellesDepenses;
+    }
+
     public function ajouterAide(Aide $aide){
         $this->aides[] = $aide;
         // Calcul automatique

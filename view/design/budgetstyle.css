@@ -234,6 +234,30 @@ body {
 
 .date-display-box.clickable .calendar-hidden { display: block; pointer-events: auto; }
 
+/* ----Style des boutons depense et revenu---- */
+dialog {
+    /* 1. Positionnement au centre */
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, 50%); /* C'est cette ligne qui centre parfaitement */
+    margin: 0; /* Important pour annuler les marges par défaut */
+
+    /* 2. Design de la boîte */
+    width: 90%;
+    max-width: 400px;
+    padding: 25px;
+    border: none;
+    border-radius: 12px;
+    background: white;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+}
+
+/* Le fond gris transparent derrière la fenêtre */
+dialog::backdrop {
+    background: rgba(0, 0, 0, 0.5);
+}
+
 /* =========================================
    CSS pour les écrans PC (min-width: 1024px)
    ========================================= */

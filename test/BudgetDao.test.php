@@ -39,8 +39,8 @@ try {
     print_err("1. Creation de l'environnement de test (IDs 5000)... ");
 
     // 1.1 Utilisateur
-    $sqlUser = "INSERT INTO utilisateur (utilisateur_id, nom, prenom, mdp, datenaissance) 
-                VALUES ($testUserId, 'Testeur', 'Budget', 'Secret123', '2000-01-01')";
+    $sqlUser = "INSERT INTO utilisateur (utilisateur_id, nom, prenom, mdp, email, datenaissance) 
+                VALUES ($testUserId, 'Testeur', 'Budget', 'Secret123', 'testeur.budget@test.com', '2000-01-01')";
     $dal->prepare($sqlUser)->execute();
 
     // 1.2 Famille (Juste l'ID comme vu précédemment)
@@ -54,7 +54,7 @@ try {
     // --- CORRECTION ICI : On met 'DIVERS' au lieu de 'LOISIRS' ---
     // car 'LOISIRS' n'est pas autorisé par ta contrainte CHECK
     $sqlDepense = "INSERT INTO depense (budget_id, utilisateur_id, categorie, nom, montant, date_dep) 
-                   VALUES ($testBudgetId, $testUserId, 'DIVERS', 'Test Unitaire', 50.00, CURRENT_DATE)";
+                   VALUES ($testBudgetId, $testUserId, 'Loisirs', 'Test Unitaire', 50.00, CURRENT_DATE)";
     $dal->prepare($sqlDepense)->execute();
     
     OK(); 
