@@ -8,7 +8,8 @@ datenaissance date
 );
 
 create table famille(
-famille_id SERIAL UNIQUE NOT NULL primary key
+famille_id SERIAL UNIQUE NOT NULL primary key,
+name VARCHAR
 );
 
 create table budget(
