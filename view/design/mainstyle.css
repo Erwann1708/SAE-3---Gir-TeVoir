@@ -81,8 +81,79 @@ body {
     border-radius: 8px;
     font-size: 16px;
     font-weight: bold;
-    cursor: pointer;
 }
+
+/*****COOKIE******/
+#cookie{
+    position: fixed;
+    z-index: 10000;
+    height: auto;
+    width: 100%;
+    background-color: #cac7c7;
+    padding: 1%;
+    border: none;
+    border: 2px solid #000;
+}
+
+#cookie h2{
+    margin-top: 0;
+}
+
+.cgu {
+    margin-top: 20px;
+}
+
+.cgu-checkbox {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 20px;
+    font-size: 0.95rem;
+    color: #190181;
+}
+
+.cgu-checkbox input {
+    margin-right: 10px;
+    width: 18px;
+    height: 18px;
+}
+
+.cgu-buttons {
+    align-items: center;
+    gap: 30px;
+}
+
+.btn-primary {
+    background-color: #117c05;
+    color: white;
+    border: none;
+    padding: 6px;
+    margin-right: 1%;
+    margin-left: 2%;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    flex: 1;
+}
+
+.btn-refuse {
+    background-color: #f50f0f;
+    color: white;
+    border: none;
+    padding: 6px;
+    margin-left: 1%;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    flex: 1;
+}
+
+
+
+
+
+
+
+
 
 /* --- CONFIGURATION PC (- Dès 1024px) --- */
 @media (min-width: 1024px) {

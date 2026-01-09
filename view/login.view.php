@@ -30,7 +30,7 @@
 
       <button class="btn-primary" type="submit" name ='submit'>Se connecter</button>
 
-      <p class="footer-text">Pas de compte ?<a href="/controler/createaccount.ctrl.php"><strong> S'inscrire</strong></a></p>
+      <p class="footer-text">Pas de compte ?<a href="/controler/choixInscription.ctrl.php"><strong> S'inscrire</strong></a></p>
     </form>
   </div>
 
