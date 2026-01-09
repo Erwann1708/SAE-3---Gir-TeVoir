@@ -4,17 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Inscription - GIR & te voir</title>
-<<<<<<< HEAD
-  <link rel="stylesheet" href="/SAE/view/design/createaccountstyle.css">
-=======
   <link rel="stylesheet" href="/view/design/createaccountstyle.css">
->>>>>>> 94c21245bbf5da2ee5b45a69b2e9dc6a53ce9c7b
 </head>
 <body>
 
   <div class="container">
     <h1 class="title">GIR &amp; te voir</h1>
-    <h2 class="subtitle">S’inscrire</h2>
+    <h2 class="subtitle">S’inscrire et créer sa famille</h2>
 
     <form class="form" action="/view/verifyemail.view.php">
       <div class="input-group">
@@ -32,6 +28,10 @@
         <input type="email" placeholder="Email" required>
       </div>
 
+      <div class="input-group">
+        <span class="icon">👨‍👩‍👧‍👦</span>
+        <input type="text" placeholder="Nom de votre famille" required>
+      </div>
       <div class="input-group">
         <span class="icon">🔒</span>
         <input type="password" placeholder="Mot de passe" required>

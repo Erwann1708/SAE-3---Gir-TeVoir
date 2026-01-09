@@ -12,7 +12,7 @@
     <h1 class="title">GIR &amp; te voir</h1>
     <h2 class="subtitle">Se connecter</h2>
 
-    <form class="form" action="/controler/home.ctrl.php" method="POST">
+    <form class="form" action="/controler/choixFamille.ctrl.php" method="POST">
       <div class="input-group">
         <span class="icon">✉️</span>
         <input type="email" name='mail' placeholder="Adresse mail" required>

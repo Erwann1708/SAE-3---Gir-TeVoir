@@ -27,7 +27,7 @@
         <div class="button-container">
             <div class="auth-column">
                 <p class="auth-label">Vous ne possédez pas encore un compte</p>
-                <form action="/controler/createaccount.ctrl.php">
+                <form action="/controler/choixInscription.ctrl.php">
                     <button class="btn primary">S'inscrire</button>
                 </form>
             </div>
