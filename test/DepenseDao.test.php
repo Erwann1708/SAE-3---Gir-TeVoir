@@ -1,27 +1,27 @@
 <?php
-// On inclut les fichiers nécessaires (vérifie bien tes chemins !)
+
+require_once(__DIR__ . '/../framework/DAL.php');
 require_once(__DIR__ . '/../model/DepenseDAO.php');
 require_once(__DIR__ . '/../model/Depense.class.php');
-
-// Fonctions d'aide (OK, printCol...) fournies par le prof
+require_once(__DIR__ . '/../model/Categorie.enum.php'); 
 require_once(__DIR__ . '/../test/helper.php');
 
 try {
+    print("=== TEST DEPENSE DAO ===\n");
+
     // --- 0. Initialisation ---
     print("Création de l'objet DepenseDAO : ");
     $dao = new DepenseDAO();
     OK();
 
     // ATTENTION : Il faut des ID existants dans ta base pour budget et utilisateur !
-    // Si tu n'as pas de budget n°1 ou d'user n°1, change ces valeurs.
     $budgetIdTest = 1; 
     $userIdTest = 1; 
 
     // --- 1. Test d'INSERTION (save) ---
     print("Test d'insertion (save) : ");
     
-    // On crée un objet Dépense (sans ID pour l'instant)
-    $depense = new Depense("Test Pizza", 12.50, "Alimentation");
+    $depense = new Depense("Kebab Test", 8.50, Categorie::COURSES->value); 
     
     // On tente la sauvegarde
     if (!$dao->save($budgetIdTest, $userIdTest, $depense)) {
@@ -48,8 +48,8 @@ try {
         throw new Exception("La dépense ID $newId est introuvable en base.");
     }
 
-    // Vérification des valeurs
-    $expectedTitre = "Test Pizza";
+    $expectedTitre = "Kebab Test";
+    
     if ($readDepense->getTitre() != $expectedTitre) {
         printCol("\nTrouvé : " . $readDepense->getTitre() . "\n");
         printCol("Attendu : " . $expectedTitre . "\n");
@@ -118,6 +118,10 @@ try {
     OK();
 
 } catch (Exception $e) {
-    printCol("\nErreur sur DepenseDAO : " . $e->getMessage() . "\n");
+    if (function_exists('printCol')) {
+        printCol("\nErreur sur DepenseDAO : " . $e->getMessage() . "\n");
+    } else {
+        echo "\nErreur : " . $e->getMessage() . "\n";
+    }
 }
 ?>

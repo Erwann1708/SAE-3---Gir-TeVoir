@@ -64,5 +64,46 @@ class AideDAO {
             return false;
         }
     }
+
+    /**
+     * Récupère les aides liées à un budget spécifique sous forme d'Objets.
+     * Indispensable pour l'injection dans le BudgetDAO.
+     */
+    public function getByBudget(int $budgetId): array {
+        $dal = DAL::get();
+        // On récupère toutes les colonnes (*) de la table aide
+        $sql = "SELECT * FROM aide WHERE budget_id = :bid";
+        
+        try {
+            $stmt = $dal->prepare($sql);
+            $stmt->execute([':bid' => $budgetId]);
+            $aides = [];
+            
+            while ($row = $stmt->fetch()) {
+                // IMPORTANT : Il faut créer des OBJETS Aide ici, pas juste retourner un tableau array
+                // Adapte selon ton constructeur Aide ! 
+                // Exemple : new Aide($nom, $montant, $categorie...)
+                
+                // Supposons que ton constructeur soit : new Aide($nom, $montant, $categorie)
+                // Si ton constructeur est vide, fais juste $aide = new Aide(); puis les setters.
+                
+                // Exemple générique (à adapter selon ta classe Model/Aide.class.php) :
+                $aide = new Aide(
+                    $row['nom'], 
+                    (float)$row['montant'], 
+                    $row['categorie'] // Si tu as une colonne catégorie
+                );
+                
+                // N'oublie pas de définir l'ID
+                $aide->setId((int)$row['aide_id']);
+                
+                $aides[] = $aide;
+            }
+            return $aides;
+            
+        } catch (PDOException $e) {
+            return [];
+        }
+    }
 }
 ?>
