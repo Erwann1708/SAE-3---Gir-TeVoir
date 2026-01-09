@@ -3,31 +3,46 @@ session_start();
 
 include_once(__DIR__."/../framework/view.class.php");
 include_once(__DIR__."/../model/aideDAO.php");
+include_once(__DIR__."/../model/SuiviAideDAO.php");
 
 $familleId = 1; 
-$dao = new AideDAO(); 
+$dao = new AideDAO();
+$suiviDao = new SuiviAideDAO();
 
-// --- TRAITEMENT DU FORMULAIRE ---
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['action'] === 'add_aide') {
-    $nomAide = $_POST['nom_aide'] ?? null;
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
     
-    if ($nomAide) {
-        $dao->suivreAide($nomAide, $familleId);
+    $action = $_POST['action'];
+    $aideId = $_POST['aide_id'] ?? null;
+
+    if ($action === 'add_aide' && isset($_POST['nom_aide'])) {
+        $dao->suivreAide($_POST['nom_aide'], $familleId);
+        if (isset($_POST['is_ajax']) && $_POST['is_ajax'] === '1') { echo "success"; exit; }
     }
-    
-    // Si c'est le bouton Radio (AJAX), on répond juste "success" et on s'arrête
-    if (isset($_POST['is_ajax']) && $_POST['is_ajax'] === '1') {
-        echo "success";
-        exit;
+    elseif ($action === 'delete_aide' && $aideId) {
+        $suiviDao->supprimerSuivi($aideId, $familleId);
     }
-    
-    // Sécurité : si jamais le JS plante, ça redirige quand même
+    elseif ($action === 'update_statut' && $aideId) {
+        $suiviDao->updateStatut($aideId, $familleId, $_POST['statut']);
+    }
+    elseif ($action === 'create_rappel' && $aideId) {
+        $suiviDao->creerRappel($aideId, $familleId, $_POST['date_acceptation'], $_POST['frequence']);
+    }
+    // Valider le renouvellement
+    elseif ($action === 'validate_renewal' && $aideId) {
+        $suiviDao->validerRenouvellement($aideId, $familleId);
+    }
+
     header("Location: aides.ctrl.php");
     exit;
 }
 
-// --- AFFICHAGE PAGE VOS AIDES ---
-$mesAides = $dao->getAidesSuivies($familleId);
+$rawAides = $dao->getAidesSuivies($familleId);
+$mesAides = [];
+foreach($rawAides as $a) {
+    $a['rappel_info'] = $suiviDao->getInfoRappel($a['aide_id'], $familleId);
+    $mesAides[] = $a;
+}
+
 $view = new View();
 $view->assign("mesAides", $mesAides);
 $view->display("aides.view.php");
