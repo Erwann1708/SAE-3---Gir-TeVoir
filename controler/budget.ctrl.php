@@ -146,5 +146,5 @@ $view->assign("stats", $stats);
 $view->assign("currentMode", $mode);
 $view->assign("currentDate", $dateRef);
 
-$view->display("budget.view.php");
+$view->display("budget.view.php"); //
 ?>
