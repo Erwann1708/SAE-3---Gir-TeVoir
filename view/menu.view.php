@@ -1,7 +1,4 @@
 <style>
-/* =========================================
-   1. HEADER MOBILE (Fixe & Violet)
-   ========================================= */
 .main-header {
     background-color: #6c5ce7;
     height: 60px;
@@ -31,12 +28,12 @@
 }
 
 .user-badge img {
-    width: 70px;          /* Augmenté de 35px à 45px */
-    height: 70px;         /* Augmenté de 35px à 45px */
-    background: none;     /* Supprime le fond blanc pour utiliser la transparence du PNG */
-    border-radius: 0;     /* Plus besoin d'arrondir le fond si on l'enlève */
+    width: 70px;          
+    height: 70px;         
+    background: none;     
+    border-radius: 0;     
     display: block;
-    object-fit: contain;  /* Assure que le paresseux ne soit pas déformé */
+    object-fit: contain;  
 }
 
 .menu-burger {
@@ -57,7 +54,7 @@
     border-radius: 2px;
 }
 
-/* Side-nav Mobile */
+
 .side-nav {
     position: fixed;
     top: 0;
@@ -77,8 +74,8 @@
     width: 80%;
     height: 100%;
     background-color: #6c5ce7;
-    margin-top: 60px; /* Vérifiez que cette valeur est EXACTEMENT la même que .main-header { height: 60px; } */
-    padding: 0;       /* Supprimez les paddings excessifs si nécessaire */
+    margin-top: 60px; 
+    padding: 0;       
     display: flex;
     flex-direction: column;
 }
@@ -94,9 +91,6 @@
 
 .nav-icon { width: 30px; margin-right: 15px; text-align: center; }
 
-/* =========================================
-   2. VERSION PC (Animations sans conflits)
-   ========================================= */
 @media (min-width: 1024px) {
     .main-header {
         height: 65px;
@@ -190,7 +184,7 @@ body { padding-top: 60px; }
 
 <header class="main-header">
   <div class="user-badge">
-    <a href="/SAE_3.01/controler/home.ctrl.php">
+    <a href="/controler/home.ctrl.php">
       <img src="../view/img/logo_app.png" alt="Logo GIR & te voir">
     </a>
   </div>
@@ -204,22 +198,22 @@ body { padding-top: 60px; }
   <nav id="sideMenu" class="side-nav">
     <div class="side-nav-content">
       <?php $current = basename($_SERVER['PHP_SELF']); ?>
-      <a href="/SAE_3.01/controler/home.ctrl.php" class="nav-item <?= ($current == 'home.view.php') ? 'active' : '' ?>">
+      <a href="/controler/home.ctrl.php" class="nav-item <?= ($current == 'home.view.php') ? 'active' : '' ?>">
           <span class="nav-icon">🏠</span> <span>Accueil</span>
       </a>
-      <a href="/SAE_3.01/controler/simulator.ctrl.php" class="nav-item <?= ($current == 'simulator.view.php') ? 'active' : '' ?>">
+      <a href="/controler/simulator.ctrl.php" class="nav-item <?= ($current == 'simulator.view.php') ? 'active' : '' ?>">
           <span class="nav-icon">❓</span> <span>Simulateur</span>
       </a>
-      <a href="/SAE_3.01/controler/budget.ctrl.php" class="nav-item <?= ($current == 'budget.view.php') ? 'active' : '' ?>">
+      <a href="/controler/budget.ctrl.php" class="nav-item <?= ($current == 'budget.view.php') ? 'active' : '' ?>">
           <span class="nav-icon">💳</span> <span>Budget</span>
       </a>
-      <a href="/SAE_3.01/controler/aides.ctrl.php" class="nav-item <?= ($current == 'aides.view.php') ? 'active' : '' ?>">
+      <a href="/controler/aides.ctrl.php" class="nav-item <?= ($current == 'aides.view.php') ? 'active' : '' ?>">
           <span class="nav-icon">📋</span> <span>Aides financières</span>
       </a>
-      <a href="/SAE_3.01/controler/document.ctrl.php" class="nav-item <?= ($current == 'document.view.php') ? 'active' : '' ?>">
+      <a href="/controler/document.ctrl.php" class="nav-item <?= ($current == 'document.view.php') ? 'active' : '' ?>">
           <span class="nav-icon">📁</span> <span>Documents</span>
       </a>
-      <a href="/SAE_3.01/controler/account.ctrl.php" class="nav-item <?= ($current == 'account.view.php') ? 'active' : '' ?>">
+      <a href="/controler/account.ctrl.php" class="nav-item <?= ($current == 'account.view.php') ? 'active' : '' ?>">
           <span class="nav-icon">👤</span> <span>Mon compte</span>
       </a>
     </div>

@@ -4,12 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Vérification Email - GIR & te voir</title>
-  <link rel="stylesheet" href="/SAE_3.01/view/design/verifymailstyle.css">
+  <link rel="stylesheet" href="/view/design/verifymailstyle.css">
 </head>
 <body>
 
   <div class="container">
-    <a href="/SAE_3.01/controler/createaccount.ctrl.php" class="back-button">⬅️</a>
+    <a href="/controler/createaccount.ctrl.php" class="back-button">⬅️</a>
 
     <h1 class="title">GIR &amp; te voir</h1>
     <h2 class="subtitle">Vérifions votre Email</h2>

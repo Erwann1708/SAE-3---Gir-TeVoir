@@ -4,7 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Inscription - GIR & te voir</title>
-  <link rel="stylesheet" href="/SAE_3.01/view/design/createaccountstyle.css">
+<<<<<<< HEAD
+  <link rel="stylesheet" href="/SAE/view/design/createaccountstyle.css">
+=======
+  <link rel="stylesheet" href="/view/design/createaccountstyle.css">
+>>>>>>> 94c21245bbf5da2ee5b45a69b2e9dc6a53ce9c7b
 </head>
 <body>
 
@@ -12,7 +16,7 @@
     <h1 class="title">GIR &amp; te voir</h1>
     <h2 class="subtitle">S’inscrire</h2>
 
-    <form class="form" action="/SAE_3.01/view/verifyemail.view.php">
+    <form class="form" action="/view/verifyemail.view.php">
       <div class="input-group">
         <span class="icon">👤</span>
         <input type="text" placeholder="Prénom" required>
@@ -42,7 +46,7 @@
 
       
     </form>
-    <p class="footer-text">Vous avez déjà un compte ? <a href="/SAE_3.01/controler/login.ctrl.php"><strong>Se connecter</strong></a></p>
+    <p class="footer-text">Vous avez déjà un compte ? <a href="/controler/login.ctrl.php"><strong>Se connecter</strong></a></p>
   </div>
 
 </body>
