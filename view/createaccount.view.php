@@ -10,7 +10,7 @@
 
   <div class="container">
     <h1 class="title">GIR &amp; te voir</h1>
-    <h2 class="subtitle">S’inscrire</h2>
+    <h2 class="subtitle">S’inscrire et créer sa famille</h2>
 
     <?php if (isset($erreur) && $erreur !== ""): ?>
         <p style="color: #ff4d4d; text-align: center; font-weight: bold;"><?= htmlspecialchars($erreur) ?></p>
@@ -33,6 +33,10 @@
         <input type="email" name="mail" placeholder="Email" required>
       </div>
 
+      <div class="input-group">
+        <span class="icon">👨‍👩‍👧‍👦</span>
+        <input type="text" placeholder="Nom de votre famille" required>
+      </div>
       <div class="input-group">
         <span class="icon">🔒</span>
         <input type="password" name="mdp" placeholder="Mot de passe" required>
