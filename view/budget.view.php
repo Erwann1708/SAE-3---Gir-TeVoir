@@ -167,8 +167,16 @@
         <form method="POST" action="budget.ctrl.php" style="display: flex; flex-direction: column; gap: 15px;">
             <h3 style="text-align: center; color: #e74c3c; margin:0;">Nouvelle Dépense</h3>
             <input type="hidden" name="action" value="ajouter_depense">
-            <input type="text" name="titre" required placeholder="Titre (ex: Courses)" style="padding: 10px; border: 1px solid #ddd; border-radius: 6px;">
+            
+            <input type="text" name="titre" required placeholder="Titre" style="padding: 10px; border: 1px solid #ddd; border-radius: 6px;">
+            
+            <div style="display:flex; flex-direction:column;">
+                <label style="font-size:0.9em; font-weight:bold;">Date</label>
+                <input type="date" name="date" required value="<?= date('Y-m-d') ?>" style="padding: 10px; border: 1px solid #ddd; border-radius: 6px;">
+            </div>
+
             <input type="number" step="0.01" name="montant" required placeholder="Montant (€)" style="padding: 10px; border: 1px solid #ddd; border-radius: 6px;">
+            
             <select name="categorie" style="padding: 10px; border: 1px solid #ddd; border-radius: 6px;">
                 <option value="Vie quotidienne">🛒 Courses</option>
                 <option value="Logement">🏠 Loyer</option>
@@ -176,6 +184,7 @@
                 <option value="Transports et véhicules">🚗 Transport</option>
                 <option value="Loisirs">🎭 Loisirs</option>
             </select>
+            
             <div style="display:flex; justify-content:space-between;">
                 <button type="button" onclick="document.getElementById('modalDepense').close()">Annuler</button>
                 <button type="submit" style="background:#e74c3c; color:white; border:none; padding:10px 20px; border-radius:6px;">Valider</button>
@@ -187,13 +196,22 @@
         <form method="POST" action="budget.ctrl.php" style="display: flex; flex-direction: column; gap: 15px;">
             <h3 style="text-align: center; color: #2ecc71; margin:0;">Nouveau Revenu</h3>
             <input type="hidden" name="action" value="ajouter_revenu">
-            <input type="text" name="titre" required placeholder="Source (ex: Salaire)" style="padding: 10px; border: 1px solid #ddd; border-radius: 6px;">
+            
+            <input type="text" name="titre" required placeholder="Source" style="padding: 10px; border: 1px solid #ddd; border-radius: 6px;">
+
+            <div style="display:flex; flex-direction:column;">
+                <label style="font-size:0.9em; font-weight:bold;">Date</label>
+                <input type="date" name="date" required value="<?= date('Y-m-d') ?>" style="padding: 10px; border: 1px solid #ddd; border-radius: 6px;">
+            </div>
+
             <input type="number" step="0.01" name="montant" required placeholder="Montant (€)" style="padding: 10px; border: 1px solid #ddd; border-radius: 6px;">
+            
             <select name="categorie" style="padding: 10px; border: 1px solid #ddd; border-radius: 6px;">
                 <option value="Vie quotidienne">〰️ Salaire / Divers</option>
                 <option value="Logement">🏠 APL</option>
                 <option value="Santé">➕ Remboursement</option>
             </select>
+
             <div style="display:flex; justify-content:space-between;">
                 <button type="button" onclick="document.getElementById('modalRevenu').close()">Annuler</button>
                 <button type="submit" style="background:#2ecc71; color:white; border:none; padding:10px 20px; border-radius:6px;">Ajouter</button>
