@@ -1,0 +1,38 @@
+services:
+  # 1. Base de données (Locale et Indépendante)
+  db:
+    image: postgres:17
+    container_name: projet_db_dev
+    restart: always
+    environment:
+      POSTGRES_USER: kochoedj
+      POSTGRES_PASSWORD: team10Girtevoir  # Mot de passe simple pour le dev
+      POSTGRES_DB: girtevoir_db
+    volumes:
+      - db_data_dev:/var/lib/postgresql/data
+      # Optionnel : Charger un jeu de données au démarrage
+      - ./database:/docker-entrypoint-initdb.d
+    ports:
+      - "5432:5432"
+
+  # 2. Application (Votre code)
+  app:
+    build: .             # Utilise le Dockerfile présent dans le dossier
+    container_name: projet_app_dev
+    restart: always
+    ports:
+      - "8080:80"        # On utilise 8080 pour ne pas bloquer leur PC
+    depends_on:
+      - db
+    environment:
+      - DB_HOST=db
+      - DB_PORT=5432
+      - DB_NAME=girtevoir_db
+      - DB_USER=kochoedj
+      - DB_PASS=team10Girtevoir
+      - APP_ENV=development
+    volumes:
+      - .:/var/www/html  # Montage du dossier courant pour voir les modifs de code en direct
+
+volumes:
+  db_data_dev:
