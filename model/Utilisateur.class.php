@@ -95,5 +95,10 @@ class Utilisateur{
     {
         return $this->vivant;
     }
+ 
+    public function getMotDePasseHash(): string
+{
+    return $this->motDePasse;
+}
 
 }
