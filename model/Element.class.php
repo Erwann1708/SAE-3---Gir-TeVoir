@@ -5,10 +5,12 @@ require_once 'Utilisateur.class.php';
 abstract class Element {
     protected string $nom;
     protected float $quotaMax;
+    protected Utilisateur $proprietaire;
 
-    public function __construct(string $nom, float $quotaMax) {
+    public function __construct(string $nom, float $quotaMax, Utilisateur $proprietaire) {
         $this->nom = $nom;
         $this->quotaMax = $quotaMax;
+        $this->proprietaire = $proprietaire;
     }
 
     public function getNom(): string {

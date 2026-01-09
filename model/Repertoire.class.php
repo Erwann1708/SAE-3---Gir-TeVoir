@@ -10,7 +10,7 @@ class Repertoire extends Element {
     private array $m_contenu = [];
 
     public function __construct(string $nom, Utilisateur $proprietaire) {
-        parent::__construct($nom, $proprietaire);
+        parent::__construct($nom,0.0, $proprietaire);
     }
 
     // taille totale

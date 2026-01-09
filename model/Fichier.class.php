@@ -9,7 +9,7 @@ class Fichier extends Element {
     private string $contenu; // extension
 
     public function __construct(string $nom, string $dateModification, Utilisateur $proprietaire) {
-        parent::__construct($nom, $proprietaire); 
+        parent::__construct($nom, 0.0, $proprietaire); 
         $this->dateModification = $dateModification;
         $this->taille = 0.0;
     }

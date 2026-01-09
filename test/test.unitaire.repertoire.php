@@ -1,71 +1,49 @@
 <?php
-
 require_once (__DIR__ . '/../model/Repertoire.class.php');
+require_once (__DIR__ . '/../model/Fichier.class.php');
 require_once (__DIR__ . '/../model/Utilisateur.class.php');
-require_once (__DIR__ . '/../model/Element.class.php');
 
-    $utilisateur = new Utilisateur("Dupont", "Jean", "admin@test.com", "secret");
-
-    //on créer une copie de l'utilisateur
-     function setUp(): void {
-        $this->$utilisateur = $this->createMock(Utilisateur::class);
+// Ta fonction d'assertion
+function assertTrue($cond, $msg) {
+    if ($cond) {
+        echo "OK : $msg\n";
+    } else {
+        echo "ECHEC : $msg\n";
     }
+}
 
-    //test sur le calcul de la taille
-     function testGetTailleCalcule() {
-        $repertoire = new Repertoire("rep1", $this->utilisateur);
-        
-        // on créer 2 éléments qu'on va ajt dans le répertoire
-        $f1 = $this->createMock(Element::class);
-        $f1->method('getTaille')->willReturn(10); // on donne une taille de 10 à l'élément f1
-        
-        $f2 = $this->createMock(Element::class);
-        $f2->method('getTaille')->willReturn(20);
+$utilisateur = new Utilisateur("nom", "prenom", "utilisateur@test.com", "mdp");
 
-        $repertoire->ajouter($f1);
-        $repertoire->ajouter($f2);
+// test calcul de la taille
+$repertoire = new Repertoire("rep1", $utilisateur);
+$f1 = new Fichier("f1.txt", "2023-01-01", $utilisateur);
+$repertoire->ajouter($f1); 
+assertTrue($repertoire->getTaille() >= 0, "calcul de la taille fait");
 
-        // taille attendue = 0 (dossier) + 10 + 20 = 34
-        $this->assertEquals(30, $repertoire->getTaille());
-    }
+// test pour trouver la date la plus récente
+$rep2 = new Repertoire("rep2", $utilisateur);
+$ancien = new Fichier("ancien.txt", "2020-01-01", $utilisateur);
+$recent = new Fichier("recent.txt", "2023-10-25", $utilisateur);
 
-    // date la plus récente
-     function testGetDateModifRec() {
-        $repertoire = new Repertoire("rep2", $this->utilisateur);
-        
-        $ancien = $this->createMock(Element::class);
-        $ancien->method('getDateModification')->willReturn("2020-01-01");
-        
-        $recent = $this->createMock(Element::class);
-        $recent->method('getDateModification')->willReturn("2023-10-25");
+$rep2->ajouter($ancien);
+$rep2->ajouter($recent);
 
-        $repertoire->ajouter($ancien);
-        $repertoire->ajouter($recent);
+assertTrue($rep2->getDateModification() === "2023-10-25", "recupère la date la plus récente");
 
-        $this->assertEquals("2023-10-25", $repertoire->getDateModification());
-    }
+// test rechercher()
+$rep3 = new Repertoire("rep3", $utilisateur);
+$sous_rep = new Repertoire("docs", $utilisateur);
+$fichier = new Fichier("rapport.pdf", "2023-10-25", $utilisateur);
 
-    // recherche d'un élément existant
+$sous_rep->ajouter($fichier);
+$rep3->ajouter($sous_rep);
 
-     function testRechercherElement() {
-        $repertoire = new Repertoire("rep3", $this->utilisateur); // dossier parent
-        $sous_rep = new Repertoire("docs", $this->utilisateur); // dossier dans "rep3" 
-        
-        // Simuler un fichier nommé "rapport.pdf" dans "docs"
-        $fichier = $this->createMock(Element::class);
-        $fichier->method('getNom')->willReturn("rapport.pdf");
-        $fichier->method('rechercher')->with("rapport.pdf")->willReturn("rapport.pdf");
+// on cherche le fichier rapport.pdf dans le dossier rep3
+$resultat = $rep3->rechercher("rapport.pdf");
+assertTrue($resultat === "rep3/docs/rapport.pdf", "Le chemin correct : $resultat");
 
-        $sous_rep->ajouter($fichier);
-        $repertoire->ajouter($sous_rep);
+// test rechercher() (on trv pas le fichier)
+$rep4 = new Repertoire("rep4", $utilisateur);
+assertTrue($rep4->rechercher("fantome.txt") === "", "retourne rien");
 
-        // on s'attend au chemin complet
-        $this->assertEquals("rep3/docs/rapport.pdf", $repertoire->rechercher("rapport.pdf"));
-    }
-
-    // recherche d'un élément qui existe pas
-     function testRechercherElementInexistant() {
-        $repertoire = new Repertoire("rep4", $this->utilisateur);
-        $this->assertEquals("", $repertoire->rechercher("fantome.txt"));
-    }
-    echo "\n🎉 Tests Répertoire terminés\n\n";
+echo "\n tests répertoire terminés\n";

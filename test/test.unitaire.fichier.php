@@ -1,42 +1,35 @@
 <?php
-
-require_once (__DIR__ . '/../model/Repertoire.class.php');
 require_once (__DIR__ . '/../model/Utilisateur.class.php');
-require_once (__DIR__ . '/../model/Element.class.php');
+require_once (__DIR__ . '/../model/Fichier.class.php');
 
-    $utilisateur = new Utilisateur("Dupont", "Jean", "admin@test.com", "secret");
-     function setUp(): void {
-        $this->$utilisateur = $this->createMock(Utilisateur::class);
+// fonctions d'assertions simples
+function assertTrue($cond, $msg) {
+    if ($cond) {
+        echo "OK : $msg\n";
+    } else {
+        echo "ECHEC : $msg\n";
     }
+}
 
-    // test initialisation
-    function testConstructeurEtGetters() {
-        $date = "2023-12-25";
-        $nom = "devoir_sae.zip";
-        $fichier = new Fichier($nom, $date, $this->utilisateur);
+$utilisateur = new Utilisateur("nom", "prenom", "utilisateur@test.com", "mdp");
 
-        $this->assertEquals($nom, $fichier->getNom());
-        $this->assertEquals($date, $fichier->getDateModification());
-        $this->assertEquals(0.0, $fichier->getTaille(), "La taille initiale doit être 0.0");
-    }
+// test pour l'initialisation
+$date = "2023-12-25";
+$nom = "sae.zip";
+$fichier = new Fichier($nom, $date, $utilisateur);
 
-    // test rechercher()
-    function testRechercherFichier() {
-        $fichier = new Fichier("photo.jpg", "2024-01-01", $this->utilisateur);
+assertTrue($fichier->getNom() === $nom, "nom correct");
+assertTrue($fichier->getDateModification() === $date, "date correct");
+assertTrue($fichier->getTaille() == 0.0, "taille correct");
 
-        // cas si le nom est trouvé
-        $this->assertEquals("photo.jpg", $fichier->rechercher("photo.jpg"));
+// test rechercher()
+$fichier2 = new Fichier("photo.jpg", "2024-01-01", $utilisateur);
+assertTrue($fichier2->rechercher("photo.jpg") === "photo.jpg", "fichier retrouvé");
+assertTrue($fichier2->rechercher("image.png") === "", "fichier pas retrouvé");
 
-        // cas si le nom est pas trouvé
-        $this->assertEquals("", $fichier->rechercher("image.png"));
-    }
+// test afficher()
+echo "test affichage : \n";
+$fichier3 = new Fichier("note.txt", "2024-01-01", $utilisateur);
+$fichier3->afficher(); 
 
-    // test afficher()
-    function testAfficher() {
-        $fichier = new Fichier("note.txt", "2024-01-01", $this->utilisateur);
-        
-        // on capture la sortie de la méthode (le echo)
-        $this->expectOutputRegex('/Nom : note.txt/');
-        $fichier->afficher();
-    }
-    echo "\n🎉 Tests Fichier terminés\n\n";
+echo "\n\n tests fichier terminés\n";
