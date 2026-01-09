@@ -31,10 +31,14 @@
     <?php 
       if(file_exists(__DIR__ . '/menu.view.php')) include_once(__DIR__ . '/menu.view.php'); 
       
-      // Traduction des catégories BD -> Affichage
+      // Traduction des catégories BD (Codes majuscules) -> Affichage (Joli texte)
       $nomsAffiches = [
-          'Vie quotidienne' => 'Courses', 'Logement' => 'Loyer',
-          'Santé' => 'Santé', 'Transports et véhicules' => 'Transport', 'Loisirs' => 'Loisirs'
+          'COURSES' => 'Courses', 
+          'LOYER' => 'Loyer',
+          'MEDICAMENTS' => 'Santé', 
+          'MATERIEL_MEDICAL' => 'Matériel Médical', 
+          'DIVERS' => 'Divers / Transport / Loisirs',
+          'AIDE' => 'Aides'
       ];
       
       // Formatage Date
@@ -62,7 +66,19 @@
             </div>
             <div class="nav-bar">
                 <button class="arrow" onclick="changeDate(-1)">◀</button>
-                <span id="displayDate"><?= $dateTexte ?></span>
+                
+                <div style="position: relative; display: inline-block; text-align: center;">
+                    
+                    <span id="displayDate" style="cursor: pointer; border-bottom: 1px dashed #333;" title="Cliquez pour changer la date">
+                        <?= $dateTexte ?> 📅
+                    </span>
+
+                    <input type="date" 
+                        value="<?= $currentDate ?>" 
+                        onchange="goToDate(this.value)"
+                        style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer;">
+                </div>
+
                 <button class="arrow" onclick="changeDate(1)">▶</button>
             </div>
         </section>
@@ -91,23 +107,23 @@
             <div class="category-card">
                 <div class="item">
                     <span class="icon-box yellow">🏠</span> <span class="item-name">Loyer</span> 
-                    <span class="price"><?php echo number_format($stats['Logement'] ?? 0, 2, ',', ' '); ?>€</span>
+                    <span class="price"><?php echo number_format($stats['LOYER'] ?? 0, 2, ',', ' '); ?>€</span>
                 </div>
                 <div class="item">
                     <span class="icon-box blue">🛒</span> <span class="item-name">Courses</span> 
-                    <span class="price"><?php echo number_format($stats['Vie quotidienne'] ?? 0, 2, ',', ' '); ?>€</span>
+                    <span class="price"><?php echo number_format($stats['COURSES'] ?? 0, 2, ',', ' '); ?>€</span>
                 </div>
                 <div class="item">
                     <span class="icon-box green">➕</span> <span class="item-name">Santé</span> 
-                    <span class="price"><?php echo number_format($stats['Santé'] ?? 0, 2, ',', ' '); ?>€</span>
+                    <span class="price"><?php echo number_format($stats['MEDICAMENTS'] ?? 0, 2, ',', ' '); ?>€</span>
                 </div>
                 <div class="item">
                     <span class="icon-box orange">🚗</span> <span class="item-name">Transport</span> 
-                    <span class="price"><?php echo number_format($stats['Transports et véhicules'] ?? 0, 2, ',', ' '); ?>€</span>
+                    <span class="price"><?php echo number_format($stats['DIVERS'] ?? 0, 2, ',', ' '); ?>€</span>
                 </div>
                 <div class="item">
                     <span class="icon-box grey">🎭</span> <span class="item-name">Loisirs</span> 
-                    <span class="price"><?php echo number_format($stats['Loisirs'] ?? 0, 2, ',', ' '); ?>€</span>
+                    <span class="price"><?php echo number_format($stats['DIVERS'] ?? 0, 2, ',', ' '); ?>€</span>
                 </div>
             </div>
         </section>
@@ -125,7 +141,7 @@
                                 $signe = $isRevenu ? '+' : '-';
                                 $montantAbs = abs($ligne->getMontant());
                                 
-                                // Nom à afficher
+                                // Nom à afficher (Traduction du code BDD)
                                 $catBD = $ligne->getCategorie();
                                 $nomAff = isset($nomsAffiches[$catBD]) ? $nomsAffiches[$catBD] : $catBD;
                                 $titre = $ligne->getTitre();
@@ -178,11 +194,11 @@
             <input type="number" step="0.01" name="montant" required placeholder="Montant (€)" style="padding: 10px; border: 1px solid #ddd; border-radius: 6px;">
             
             <select name="categorie" style="padding: 10px; border: 1px solid #ddd; border-radius: 6px;">
-                <option value="Vie quotidienne">🛒 Courses</option>
-                <option value="Logement">🏠 Loyer</option>
-                <option value="Santé">➕ Santé</option>
-                <option value="Transports et véhicules">🚗 Transport</option>
-                <option value="Loisirs">🎭 Loisirs</option>
+                <option value="COURSES">🛒 Courses</option>
+                <option value="LOYER">🏠 Loyer</option>
+                <option value="MEDICAMENTS">➕ Santé</option>
+                <option value="DIVERS">🚗 Transport</option>
+                <option value="DIVERS">🎭 Loisirs</option>
             </select>
             
             <div style="display:flex; justify-content:space-between;">
@@ -207,9 +223,9 @@
             <input type="number" step="0.01" name="montant" required placeholder="Montant (€)" style="padding: 10px; border: 1px solid #ddd; border-radius: 6px;">
             
             <select name="categorie" style="padding: 10px; border: 1px solid #ddd; border-radius: 6px;">
-                <option value="Vie quotidienne">〰️ Salaire / Divers</option>
-                <option value="Logement">🏠 APL</option>
-                <option value="Santé">➕ Remboursement</option>
+                <option value="DIVERS">〰️ Salaire / Divers</option>
+                <option value="AIDE">🏠 APL</option>
+                <option value="MEDICAMENTS">➕ Remboursement</option>
             </select>
 
             <div style="display:flex; justify-content:space-between;">
@@ -227,13 +243,15 @@
             <input type="hidden" id="modif_is_revenu" name="is_revenu">
             <input type="text" id="modif_titre" name="titre" required style="padding: 10px; border: 1px solid #ddd; border-radius: 6px;">
             <input type="number" id="modif_montant" step="0.01" name="montant" required style="padding: 10px; border: 1px solid #ddd; border-radius: 6px;">
+            
             <select id="modif_categorie" name="categorie" style="padding: 10px; border: 1px solid #ddd; border-radius: 6px;">
-                <option value="Vie quotidienne">🛒 Courses</option>
-                <option value="Logement">🏠 Loyer</option>
-                <option value="Santé">➕ Santé</option>
-                <option value="Transports et véhicules">🚗 Transport</option>
-                <option value="Loisirs">🎭 Loisirs</option>
+                <option value="COURSES">🛒 Courses</option>
+                <option value="LOYER">🏠 Loyer</option>
+                <option value="MEDICAMENTS">➕ Santé</option>
+                <option value="DIVERS">🚗 Transport</option>
+                <option value="DIVERS">🎭 Loisirs</option>
             </select>
+            
             <div style="display:flex; justify-content:space-between;">
                 <button type="button" onclick="document.getElementById('modalModif').close()">Annuler</button>
                 <button type="submit" style="background:#3498db; color:white; border:none; padding:10px 20px; border-radius:6px;">Enregistrer</button>
@@ -268,6 +286,17 @@
             if(isRevenu=='1') { h3.textContent="Modifier Revenu"; h3.style.color="#2ecc71"; }
             else { h3.textContent="Modifier Dépense"; h3.style.color="#e74c3c"; }
             document.getElementById('modalModif').showModal();
+        }
+
+        /* Dans la balise <script> en bas de view/budget.view.php */
+
+        function goToDate(selectedDate) {
+            // Si l'utilisateur annule, selectedDate sera vide
+            if (!selectedDate) return;
+            
+            // On recharge la page avec la date exacte choisie
+            // On force le mode 'day' car choisir une date précise implique qu'on veut voir ce jour-là
+            window.location.href = `budget.ctrl.php?mode=day&date=${selectedDate}`;
         }
     </script>
 </body>
