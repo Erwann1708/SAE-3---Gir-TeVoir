@@ -84,7 +84,7 @@
                     </div>
 
                     <div class="form-group">
-                        <label>Quel est l'âge de la personne aidé ? <span class="required-star">*</span></label>
+                        <label>Quel est l'âge de la personne aidée ? <span class="required-star">*</span></label>
                         <input type="number" id="age" name="user_age" placeholder="Ex: 65">
                     </div>
 

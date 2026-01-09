@@ -119,17 +119,25 @@ body {
 .status-group {
     display: flex; gap: 10px; background: #f1f3f5; padding: 10px; border-radius: 50px;
 }
-.btn-status-opt {
+
+.btn-statut-opt {
     flex: 1; border: none; background: transparent; padding: 12px;
     border-radius: 40px; font-weight: bold; color: #95a5a6; cursor: pointer;
     transition: all 0.3s;
 }
-.btn-status-opt:hover { background: rgba(255,255,255,0.5); }
 
-/* Couleurs actives pour les statuts */
-.btn-status-opt.orange:hover, .btn-status-opt.orange.active { background: #e67e22; color: white; box-shadow: 0 4px 10px rgba(230, 126, 34, 0.3); }
-.btn-status-opt.green:hover,  .btn-status-opt.green.active  { background: #27ae60; color: white; box-shadow: 0 4px 10px rgba(39, 174, 96, 0.3); }
-.btn-status-opt.red:hover,    .btn-status-opt.red.active    { background: #e74c3c; color: white; box-shadow: 0 4px 10px rgba(231, 76, 60, 0.3); }
+.btn-statut-opt:hover { background: rgba(255,255,255,0.5); }
+
+/* Couleurs actives pour les statuts - CORRIGÉ */
+.btn-statut-opt.orange:hover, .btn-statut-opt.orange.active { 
+    background: #e67e22; color: white; box-shadow: 0 4px 10px rgba(230, 126, 34, 0.3); 
+}
+.btn-statut-opt.green:hover,  .btn-statut-opt.green.active  { 
+    background: #27ae60; color: white; box-shadow: 0 4px 10px rgba(39, 174, 96, 0.3); 
+}
+.btn-statut-opt.red:hover,    .btn-statut-opt.red.active    { 
+    background: #e74c3c; color: white; box-shadow: 0 4px 10px rgba(231, 76, 60, 0.3); 
+}
 
 /* Formulaire Rappel */
 .rappel-box {
@@ -147,3 +155,5 @@ body {
     border-radius: 8px; font-weight: bold; cursor: pointer; transition: background 0.2s;
 }
 .btn-create-rappel:hover { background: #74b9ff; }
+
+.bg-teal { background: linear-gradient(135deg, #1abc9c, #16a085); }
