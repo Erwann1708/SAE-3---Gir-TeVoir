@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Vos aides - GIR & te voir</title>
-    <link rel="stylesheet" href="/view/design/aidestyle.css">
+    <link rel="stylesheet" href="../view/design/aidestyle.css">
 </head>
 <body>
 
@@ -15,7 +15,7 @@
 
     <main class="content-area">
         <nav class="breadcrumb">
-            <a href="/controler/home.ctrl.php">Accueil</a> 
+            <a href="../controler/home.ctrl.php">Accueil</a> 
             <span class="separator">></span> 
             <span class="current" id="breadcrumb-current">Vos aides</span>
         </nav>
@@ -33,7 +33,8 @@
                 <?php if (isset($mesAides) && !empty($mesAides)): ?>
                     <?php foreach ($mesAides as $aide): ?>
                         <?php
-                            $statut = $aide['statut'];
+                            // Petite logique d'affichage pour la couleur
+                            $statut = $aide['statut']; // Vient de la BDD via aideDAO
                             $classColor = ($statut === 'EN_COURS') ? 'orange' : 'green';
                             $textStatut = ($statut === 'EN_COURS') ? 'En cours' : 'Terminé';
                         ?>
@@ -45,11 +46,12 @@
                             <button class="btn-ouvrir" onclick="voirDetails('<?php echo addslashes($aide['nom']); ?>', '<?php echo $textStatut; ?>')">Ouvrir</button>
                         </div>
                     <?php endforeach; ?>
+
                 <?php else: ?>
-                    <p style="text-align:center; padding:30px; color:#7f8c8d;">
-                        Aucune aide suivie. <br>
-                        <a href="/controler/question.ctrl.php" style="color:#6c5ce7; font-weight:bold;">Faire une simulation</a>
-                    </p>
+                    <div style="text-align:center; padding:40px; color:#7f8c8d; background:white; border-radius:10px;">
+                        <p>Vous ne suivez aucune aide pour le moment.</p>
+                        <a href="../controler/question.ctrl.php" style="color:#6c5ce7; font-weight:bold; text-decoration:none;">Lancer le simulateur</a>
+                    </div>
                 <?php endif; ?>
 
             </div>
@@ -57,12 +59,19 @@
 
         <div id="section-detail" style="display: none;">
             <button class="btn-revenir" onclick="retourListe()">◀ Revenir aux aides</button>
+            
             <div class="detail-header" id="detail-nom-aide">Nom de l'aide</div>
+            
             <div class="detail-card">
-                <p><strong>Démarche :</strong> <span id="detail-status" class="status">En cours</span></p>
+                <p><strong>Statut du dossier :</strong> <span id="detail-status" class="status">En cours</span></p>
+                
                 <div class="detail-description">
-                    <p><strong>Description :</strong></p>
-                    <div class="placeholder-lines"><div class="line"></div><div class="line short"></div></div>
+                    <p><strong>Documents et détails :</strong></p>
+                    <p>Ici, vous pourrez bientôt ajouter vos fichiers justificatifs.</p>
+                    <div class="placeholder-lines">
+                        <div class="line" style="height: 10px; background: #bdc3c7; margin: 10px 0; border-radius: 5px; width: 100%;"></div>
+                        <div class="line short" style="height: 10px; background: #bdc3c7; margin: 10px 0; border-radius: 5px; width: 60%;"></div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -70,11 +79,15 @@
 
     <script>
         function voirDetails(nom, status) {
+            // On cache la liste, on montre le détail
             document.getElementById('section-liste').style.display = 'none';
             document.getElementById('section-detail').style.display = 'block';
+            
+            // On remplit les infos
             document.getElementById('detail-nom-aide').innerText = nom;
             document.getElementById('detail-status').innerText = status;
             
+            // On gère la couleur du badge
             const statusEl = document.getElementById('detail-status');
             let color = 'orange';
             if(status === 'Terminé') color = 'green';
@@ -82,6 +95,7 @@
         }
 
         function retourListe() {
+            // On cache le détail, on montre la liste
             document.getElementById('section-liste').style.display = 'block';
             document.getElementById('section-detail').style.display = 'none';
         }
