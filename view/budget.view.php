@@ -196,9 +196,9 @@
             <select name="categorie" style="padding: 10px; border: 1px solid #ddd; border-radius: 6px;">
                 <option value="COURSES">🛒 Courses</option>
                 <option value="LOYER">🏠 Loyer</option>
-                <option value="MEDICAMENTS">➕ Santé</option>
-                <option value="DIVERS">🚗 Transport</option>
-                <option value="DIVERS">🎭 Loisirs</option>
+                <option value="MEDICAMENTS">➕ Médicaments</option>
+                <option value="MATERIEL_MEDICAL">⚕️ Matériel Médical</option>
+                <option value="DIVERS">🎭 Divers</option>
             </select>
             
             <div style="display:flex; justify-content:space-between;">
