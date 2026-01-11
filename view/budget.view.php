@@ -128,6 +128,76 @@
             </div>
         </section>
 
+        <section class="projects-section">
+            <div class="projects-header" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
+                <h3 style="margin:0; color:#2c3e50;">Mes Projets 🎯</h3>
+                <button class="btn-add-mini" onclick="document.getElementById('modalProjet').showModal()">+</button>
+            </div>
+
+            <div class="projects-grid">
+                <?php if (isset($mesProjets) && count($mesProjets) > 0): ?>
+                    <?php foreach ($mesProjets as $projet): ?>
+                        <?php 
+                            $cible = $projet->getMontantCible();
+                            $actuel = $projet->getMontantActuel();
+                            // Calcul pourcentage (max 100%)
+                            $pourcentage = ($cible > 0) ? min(100, round(($actuel / $cible) * 100)) : 0;
+                            
+                            // Calcul Couleur Dynamique (HSL)
+                            // 0% = Rouge (Hue 0), 100% = Vert (Hue 120)
+                            $hue = $pourcentage * 1.2; 
+                            $color = "hsl($hue, 70%, 45%)";
+                        ?>
+                        <div class="project-card">
+                            <div class="project-info">
+                                <span class="project-name"><?= htmlspecialchars($projet->getNom()) ?></span>
+                                <form method="POST" action="budget.ctrl.php" onsubmit="return confirm('Supprimer ce projet ?');" style="margin:0;">
+                                    <input type="hidden" name="action" value="supprimer_projet">
+                                    <input type="hidden" name="id_projet" value="<?= $projet->getId() ?>">
+                                    <button type="submit" class="btn-trash-mini">🗑️</button>
+                                </form>
+                            </div>
+                            
+                            <div class="progress-container">
+                                <div class="progress-bar" style="width: <?= $pourcentage ?>%; background-color: <?= $color ?>;"></div>
+                            </div>
+                            
+                            <div class="project-stats">
+                                <span><?= number_format($actuel, 0, ',', ' ') ?>€</span>
+                                <span style="color:#7f8c8d; font-size:0.8em;">sur <?= number_format($cible, 0, ',', ' ') ?>€</span>
+                                <span style="font-weight:bold; color: <?= $color ?>"><?= $pourcentage ?>%</span>
+                            </div>
+                        </div>
+                    <?php endforeach; ?>
+                <?php else: ?>
+                    <p style="color:#95a5a6; font-style:italic; text-align:center;">Aucun projet en cours.</p>
+                <?php endif; ?>
+            </div>
+        </section>
+
+        <dialog id="modalProjet">
+                <form method="POST" action="budget.ctrl.php" style="display: flex; flex-direction: column; gap: 15px;">
+                    <h3 style="text-align: center; color: #8e44ad; margin:0;">Nouveau Projet</h3>
+                    <input type="hidden" name="action" value="ajouter_projet">
+                    <input type="hidden" name="date" value="<?= $currentDate ?>">
+                    
+                    <input type="text" name="nom_projet" required placeholder="Nom" style="padding: 10px; border: 1px solid #ddd; border-radius: 6px;">
+                    
+                    <label style="font-size:0.9em; font-weight:bold;">Objectif (€)</label>
+                    <input type="number" step="1" name="montant_cible" required placeholder="" style="padding: 10px; border: 1px solid #ddd; border-radius: 6px;">
+                    
+                    <label style="font-size:0.9em; font-weight:bold;">Déjà économisé (€)</label>
+                    <input type="number" step="1" name="montant_actuel" value="0" style="padding: 10px; border: 1px solid #ddd; border-radius: 6px;">
+                    
+                    <div style="display:flex; justify-content:space-between;">
+                        <button type="button" onclick="document.getElementById('modalProjet').close()">Annuler</button>
+                        <button type="submit" style="background:#8e44ad; color:white; border:none; padding:10px 20px; border-radius:6px;">Créer</button>
+                    </div>
+                </form>
+            </dialog>
+
+        
+
         <section class="history-container">
             <div class="history-header"><span>Historique</span> <span class="chevron">∨</span></div>
             <div class="history-body" style="max-height: 300px; overflow-y: auto;">
@@ -196,9 +266,9 @@
             <select name="categorie" style="padding: 10px; border: 1px solid #ddd; border-radius: 6px;">
                 <option value="COURSES">🛒 Courses</option>
                 <option value="LOYER">🏠 Loyer</option>
-                <option value="MEDICAMENTS">➕ Médicaments</option>
-                <option value="MATERIEL_MEDICAL">⚕️ Matériel Médical</option>
-                <option value="DIVERS">🎭 Divers</option>
+                <option value="MEDICAMENTS">➕ Santé</option>
+                <option value="DIVERS">🚗 Transport</option>
+                <option value="DIVERS">🎭 Loisirs</option>
             </select>
             
             <div style="display:flex; justify-content:space-between;">

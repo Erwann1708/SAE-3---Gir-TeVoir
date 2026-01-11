@@ -11,10 +11,13 @@ require_once(__DIR__."/../model/DepenseDAO.php");
 require_once(__DIR__."/../model/Depense.class.php");
 require_once(__DIR__."/../model/Utilisateur.class.php"); 
 require_once(__DIR__."/../model/Famille.class.php");
+require_once(__DIR__."/../model/Projet.class.php"); // AJOUT
+require_once(__DIR__."/../model/ProjetDAO.php");   // AJOUT
 
 $view = new View();
 $budgetDao = new BudgetDAO();
 $depenseDao = new DepenseDAO();
+$projetDao = new ProjetDAO(); // AJOUT
 
 $familleId = 1; 
 $userId = 1; 
@@ -92,6 +95,30 @@ if (isset($_POST['action']) && $_POST['action'] === 'modifier_depense') {
     exit();
 }
 
+// E. AJOUTER PROJET
+if (isset($_POST['action']) && $_POST['action'] === 'ajouter_projet') {
+    $nom = $_POST['nom_projet'];
+    $cible = abs((float)$_POST['montant_cible']);
+    $actuel = abs((float)$_POST['montant_actuel']);
+    $date = $_POST['date'] ?? date('Y-m-d'); // Pour redirection
+
+    $budgetTemp = $budgetDao->getByFamilleId($familleId);
+    if ($budgetTemp) {
+        $nouveauProjet = new Projet($nom, $cible, $actuel);
+        $projetDao->save($budgetTemp->getId(), $nouveauProjet);
+    }
+    header("Location: budget.ctrl.php?date=" . $date);
+    exit();
+}
+
+// F. SUPPRIMER PROJET
+if (isset($_POST['action']) && $_POST['action'] === 'supprimer_projet') {
+    $idProjet = (int)$_POST['id_projet'];
+    $projetDao->delete($idProjet);
+    header("Location: budget.ctrl.php");
+    exit();
+}
+
 
 // ========================================================================
 // 2. PRÉPARATION DE L'AFFICHAGE (GET)
@@ -146,6 +173,10 @@ foreach ($mesDepenses as $depense) {
         }
     }
 }
+
+$mesProjets = $projetDao->getByBudget($leBudget->getId());
+$view->assign("mesProjets", $mesProjets); // On passe la variable à la vue
+
 
 $view->assign("budget", $leBudget);
 $view->assign("soldeGlobal", $soldeGlobal);

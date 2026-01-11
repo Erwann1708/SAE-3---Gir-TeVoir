@@ -325,3 +325,102 @@ dialog::backdrop {
         overflow: hidden;
     }
 }
+
+/* --- STYLE DES PROJETS --- */
+.projects-section {
+    background: white;
+    margin: 0 15px 25px; /* Marges Mobile */
+    padding: 15px;
+    border-radius: 12px;
+    border: 1px solid #dcdde1;
+}
+
+.btn-add-mini {
+    background: #8e44ad;
+    color: white;
+    border: none;
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.2rem;
+    display: flex; align-items: center; justify-content: center;
+}
+
+.project-card {
+    background: #f8f9fa;
+    border-radius: 8px;
+    padding: 10px;
+    margin-bottom: 10px;
+    border: 1px solid #eee;
+}
+
+.project-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.project-name {
+    font-weight: bold;
+    color: #34495e;
+}
+
+.btn-trash-mini {
+    background: none; border: none; cursor: pointer; font-size: 0.9rem; opacity: 0.5;
+}
+.btn-trash-mini:hover { opacity: 1; transform: scale(1.1); color: red; }
+
+/* BARRE DE PROGRESSION */
+.progress-container {
+    width: 100%;
+    height: 10px;
+    background-color: #e0e0e0;
+    border-radius: 5px;
+    overflow: hidden;
+    margin-bottom: 5px;
+}
+
+.progress-bar {
+    height: 100%;
+    border-radius: 5px;
+    transition: width 0.5s ease-in-out, background-color 0.5s ease;
+    /* La couleur est gérée inline par PHP */
+}
+
+.project-stats {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+}
+
+/* --- ADAPTATION PC (Grid Layout) --- */
+@media (min-width: 1024px) {
+    /* On modifie la grille définie précédemment */
+    .content-area {
+        /* On garde les 2 colonnes, mais on permet à la droite d'avoir plusieurs lignes */
+        grid-template-rows: auto auto auto auto; 
+    }
+
+    /* La section Catégories (existante) reste en haut à droite */
+    .category-section {
+        grid-column: 2;
+        grid-row: 2; /* Ligne 2 */
+        margin-bottom: 20px;
+    }
+
+    /* La section Projets se place JUSTE EN DESSOUS */
+    .projects-section {
+        grid-column: 2;
+        grid-row: 3; /* Ligne 3 */
+        margin: 0; /* Reset des marges mobile */
+        border: none;
+        background: transparent; /* Fond transparent pour fondre dans le design PC */
+    }
+    
+    /* Sur PC, on met les cartes projets en blanc pour ressortir du fond gris */
+    .project-card {
+        background: white;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    }
+}

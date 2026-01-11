@@ -80,43 +80,6 @@ class BudgetDAO {
     }
 
 
-    /**
-     * Récupère les dépenses associées à un budget donné sur une période spécifique.
-     * filtre jour, mois, année.
-     */
-    public function getByBudgetAndPeriod(int $budgetId, string $dateDebut, string $dateFin): array {
-        $dal = DAL::get();
-        // On filtre par budget ET par date (inclusive)
-        $sql = "SELECT * FROM depense 
-                WHERE budget_id = :bid 
-                AND date_dep >= :start 
-                AND date_dep <= :end 
-                ORDER BY date_dep DESC";
-        
-        try {
-            $stmt = $dal->prepare($sql);
-            $stmt->execute([
-                'bid'   => $budgetId,
-                'start' => $dateDebut,
-                'end'   => $dateFin
-            ]);
-            
-            $depenses = [];
-            while ($row = $stmt->fetch()) {
-                $depense = new Depense(
-                    $row['nom'], 
-                    (float)$row['montant'], 
-                    $row['categorie'],
-                    (int)$row['depense_id']
-                );
-                // On pourrait aussi setter la date dans l'objet si ta classe Depense le gère
-                // $depense->setDate($row['date_dep']); 
-                $depenses[] = $depense;
-            }
-            return $depenses;
-        } catch (PDOException $e) {
-            return [];
-        }
-    }
+    
 }
 ?>
