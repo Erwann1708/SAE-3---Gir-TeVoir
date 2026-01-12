@@ -2,34 +2,67 @@
 session_start();
 require_once(__DIR__."/../framework/view.class.php");
 require_once(__DIR__."/../model/UtilisateurDAO.php");
+require_once(__DIR__."/../framework/Mailer.php"); // Nécessaire pour l'envoi
 
 $view = new View();
 $userDao = new UtilisateurDAO();
 $erreur = "";
+$succes = ""; // Variable pour le message vert
 
-// Si l'utilisateur arrive ici sans s'être inscrit juste avant
+// 1. Sécurité
 if (!isset($_SESSION['mail_a_verifier'])) {
     header("Location: createaccount.ctrl.php");
     exit();
 }
-
 $email = $_SESSION['mail_a_verifier'];
 
+// --- PARTIE 2 : GESTION DU BOUTON RENVOYER ---
+if (isset($_GET['action']) && $_GET['action'] === 'resend') {
+    
+    // a. On crée un nouveau code
+    $nouveauCode = str_pad(rand(0, 9999), 4, '0', STR_PAD_LEFT);
+    
+    // b. On l'enregistre dans la base
+    if ($userDao->modifierCode($email, $nouveauCode)) {
+        
+        // c. On récupère le prénom pour le mail
+        $user = $userDao->getByEmail($email);
+        $prenom = $user ? $user->getPrenom() : "";
+
+        // d. On renvoie le mail
+        if (Mailer::envoyerCodeVerification($email, $prenom, $nouveauCode)) {
+            $succes = "Un nouveau code a été envoyé !";
+        } else {
+            $erreur = "Erreur lors de l'envoi du mail.";
+        }
+    } else {
+        $erreur = "Erreur technique.";
+    }
+}
+// ---------------------------------------------
+
+// 3. Vérification du code (Formulaire)
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    // On reconstitue le code (car il est souvent en 4 champs input séparés)
     $code = ($_POST['c1'] ?? '') . ($_POST['c2'] ?? '') . ($_POST['c3'] ?? '') . ($_POST['c4'] ?? '');
 
     if ($userDao->verifierEtActiver($email, $code)) {
-        // SUCCÈS !
         unset($_SESSION['mail_a_verifier']);
-        // On redirige vers le login
-        header("Location: login.ctrl.php");
-        exit();
+        
+        // Connexion auto
+        $user = $userDao->getByEmail($email);
+        if ($user) {
+            $_SESSION['user_id'] = $user->getId();
+            $_SESSION['user_nom'] = $user->getNom();
+            header("Location: home.ctrl.php");
+            exit();
+        }
     } else {
         $erreur = "Code incorrect.";
     }
 }
 
 $view->assign("erreur", $erreur);
-$view->display("verifyemail.view.php"); //
+$view->assign("succes", $succes); // On passe le message de succès à la vue
+$view->assign("email", $email);
+$view->display("verifyemail.view.php");
 ?>

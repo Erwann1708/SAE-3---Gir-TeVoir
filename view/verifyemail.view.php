@@ -37,7 +37,7 @@
       </div>
 
       <p class="resend-text">
-        Vous n’avez rien reçu ? <a href="#"><strong>Renvoyer</strong></a>
+        Vous n’avez rien reçu ? <a href="../controler/verifyemail.ctrl.php?action=resend"><strong>Renvoyer</strong></a>
       </p>
 
       <button class="btn primary" type="submit">Vérifier le mail</button>

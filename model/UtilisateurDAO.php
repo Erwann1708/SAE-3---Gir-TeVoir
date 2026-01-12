@@ -164,11 +164,29 @@ class UtilisateurDAO {
         }
     }
     
-    // Ajoute aussi cette petite méthode utilitaire si elle n'existe pas déjà
+    
     public function estActif(string $email): bool {
         $dal = DAL::get();
         $stmt = $dal->prepare("SELECT est_actif FROM utilisateur WHERE email = :email");
         $stmt->execute(['email' => $email]);
         return (bool)$stmt->fetchColumn();
+    }
+
+    /**
+     * Met à jour le code de vérification pour un utilisateur donné.
+     */
+    public function modifierCode(string $email, string $nouveauCode): bool {
+        $dal = DAL::get();
+        $sql = "UPDATE utilisateur SET code_verification = :code WHERE email = :email";
+        
+        try {
+            $stmt = $dal->prepare($sql);
+            return $stmt->execute([
+                'code' => $nouveauCode, 
+                'email' => $email
+            ]);
+        } catch (PDOException $e) {
+            return false;
+        }
     }
 }
