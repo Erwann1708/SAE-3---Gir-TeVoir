@@ -16,7 +16,7 @@
         <p style="color: #ff4d4d; text-align: center; font-weight: bold;"><?= htmlspecialchars($erreur) ?></p>
     <?php endif; ?>
     
-    <form class="form" action="/controler/login.ctrl.php" method="POST">
+    <form class="form" action="../controler/login.ctrl.php" method="POST">
       <div class="input-group">
         <span class="icon">✉️</span>
         <input type="email" name="mail" placeholder="Adresse mail" required>
