@@ -9,12 +9,14 @@ datenaissance date
 
 create table famille(
 famille_id SERIAL UNIQUE NOT NULL primary key,
-name VARCHAR
+nom VARCHAR,
+code_invitation INTEGER NOT NULL
 );
 
 create table budget(
     budget_id SERIAL PRIMARY KEY,
-    famille_id INTEGER NOT NULL REFERENCES famille(famille_id)
+    famille_id INTEGER NOT NULL REFERENCES famille(famille_id),
+    montant NUMERIC(10,2)
 );
 
 create table aide(
