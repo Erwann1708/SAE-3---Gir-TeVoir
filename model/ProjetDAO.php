@@ -37,12 +37,26 @@ class ProjetDAO {
         } catch (PDOException $e) { return false; }
     }
 
+    // --- C'EST ICI QU'ELLE DOIT ÊTRE ---
+    public function update(Projet $projet): bool {
+        $dal = DAL::get();
+        // On ne met à jour QUE le nom et le montant cible
+        $sql = "UPDATE projet SET nom = :nom, montant_cible = :cible WHERE projet_id = :id";
+        try {
+            $stmt = $dal->prepare($sql);
+            return $stmt->execute([
+                'nom' => $projet->getNom(),
+                'cible' => $projet->getMontantCible(),
+                'id' => $projet->getId()
+            ]);
+        } catch (PDOException $e) { return false; }
+    }
+
     public function delete(int $id): bool {
         $dal = DAL::get();
         return $dal->prepare("DELETE FROM projet WHERE projet_id = :id")->execute(['id' => $id]);
     }
     
-    // Pour ajouter de l'argent au projet (optionnel pour l'instant mais utile)
     public function updateMontant(int $id, float $nouveauMontant): bool {
         $dal = DAL::get();
         return $dal->prepare("UPDATE projet SET montant_actuel = :mt WHERE projet_id = :id")
