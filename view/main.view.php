@@ -7,63 +7,63 @@
     <link rel="stylesheet" href="/view/design/mainstyle.css">
 </head>
 
-<!-- Fenêtre -->
-<article id ="cookie">
-    <h2>Choix des cookies</h2>
-    <p>
-    Le site internet <strong>GIR &amp; te voir</strong> souhaite utiliser vos données
-    pour le bon fonctionnement de l'application.
-    Pour plus d'information, consultez les
-    <a href="#" target="_blank">conditions générales d'utilisation</a>.
-    </p>
-    <form class="cgu">
+<body>
+    <article id = "cookie">
 
-        <div class="cgu-checkbox">
+    <div id ="popup">
+        <h2>Choix des cookies</h2>
+        <p>
+        Le site internet <strong>GIR &amp; te voir</strong> souhaite utiliser vos données
+        pour le bon fonctionnement de l'application.
+        Pour plus d'information, consultez les
+        <a href="/view/CGU.view.php" target="_blank">conditions générales d'utilisation</a>.
+        </p>
+        <form class="cgu">
 
-            <label class="cgu-line">
-                <input type="checkbox" required>
-                J’ai lu et j’accepte les CGU
-            </label>
+            <div class="cgu-checkbox">
 
-            <label class="cgu-line">
-                <input type="checkbox" required>
-                <strong>Acctepter les cookies nécessaires : </strong>Les cookies nécessaires sont cruciaux pour les fonctions de base du site Web.
-            </label>
+                <label class="cgu-line">
+                    <input type="checkbox" name="read" required>
+                    J’ai lu et j’accepte les CGU
+                </label>
 
-            <label class="cgu-line">
-                <input type="checkbox">
-                <strong>Acctepter les cookies fonctionnels : </strong>Les cookies fonctionnels permettent d'exécuter certaines fonctionnalités.
-            </label>
+                <label class="cgu-line">
+                    <input type="checkbox" name="necessary" required>
+                    <strong>Acctepter les cookies nécessaires : </strong>Les cookies nécessaires sont cruciaux pour les fonctions de base du site Web.
+                </label>
 
-            <label class="cgu-line">
-                <input type="checkbox">
-                <strong>Acctepter les cookies de performances : </strong>Les cookies de performance sont utilisés pour analyser les performances.
-            </label>
+                <label class="cgu-line">
+                    <input type="checkbox" name="functional">
+                    <strong>Acctepter les cookies fonctionnels : </strong>Les cookies fonctionnels permettent d'exécuter certaines fonctionnalités.
+                </label>
 
-            <label class="cgu-line">
-                <input type="checkbox">
-                <strong>Acctepter les cookies de publicité :</strong> Les cookies de publicité sont utilisés pour fournir des publicités personnalisées.
-            </label>
+                <label class="cgu-line">
+                    <input type="checkbox" name="performance">
+                    <strong>Acctepter les cookies de performances : </strong>Les cookies de performance sont utilisés pour analyser les performances.
+                </label>
 
-        </div>
+                <label class="cgu-line">
+                    <input type="checkbox" name="ads">
+                    <strong>Acctepter les cookies de publicité :</strong> Les cookies de publicité sont utilisés pour fournir des publicités personnalisées.
+                </label>
+            </div>
 
+            <div class="cgu-buttons">
+                <button type="submit" class="btn-primary">
+                Valider
+                </button>
 
-        <div class="cgu-buttons">
-            <button type="submit" class="btn-primary">
-            Valider
-            </button>
-
-            <button type="button" class="btn-refuse">
-            Refuser
-            </button>
-        </div>
-    </form>
+                <button type="button" class="btn-refuse">
+                Refuser
+                </button>
+            </div>
+        </form>
+    </div>
 </article>
 
 
 
 
-<body>
     <header class="main-header">
         <div class="header-content">
             <div class="avatar">
@@ -97,6 +97,9 @@
             </div>
         </div>
     </div>
-    
+
+
+    <script src="../js/popUp.view.js"></script>
+
 </body>
 </html>
