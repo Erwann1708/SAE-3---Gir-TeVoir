@@ -27,7 +27,6 @@ create table aide(
     montant NUMERIC(10,2)
 );
 
-
 create table depense(
     depense_id SERIAL PRIMARY KEY,
     budget_id INTEGER NOT NULL REFERENCES budget(budget_id), 
@@ -45,7 +44,6 @@ create table dossier(
     nom VARCHAR(100)
 );
 
-
 create table fichier(
     fichier_id SERIAL PRIMARY KEY,
     famille_id INTEGER NOT NULL REFERENCES famille(famille_id), 
@@ -53,6 +51,14 @@ create table fichier(
     nom VARCHAR(100),
     date_creation DATE,
     contenu TEXT
+);
+
+
+create table documents_aides(
+    aide_id INTEGER NOT NULL REFERENCES aide(aide_id),
+    fichier_id INTEGER NOT NULL REFERENCES fichier(fichier_id),
+    famille_id INTEGER NOT NULL REFERENCES famille(famille_id),
+    PRIMARY KEY (aide_id, fichier_id)
 );
 
 create table Alerte(
@@ -78,7 +84,6 @@ create table suivi_aide(
     statut TEXT NOT NULL CHECK (statut IN ('EN_COURS', 'TERMINE', 'ANNULE')),
     PRIMARY KEY (aide_id, famille_id)
 );
-
 
 CREATE TABLE membre_famille (
     utilisateur_id INTEGER NOT NULL,

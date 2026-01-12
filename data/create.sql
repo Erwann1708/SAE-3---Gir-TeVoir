@@ -74,7 +74,7 @@ create table suivi_aide(
     famille_id INTEGER NOT NULL REFERENCES famille(famille_id),
     alerte_id INTEGER REFERENCES alerte(alerte_id),
     fichier_ajoute BOOLEAN NOT NULL DEFAULT FALSE,
-    statut TEXT NOT NULL CHECK (statut IN ('EN_COURS', 'TERMINE')),
+    statut TEXT NOT NULL CHECK (statut IN ('EN_COURS', 'TERMINE', 'ANNULE')),
     PRIMARY KEY (aide_id, famille_id)
 );
 

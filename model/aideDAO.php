@@ -21,7 +21,7 @@ class AideDAO {
     public function suivreAide(string $nomAide, int $familleId): bool {
         $dal = DAL::get();
         
-        // --- 1. Dictionnaire des infos ---
+        // Dictionnaire des infos
         $infos = [
             'Aide au Répit' => [
                 'desc' => "Le droit au répit permet aux aidants de bénéficier de temps de repos ou de soutien, en confiant temporairement leur proche à des professionnels ou en participant à des séjours adaptés. Défini par la loi ASV de 2015, il vise à prévenir l'épuisement de l'aidant.",
