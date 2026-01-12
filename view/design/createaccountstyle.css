@@ -6,7 +6,7 @@ html, body {
     height: 100%;
     font-family: 'Segoe UI', sans-serif;
     background-color: #ffffff;
-    overflow: hidden; 
+    /*overflow: hidden; */
 }
 
 .container {

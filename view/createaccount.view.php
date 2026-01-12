@@ -35,7 +35,7 @@
 
       <div class="input-group">
         <span class="icon">👨‍👩‍👧‍👦</span>
-        <input type="text" placeholder="Nom de votre famille" required>
+        <input type="text" name="nom_famille" placeholder="Nom de votre famille" required>
       </div>
       <div class="input-group">
         <span class="icon">🔒</span>
