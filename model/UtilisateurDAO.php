@@ -10,31 +10,48 @@ class UtilisateurDAO {
      * @param Utilisateur $user L'objet à persister
      * @return bool Succès ou échec de l'opération
      */
-    public function save(Utilisateur $user): bool {
+    public function save(Utilisateur $user, string $codeVerification): bool {
         $dal = DAL::get();
-        $sql = "INSERT INTO utilisateur ( nom, prenom, email, mdp) 
-                VALUES ( :nom, :prenom, :email, :mdp)";
+        // On insère le code et on force est_actif à FALSE
+        $sql = "INSERT INTO utilisateur (nom, prenom, email, mdp, code_verification, est_actif) 
+                VALUES (:nom, :prenom, :email, :mdp, :code, FALSE)";
         
         try {
             $stmt = $dal->prepare($sql);
-            
-            // Le mot de passe est déjà hashé par le setter du Model Utilisateur
             $success = $stmt->execute([
-                //'utilisateur_id'     => $user->getId(), // Laisser la base gérer l'auto-incrément
                 'nom'    => $user->getNom(),
                 'prenom' => $user->getPrenom(),
                 'email'  => $user->getEmail(),
-                'mdp'    => $user->getMotDePasseHash(), // Récupère le hash
-                //'dob'    => $user->getDateDeNaissance()->format('Y-m-d')
+                'mdp'    => $user->getMotDePasseHash(),
+                'code'   => $codeVerification 
             ]);
 
             if ($success) {
-                // On injecte l'ID auto-incrémenté dans l'objet Model
                 $user->setId((int)$dal->lastInsertId());
                 return true;
             }
         } catch (PDOException $e) {
-            error_log("Erreur UtilisateurDAO::save : " . $e->getMessage());
+            error_log("Erreur Save : " . $e->getMessage());
+        }
+        return false;
+    }
+
+    /**
+     * Vérifie le code de vérification et active le compte si correct.
+     * @param string $email L'email de l'utilisateur
+     */
+    public function verifierEtActiver(string $email, string $codeSoumis): bool {
+        $dal = DAL::get();
+        // Vérifie si le mail et le code correspondent
+        $sql = "SELECT utilisateur_id FROM utilisateur WHERE email = :email AND code_verification = :code";
+        $stmt = $dal->prepare($sql);
+        $stmt->execute(['email' => $email, 'code' => $codeSoumis]);
+        
+        if ($stmt->fetch()) {
+            // Si OK, on active le compte et on vide le code
+            $dal->prepare("UPDATE utilisateur SET est_actif = TRUE, code_verification = NULL WHERE email = :email")
+                ->execute(['email' => $email]);
+            return true;
         }
         return false;
     }
@@ -120,5 +137,38 @@ class UtilisateurDAO {
             error_log("Erreur UtilisateurDAO::delete : " . $e->getMessage());
             return false;
         }
+    }
+
+    /**
+     * UPDATE : Met à jour les informations d'un utilisateur inactif (avant vérification).
+     */
+    public function updateInactiveUser(Utilisateur $user, string $codeVerification): bool {
+        $dal = DAL::get();
+        // On remet à jour nom, prenom, mdp et le code
+        $sql = "UPDATE utilisateur 
+                SET nom = :nom, prenom = :prenom, mdp = :mdp, code_verification = :code 
+                WHERE email = :email AND est_actif = FALSE";
+        
+        try {
+            $stmt = $dal->prepare($sql);
+            return $stmt->execute([
+                'nom'    => $user->getNom(),
+                'prenom' => $user->getPrenom(),
+                'mdp'    => $user->getMotDePasseHash(),
+                'code'   => $codeVerification,
+                'email'  => $user->getEmail()
+            ]);
+        } catch (PDOException $e) {
+            error_log("Erreur Update Inactive : " . $e->getMessage());
+            return false;
+        }
+    }
+    
+    // Ajoute aussi cette petite méthode utilitaire si elle n'existe pas déjà
+    public function estActif(string $email): bool {
+        $dal = DAL::get();
+        $stmt = $dal->prepare("SELECT est_actif FROM utilisateur WHERE email = :email");
+        $stmt->execute(['email' => $email]);
+        return (bool)$stmt->fetchColumn();
     }
 }
