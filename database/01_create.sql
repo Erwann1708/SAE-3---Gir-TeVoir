@@ -18,7 +18,7 @@ create table budget(
 );
 
 create table aide(
-aide_id SERIAL PRIMARY KEY,
+    aide_id SERIAL PRIMARY KEY,
     budget_id INTEGER NOT NULL REFERENCES budget(budget_id), 
     nom VARCHAR(100),
     description TEXT,
