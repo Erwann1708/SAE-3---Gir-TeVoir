@@ -38,6 +38,7 @@
       <button class="btn primary" type="submit">Vérifier le mail</button>
     </form>
   </div>
+  <?php include_once(__DIR__ . '/footer.view.php'); ?>
 
 </body>
 </html>

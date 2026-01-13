@@ -132,6 +132,6 @@
             }
         }
     </script>
-    <footer class="footer">FOOTER</footer>
+    <?php include_once(__DIR__ . '/footer.view.php'); ?>
 </body>
 </html>

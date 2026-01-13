@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Simulateur - Résultats</title>
     
-    <link rel="stylesheet" href="../view/design/questionstyle.css">
-    <link rel="stylesheet" href="../view/design/resultstyle.css">
+    <link rel="stylesheet" href="../view/design/questionstyle.css?v=<?php echo time(); ?>">
+    <link rel="stylesheet" href="../view/design/resultstyle.css?v=<?php echo time(); ?>">
     <link rel="icon" type="image/png" href="../view/img/logo_app.png">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
 </head>
@@ -62,7 +62,6 @@
                             <?php if ($isAjpaEligible): ?>
                                 <p class="aid-description">Indemnisation journalière pour compenser une perte de salaire lors de congés de proche aidant (GIR 1-4).</p>
                                 <div class="aid-tags"><span class="tag tag-success">Eligible</span></div>
-                                
                                 <div class="choix-suivi">
                                     <span class="choix-label">Suivre cette aide ?</span>
                                     <label class="radio-option"><input type="radio" name="rad_ajpa" value="non" checked> Non</label>
@@ -85,7 +84,6 @@
                             <?php if ($isAplEligible): ?>
                                 <p class="aid-description">Aide financière pour réduire le montant de votre loyer ou celui de votre proche.</p>
                                 <div class="aid-tags"><span class="tag tag-success">Eligible</span></div>
-                                
                                 <div class="choix-suivi">
                                     <span class="choix-label">Suivre cette aide ?</span>
                                     <label class="radio-option"><input type="radio" name="rad_apl" value="non" checked> Non</label>
@@ -108,7 +106,6 @@
                             <?php if ($isPrimeAdaptEligible): ?>
                                 <p class="aid-description">Financement de travaux (douche, monte-escalier) pour les +70 ans ou GIR 1-6.</p>
                                 <div class="aid-tags"><span class="tag tag-success">Eligible</span></div>
-
                                 <div class="choix-suivi">
                                     <span class="choix-label">Suivre cette aide ?</span>
                                     <label class="radio-option"><input type="radio" name="rad_prime" value="non" checked> Non</label>
@@ -131,7 +128,6 @@
                             <?php if ($isVacancesEligible): ?>
                                 <p class="aid-description">Solutions pour souffler : accueil de jour, hébergement temporaire ou aide financière vacances.</p>
                                 <div class="aid-tags"><span class="tag tag-success">Eligible</span></div>
-
                                 <div class="choix-suivi">
                                     <span class="choix-label">Suivre cette aide ?</span>
                                     <label class="radio-option"><input type="radio" name="rad_repit" value="non" checked> Non</label>
@@ -154,7 +150,6 @@
                             <?php if ($isApaEligible): ?>
                                 <p class="aid-description">L'aide principale pour le maintien à domicile des +60 ans en perte d'autonomie (GIR 1-4).</p>
                                 <div class="aid-tags"><span class="tag tag-success">Eligible</span></div>
-
                                 <div class="choix-suivi">
                                     <span class="choix-label">Suivre cette aide ?</span>
                                     <label class="radio-option"><input type="radio" name="rad_apa" value="non" checked> Non</label>
@@ -177,7 +172,6 @@
                             <?php if ($isAshEligible): ?>
                                 <p class="aid-description">Prise en charge des frais d'EHPAD si les ressources du résident sont insuffisantes.</p>
                                 <div class="aid-tags"><span class="tag tag-success">Eligible</span></div>
-
                                 <div class="choix-suivi">
                                     <span class="choix-label">Suivre cette aide ?</span>
                                     <label class="radio-option"><input type="radio" name="rad_ash" value="non" checked> Non</label>
@@ -203,20 +197,17 @@
 
     <script>
         function sauvegarderAide(nomAide, radioElement) {
-            // 1. Trouver la zone pour afficher le petit message
             const container = radioElement.closest('.choix-suivi');
             const feedback = container.querySelector('.feedback');
             
             feedback.style.color = '#e67e22';
             feedback.innerText = "Enregistrement...";
 
-            // 2. Préparer les données
             const formData = new FormData();
             formData.append('action', 'add_aide');
             formData.append('nom_aide', nomAide);
             formData.append('is_ajax', '1');
 
-            // 3. Envoyer vers le contrôleur
             fetch('../controler/aides.ctrl.php', {
                 method: 'POST',
                 body: formData
@@ -229,7 +220,6 @@
                 } else {
                     feedback.style.color = 'red';
                     feedback.innerText = "Erreur";
-                    console.error(text);
                 }
             })
             .catch(err => {
@@ -238,5 +228,8 @@
             });
         }
     </script>
+    
+    <?php include_once(__DIR__ . '/footer.view.php'); ?>
+
 </body>
 </html>
