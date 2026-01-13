@@ -27,7 +27,6 @@ aide_id SERIAL PRIMARY KEY,
     montant NUMERIC(10,2)
 );
 
-
 create table depense(
     depense_id SERIAL PRIMARY KEY,
     budget_id INTEGER NOT NULL REFERENCES budget(budget_id), 
@@ -44,7 +43,6 @@ create table dossier(
     utilisateur_id INTEGER NOT NULL REFERENCES utilisateur(utilisateur_id), 
     nom VARCHAR(100)
 );
-
 
 create table fichier(
     fichier_id SERIAL PRIMARY KEY,
@@ -80,9 +78,6 @@ create table suivi_aide(
     PRIMARY KEY (aide_id, famille_id)
 );
 
-
-
-
 CREATE TABLE membre_famille (
     utilisateur_id INTEGER NOT NULL,
     famille_id INTEGER NOT NULL,
@@ -93,3 +88,11 @@ CREATE TABLE membre_famille (
     FOREIGN KEY (famille_id) REFERENCES famille(famille_id)
 );
 
+CREATE TABLE cookie (
+utilisateur_id INTEGER REFERENCES utilisateur(utilisateur_id),
+read_cgu BOOLEAN,
+necessary BOOLEAN,
+functional BOOLEAN,
+performance BOOLEAN,
+ads BOOLEAN
+);

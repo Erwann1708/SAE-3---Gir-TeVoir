@@ -7,7 +7,6 @@
   <link rel="stylesheet" href="/view/design/loginstyle.css">
 </head>
 <body>
-
   <div class="container">
     <h1 class="title">GIR &amp; te voir</h1>
     <h2 class="subtitle">Se connecter</h2>
