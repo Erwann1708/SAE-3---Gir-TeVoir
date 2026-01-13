@@ -4,7 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Vos aides - GIR & te voir</title>
-    <link rel="stylesheet" href="/SAE_3.01/view/design/aidestyle.css">
+    <link rel="stylesheet" href="../view/design/aidestyle.css">
+    <link rel="icon" type="image/png" href="../view/img/logo_app.png">
 </head>
 <body>
 
@@ -15,7 +16,7 @@
 
     <main class="content-area">
         <nav class="breadcrumb">
-            <a href="/SAE_3.01/controler/home.ctrl.php">Accueil</a> 
+            <a href="../controler/home.ctrl.php">Accueil</a> 
             <span class="separator">></span> 
             <span class="current" id="breadcrumb-current">Vos aides</span>
         </nav>
@@ -50,7 +51,7 @@
                 <?php else: ?>
                     <div style="text-align:center; padding:40px; color:#7f8c8d; background:white; border-radius:10px;">
                         <p>Vous ne suivez aucune aide pour le moment.</p>
-                        <a href="/SAE_3.01/controler/question.ctrl.php" style="color:#6c5ce7; font-weight:bold; text-decoration:none;">Lancer le simulateur</a>
+                        <a href="../controler/question.ctrl.php" style="color:#6c5ce7; font-weight:bold; text-decoration:none;">Lancer le simulateur</a>
                     </div>
                 <?php endif; ?>
 
