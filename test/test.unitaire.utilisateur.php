@@ -33,14 +33,13 @@ $user->vivre();
 assertTrue($user->estVivant(), "Utilisateur vivant");
 
 // Famille
-/*A TESTER APRES LE TEST DE FAMILLE
 $famille = new Famille($user, "FamilleDeUser");
 
 assertTrue(count($user->getFamilles()) === 1, "Famille ajoutée");
 
 $user->supprimerFamille($famille);
 assertTrue(count($user->getFamilles()) === 0, "Famille supprimée");
-*/
+
 echo "\n Tests terminés\n";
 
 
