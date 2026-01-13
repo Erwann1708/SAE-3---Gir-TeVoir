@@ -3,7 +3,7 @@ class Utilisateur{
     private string $nom;
     private string $prenom;
     private string $email;
-    private string $id;
+    private int $id;
     private string $motDePasse;
     private array $familles;
 
@@ -84,7 +84,7 @@ class Utilisateur{
     {
         foreach ($this->familles as $index => $uneFamille) {
             if($uneFamille === $famille){
-                unset($this->familles[$index]); // suppr l'aide financière
+                unset($this->familles[$index]); // supprime l'aide financière
                 $this->familles = array_values($this->familles); //re indexer le tableau
                 return;
             }

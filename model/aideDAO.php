@@ -1,9 +1,10 @@
 <?php
 require_once(__DIR__ . '/../framework/DAL.php');
+require_once(__DIR__ . '/Aide.class.php');
+require_once(__DIR__ . '/Categorie.enum.php'); 
 
 class AideDAO {
 
-    // Récupérer la liste pour l'affichage
     public function getAidesSuivies(int $familleId): array {
         $sql = "SELECT a.aide_id, a.nom, a.description, a.lien, sa.statut 
                 FROM suivi_aide sa
@@ -17,7 +18,6 @@ class AideDAO {
         return $stmt->fetchAll();
     }
 
-    // Ajouter une aide (depuis le bouton "Suivre cette aide")
     public function suivreAide(string $nomAide, int $familleId): bool {
         $dal = DAL::get();
         
@@ -105,6 +105,35 @@ class AideDAO {
 
         } catch (PDOException $e) {
             return false;
+        }
+    }
+
+    public function getByBudget(int $budgetId): array {
+        $dal = DAL::get();
+        $sql = "SELECT * FROM aide WHERE budget_id = :bid";
+        
+        try {
+            $stmt = $dal->prepare($sql);
+            $stmt->execute([':bid' => $budgetId]);
+            $aides = [];
+            
+            while ($row = $stmt->fetch()) {
+                //On force la catégorie AIDE
+                $aide = new Aide(
+                    $row['nom'], 
+                    (float)$row['montant'], 
+                    Categorie::AIDE 
+                );
+                
+                // On définit l'ID
+                $aide->setId((int)$row['aide_id']);
+                
+                $aides[] = $aide;
+            }
+            return $aides;
+            
+        } catch (PDOException $e) {
+            return [];
         }
     }
 }

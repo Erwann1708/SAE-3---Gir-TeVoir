@@ -1,7 +1,7 @@
 <?php
 require_once(__DIR__ . '/../model/Depense.class.php');
 require_once(__DIR__ . '/../model/Aide.class.php');
-require_once(__DIR__ . '/../model/Categorie.class.php'); // Ton Enum
+require_once(__DIR__ . '/../model/Categorie.class.php'); 
 require_once(__DIR__ . '/helper.php');
 
 try {
@@ -44,7 +44,7 @@ try {
     }
     OK();
 
-    //printCol("\nBravo mon petit chat ! Tes objets sont solides comme un arbre à chat ! 🐈✨\n", 'green');
+
 
     } catch (Exception $e) {
     FAILED();
