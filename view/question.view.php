@@ -4,24 +4,24 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Simulateur - Questionnaire</title>
-    <link rel="stylesheet" href="../view/design/questionstyle.css">
+    <link rel="stylesheet" href="../view/design/questionstyle.css?v=<?php echo time(); ?>">
     <link rel="icon" type="image/png" href="../view/img/logo_app.png">
 </head>
 <body>
 
     <?php 
-    $pageTitle = "Question"; 
+    $pageTitle = "Questionnaire"; 
     include_once(__DIR__ . '/menu.view.php'); 
-  ?>
+    ?>
 
-    <div class="content-area">
+    <main class="content-area">
         <div class="simulator-box">
             
             <nav class="breadcrumb">
-        <a href="/controler/home.ctrl.php">Accueil</a> 
-        <span class="separator">></span> 
-        <span class="current">Simulateur</span>
-      </nav>
+                <a href="../controler/home.ctrl.php">Accueil</a> 
+                <span class="separator">></span> 
+                <span class="current">Simulateur</span>
+            </nav>
 
             <div class="form-container">
                 <h2 class="form-title">Vos informations</h2>
@@ -57,7 +57,7 @@
                     </div>
 
                     <div class="form-group hidden-question" id="sub-q2">
-                        <label for="surface">❯ Vous l'aidez dans les actes quotidien: repas, toilette...? <span class="required-star">*</span></label>
+                        <label>❯ Vous l'aidez dans les actes quotidien: repas, toilette...? <span class="required-star">*</span></label>
                         <div class="radio-group">
                             <label class="radio-option">
                                 <input type="radio" name="sub-q1_2" value="oui">
@@ -118,7 +118,7 @@
                     </div>
 
                     <div class="form-group hidden-question" id="sub-q3">
-                        <label for="surface">❯ Avez-vous un titre de séjour valable? <span class="required-star">*</span></label>
+                        <label>❯ Avez-vous un titre de séjour valable? <span class="required-star">*</span></label>
                         <div class="radio-group">
                             <label class="radio-option">
                                 <input type="radio" name="rep-q3" value="oui">
@@ -184,12 +184,11 @@
                 </form>
             </div>
         </div>
-    </div>
+    </main>
+    
 
     <script>
         document.addEventListener('DOMContentLoaded', function() {
-            
-            // --- 1. Gestion de l'affichage dynamique ---
             function toggleQuestion(triggerClass, targetId, triggerValue = 'oui') {
                 const radios = document.querySelectorAll('.' + triggerClass);
                 const target = document.getElementById(targetId);
@@ -203,8 +202,6 @@
                         } else {
                             target.style.opacity = '0';
                             setTimeout(() => target.style.display = 'none', 300);
-                            
-                            // Reset propre
                             target.classList.remove('error');
                             const inputs = target.querySelectorAll('input, select');
                             inputs.forEach(input => {
@@ -221,7 +218,6 @@
             toggleQuestion('trigger-q3', 'sub-q3', 'autreNat');
 
 
-            // --- 2. Gestion de la VALIDATION ---
             const form = document.getElementById('simulatorForm');
 
             form.addEventListener('submit', function(event) {
@@ -229,31 +225,21 @@
                 const formGroups = document.querySelectorAll('.form-group');
 
                 formGroups.forEach(group => {
-                    // Si caché, on ignore
-                    if (window.getComputedStyle(group).display === 'none') {
-                        return; 
-                    }
+                    if (window.getComputedStyle(group).display === 'none') return; 
 
                     const radios = group.querySelectorAll('input[type="radio"]');
                     const textInputs = group.querySelectorAll('input[type="text"], input[type="number"]');
                     const selects = group.querySelectorAll('select');
-                    
                     let groupValid = false;
 
                     if (radios.length > 0) {
                         let isChecked = false;
                         radios.forEach(r => { if (r.checked) isChecked = true; });
                         if (isChecked) groupValid = true;
-                    }
-                    else if (textInputs.length > 0) {
-                        textInputs.forEach(input => {
-                            if (input.value.trim() !== '') groupValid = true;
-                        });
-                    }
-                    else if (selects.length > 0) {
-                        selects.forEach(select => {
-                            if (select.value !== '' && select.value !== null) groupValid = true;
-                        });
+                    } else if (textInputs.length > 0) {
+                        textInputs.forEach(input => { if (input.value.trim() !== '') groupValid = true; });
+                    } else if (selects.length > 0) {
+                        selects.forEach(select => { if (select.value !== '' && select.value !== null) groupValid = true; });
                     }
 
                     if (!groupValid) {
@@ -267,9 +253,7 @@
                 if (!isValid) {
                     event.preventDefault();
                     const firstError = document.querySelector('.form-group.error');
-                    if(firstError) {
-                        firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                    }
+                    if(firstError) firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
                 }
             });
             
@@ -284,9 +268,10 @@
                     if(parent) parent.classList.remove('error');
                 });
             });
-
         });
     </script>
+
+    <?php include_once(__DIR__ . '/footer.view.php'); ?>
 
 </body>
 </html>

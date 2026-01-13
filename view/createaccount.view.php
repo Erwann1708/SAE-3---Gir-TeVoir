@@ -46,5 +46,6 @@
     <p class="footer-text">Vous avez déjà un compte ? <a href="/controler/login.ctrl.php"><strong>Se connecter</strong></a></p>
   </div>
 
+  <?php include_once(__DIR__ . '/footer.view.php'); ?>
 </body>
 </html>

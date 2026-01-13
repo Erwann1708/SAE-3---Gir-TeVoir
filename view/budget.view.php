@@ -321,5 +321,6 @@
             document.getElementById('modalModifProjet').showModal();
         }
     </script>
+    <?php include_once(__DIR__ . '/footer.view.php'); ?>
 </body>
 </html>
