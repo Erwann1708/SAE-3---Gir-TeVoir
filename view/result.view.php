@@ -194,7 +194,7 @@
                 </div>
                 
                 <div class="actions form-actions">
-                    <a href="../controler/question.ctrl.php" class="btn btn-restart">Modifier mes réponses</a>
+                    <a href="../controler/aides.ctrl.php" class="btn btn-restart">Suivre mes aides</a>
                 </div>
 
             </div>

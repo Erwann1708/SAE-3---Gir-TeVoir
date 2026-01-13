@@ -112,7 +112,7 @@
 }
 
 .btn-restart {
-    background-color: #455a64; 
+    background-color: #27ae60; 
     color: white; 
     text-align: center;
     text-decoration: none;
@@ -123,7 +123,7 @@
 }
 
 /* =========================================================
-   STYLE "GOAT" POUR LES BOUTONS RADIO (OUI/NON)
+   STYLE POUR LES BOUTONS RADIO (OUI/NON)
    ========================================================= */
 
 /* Le conteneur gris */

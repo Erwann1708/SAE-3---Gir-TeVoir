@@ -184,7 +184,7 @@ body { padding-top: 60px; }
 
 <header class="main-header">
   <div class="user-badge">
-    <a href="/controler/home.ctrl.php">
+    <a href="../controler/home.ctrl.php">
       <img src="../view/img/logo_app.png" alt="Logo GIR & te voir">
     </a>
   </div>
@@ -198,22 +198,22 @@ body { padding-top: 60px; }
   <nav id="sideMenu" class="side-nav">
     <div class="side-nav-content">
       <?php $current = basename($_SERVER['PHP_SELF']); ?>
-      <a href="/controler/home.ctrl.php" class="nav-item <?= ($current == 'home.view.php') ? 'active' : '' ?>">
+      <a href="../controler/home.ctrl.php" class="nav-item <?= ($current == 'home.view.php') ? 'active' : '' ?>">
           <span class="nav-icon">🏠</span> <span>Accueil</span>
       </a>
-      <a href="/controler/simulator.ctrl.php" class="nav-item <?= ($current == 'simulator.view.php') ? 'active' : '' ?>">
+      <a href="../controler/simulator.ctrl.php" class="nav-item <?= ($current == 'simulator.view.php') ? 'active' : '' ?>">
           <span class="nav-icon">❓</span> <span>Simulateur</span>
       </a>
-      <a href="/controler/budget.ctrl.php" class="nav-item <?= ($current == 'budget.view.php') ? 'active' : '' ?>">
+      <a href="../controler/budget.ctrl.php" class="nav-item <?= ($current == 'budget.view.php') ? 'active' : '' ?>">
           <span class="nav-icon">💳</span> <span>Budget</span>
       </a>
-      <a href="/controler/aides.ctrl.php" class="nav-item <?= ($current == 'aides.view.php') ? 'active' : '' ?>">
+      <a href="../controler/aides.ctrl.php" class="nav-item <?= ($current == 'aides.view.php') ? 'active' : '' ?>">
           <span class="nav-icon">📋</span> <span>Aides financières</span>
       </a>
-      <a href="/controler/document.ctrl.php" class="nav-item <?= ($current == 'document.view.php') ? 'active' : '' ?>">
+      <a href="../controler/document.ctrl.php" class="nav-item <?= ($current == 'document.view.php') ? 'active' : '' ?>">
           <span class="nav-icon">📁</span> <span>Documents</span>
       </a>
-      <a href="/controler/account.ctrl.php" class="nav-item <?= ($current == 'account.view.php') ? 'active' : '' ?>">
+      <a href="../controler/account.ctrl.php" class="nav-item <?= ($current == 'account.view.php') ? 'active' : '' ?>">
           <span class="nav-icon">👤</span> <span>Mon compte</span>
       </a>
     </div>
