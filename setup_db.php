@@ -7,15 +7,15 @@ echo "<h1>Initialisation de la Base de Données</h1>";
 try {
     $dal = DAL::get();
     
-    // On met les commandes dans un tableau pour les lancer une par une
+
     $commands = [
-        // 1. Nettoyage
+        // Nettoyage
         "DROP TABLE IF EXISTS suivi_aide CASCADE",
         "DROP TABLE IF EXISTS aide CASCADE",
         "DROP TABLE IF EXISTS budget CASCADE",
         "DROP TABLE IF EXISTS famille CASCADE",
 
-        // 2. Création des tables
+        //  Création des tables
         "CREATE TABLE famille (
             famille_id SERIAL PRIMARY KEY
         )",
@@ -41,11 +41,9 @@ try {
             PRIMARY KEY (aide_id, famille_id)
         )",
 
-        // 3. Insertion obligatoire
         "INSERT INTO famille (famille_id) VALUES (1)"
     ];
 
-    // On boucle pour exécuter chaque commande séparément
     foreach ($commands as $sql) {
         $dal->prepare($sql)->execute();
         echo "Exécution OK : " . substr($sql, 0, 30) . "...<br>";
