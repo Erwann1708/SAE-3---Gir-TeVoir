@@ -1,4 +1,0 @@
-1|1|1|avis_imposition.pdf|2025-03-01|PDF avis imposition
-2|1|2|contrat_location.pdf|2025-03-05|PDF contrat
-3|2|3|justificatif_domicile.pdf|2025-03-10|PDF justificatif
-4|3|4|facture_electricite.pdf|2025-03-15|PDF facture
