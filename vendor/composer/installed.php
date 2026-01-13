@@ -3,7 +3,7 @@
         'name' => 'kochoedj/girtevoir',
         'pretty_version' => 'dev-main',
         'version' => 'dev-main',
-        'reference' => 'c903d2c0ac6ac6dd027586c79900490a2453ed00',
+        'reference' => 'a26f5cf21684d4f3f0fe2802f8095db0ddb4cd2c',
         'type' => 'project',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -13,7 +13,7 @@
         'kochoedj/girtevoir' => array(
             'pretty_version' => 'dev-main',
             'version' => 'dev-main',
-            'reference' => 'c903d2c0ac6ac6dd027586c79900490a2453ed00',
+            'reference' => 'a26f5cf21684d4f3f0fe2802f8095db0ddb4cd2c',
             'type' => 'project',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),

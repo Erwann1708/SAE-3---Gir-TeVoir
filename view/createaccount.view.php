@@ -35,8 +35,9 @@
 
       <div class="input-group">
         <span class="icon">👨‍👩‍👧‍👦</span>
-        <input type="text" placeholder="Nom de votre famille" required>
+        <input type="text" name="nom_famille" placeholder="Nom de votre famille" required>
       </div>
+
       <div class="input-group">
         <span class="icon">🔒</span>
         <input type="password" name="mdp" placeholder="Mot de passe" required>
@@ -45,6 +46,43 @@
       <div class="input-group">
         <span class="icon">🔒</span>
         <input type="password" name="mdp_confirm" placeholder="Confirmer le mot de passe" required>
+      </div>
+
+      <hr>
+
+      <div class="consent-section">
+        <h3>Choix des cookies et CGU</h3>
+        <p>
+          Le site <strong>GIR &amp; te voir</strong> souhaite utiliser vos données pour le fonctionnement de l'application. 
+          Consultez les <a href="/view/CGU.view.php" target="_blank">conditions générales d'utilisation</a>.
+        </p>
+
+        <div class="cgu-checkbox">
+            <label class="cgu-line">
+                <input type="checkbox" name="read_cgu" required>
+                J’ai lu et j’accepte les CGU *
+            </label>
+
+            <label class="cgu-line">
+                <input type="checkbox" name="necessary" required>
+                <strong>Accepter les cookies nécessaires * : </strong>Fonctions de base du site.
+            </label>
+
+            <label class="cgu-line">
+                <input type="checkbox" name="functional">
+                <strong>Accepter les cookies fonctionnels : </strong>Fonctionnalités avancées.
+            </label>
+
+            <label class="cgu-line">
+                <input type="checkbox" name="performance">
+                <strong>Accepter les cookies de performances : </strong>Analyse des performances.
+            </label>
+
+            <label class="cgu-line">
+                <input type="checkbox" name="ads">
+                <strong>Accepter les cookies de publicité :</strong> Publicités personnalisées.
+            </label>
+        </div>
       </div>
 
       <button class="btn primary" type="submit">S’inscrire</button>

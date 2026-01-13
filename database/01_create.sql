@@ -4,19 +4,21 @@ mdp VARCHAR(100),
 nom varchar(50),
 prenom varchar(50),
 email VARCHAR(255) NOT NULL UNIQUE,
-datenaissance date
+datenaissance date,
 code_verification VARCHAR(6),
 est_actif BOOLEAN DEFAULT FALSE
 );
 
 create table famille(
 famille_id SERIAL UNIQUE NOT NULL primary key,
-name VARCHAR
+nom VARCHAR,
+code_invitation INTEGER NOT NULL
 );
 
 create table budget(
     budget_id SERIAL PRIMARY KEY,
-    famille_id INTEGER NOT NULL REFERENCES famille(famille_id)
+    famille_id INTEGER NOT NULL REFERENCES famille(famille_id),
+    montant NUMERIC(10,2)
 );
 
 create table aide(
@@ -28,7 +30,6 @@ create table aide(
     date_fin_validite DATE,
     montant NUMERIC(10,2)
 );
-
 
 create table depense(
     depense_id SERIAL PRIMARY KEY,
@@ -46,7 +47,6 @@ create table dossier(
     utilisateur_id INTEGER NOT NULL REFERENCES utilisateur(utilisateur_id), 
     nom VARCHAR(100)
 );
-
 
 create table fichier(
     fichier_id SERIAL PRIMARY KEY,
@@ -82,9 +82,6 @@ create table suivi_aide(
     PRIMARY KEY (aide_id, famille_id)
 );
 
-
-
-
 CREATE TABLE membre_famille (
     utilisateur_id INTEGER NOT NULL,
     famille_id INTEGER NOT NULL,
@@ -101,4 +98,13 @@ CREATE TABLE projet (
     nom VARCHAR(100) NOT NULL,
     montant_cible NUMERIC(10,2) NOT NULL,
     montant_actuel NUMERIC(10,2) DEFAULT 0
+);
+
+CREATE TABLE cookie (
+    utilisateur_id INTEGER PRIMARY KEY REFERENCES utilisateur(utilisateur_id) ON DELETE CASCADE,
+    read_cgu BOOLEAN NOT NULL,
+    necessary BOOLEAN NOT NULL,
+    functional BOOLEAN DEFAULT FALSE,
+    performance BOOLEAN DEFAULT FALSE,
+    ads BOOLEAN DEFAULT FALSE
 );
