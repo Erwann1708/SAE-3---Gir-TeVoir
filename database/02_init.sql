@@ -92,3 +92,5 @@ SELECT setval('fichier_fichier_id_seq', (SELECT MAX(fichier_id) FROM fichier));
 SELECT setval('aide_aide_id_seq', (SELECT MAX(aide_id) FROM aide));
 SELECT setval('depense_depense_id_seq', (SELECT MAX(depense_id) FROM depense));
 SELECT setval('alerte_alerte_id_seq', (SELECT MAX(alerte_id) FROM Alerte));
+
+SELECT setval(pg_get_serial_sequence('projet', 'projet_id'), COALESCE((SELECT MAX(projet_id) FROM projet), 1), true);

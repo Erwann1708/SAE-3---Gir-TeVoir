@@ -18,7 +18,7 @@ create table budget(
 );
 
 create table aide(
-aide_id SERIAL PRIMARY KEY,
+    aide_id SERIAL PRIMARY KEY,
     budget_id INTEGER NOT NULL REFERENCES budget(budget_id), 
     nom VARCHAR(100),
     description TEXT,
@@ -93,3 +93,10 @@ CREATE TABLE membre_famille (
     FOREIGN KEY (famille_id) REFERENCES famille(famille_id)
 );
 
+CREATE TABLE projet (
+    projet_id SERIAL PRIMARY KEY,
+    budget_id INTEGER NOT NULL REFERENCES budget(budget_id) ON DELETE CASCADE,
+    nom VARCHAR(100) NOT NULL,
+    montant_cible NUMERIC(10,2) NOT NULL,
+    montant_actuel NUMERIC(10,2) DEFAULT 0
+);
