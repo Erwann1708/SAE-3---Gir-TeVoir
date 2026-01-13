@@ -1,4 +1,6 @@
 <?php
+
+require_once(__DIR__ . '/Role.enum.php'); // Inclusion indispensable
 class Famille{
     private int $id;
     private string $nom;
@@ -11,17 +13,12 @@ class Famille{
     public function __construct(Utilisateur $aidantAdmin, string $nom)
     {
         $this->aidantAdmin = $aidantAdmin;
-        //$aidantAdmin->ajouterFamille($this,ROLE::ADMIN);
+        $aidantAdmin->ajouterFamille($this,ROLE::ADMIN);
         $this->nom = $nom;
         $this->aidants = [];
         $this->personnelsPro = [];
-        $this->id = -1;
+        $this->id = -1; //self::$nextId++; //Incremente l'Id à chaque nouvelle famille. Pour remplacer la BD le temps des tests
         $this->codeInvitation = rand(100000, 999999);
-    }
-
-    public function getMembres(){
-        /***** INUTILE *****/
-
     }
 
     public function getId():int{
@@ -128,7 +125,7 @@ class Famille{
             $this->personnelsPro = array_values($this->personnelsPro);
             return;
         }
-}
+        }
     }
     throw new Exception("Le membre n'existe pas dans ce rôle"); 
     }

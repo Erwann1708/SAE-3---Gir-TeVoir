@@ -7,7 +7,6 @@
   <link rel="stylesheet" href="/view/design/loginstyle.css">
 </head>
 <body>
-
   <div class="container">
     <h1 class="title">GIR &amp; te voir</h1>
     <h2 class="subtitle">Se connecter</h2>
@@ -34,7 +33,7 @@
 
       <button class="btn-primary" type="submit" name="submit">Se connecter</button>
 
-      <p class="footer-text">Pas de compte ?<a href="/controler/createaccount.ctrl.php"><strong> S'inscrire</strong></a></p>
+      <p class="footer-text">Pas de compte ?<a href="/controler/choixInscription.ctrl.php"><strong> S'inscrire</strong></a></p>
     </form>
   </div>
 

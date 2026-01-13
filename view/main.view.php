@@ -6,6 +6,7 @@
     <title>GIR & te voir</title>
     <link rel="stylesheet" href="/view/design/mainstyle.css">
 </head>
+
 <body>
     <header class="main-header">
         <div class="header-content">
@@ -40,6 +41,5 @@
             </div>
         </div>
     </div>
-    
 </body>
 </html>

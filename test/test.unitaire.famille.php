@@ -76,4 +76,4 @@ try {
     echo "OK : Exception levée pour deuxième AIDE\n";
 }
 
-echo "\n🎉 Tests Famille terminés\n";
+echo "\nTests Famille terminés\n";
