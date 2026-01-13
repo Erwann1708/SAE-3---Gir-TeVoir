@@ -4,11 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Inscription - GIR & te voir</title>
-<<<<<<< HEAD
-  <link rel="stylesheet" href="/SAE/view/design/createaccountstyle.css">
-=======
   <link rel="stylesheet" href="/view/design/createaccountstyle.css">
->>>>>>> 94c21245bbf5da2ee5b45a69b2e9dc6a53ce9c7b
+  <link rel="icon" type="image/png" href="../view/img/logo_app.png">
 </head>
 <body>
 

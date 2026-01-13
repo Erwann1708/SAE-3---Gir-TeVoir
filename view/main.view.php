@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>GIR & te voir</title>
     <link rel="stylesheet" href="/view/design/mainstyle.css">
+    <link rel="icon" type="image/png" href="../view/img/logo_app.png">
 </head>
 <body>
     <header class="main-header">
