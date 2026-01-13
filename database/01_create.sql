@@ -1,10 +1,10 @@
 create table utilisateur(
-utilisateur_id SERIAL UNIQUE NOT NULL primary key,
-mdp VARCHAR(100),
-nom varchar(50),
-prenom varchar(50),
-email VARCHAR(255) NOT NULL UNIQUE,
-datenaissance date
+    utilisateur_id SERIAL UNIQUE NOT NULL primary key,
+    mdp VARCHAR(100),
+    nom varchar(50),
+    prenom varchar(50),
+    email VARCHAR(255) NOT NULL UNIQUE,
+    datenaissance date
 );
 
 create table famille(
@@ -20,10 +20,11 @@ create table budget(
 );
 
 create table aide(
-aide_id SERIAL PRIMARY KEY,
+    aide_id SERIAL PRIMARY KEY,
     budget_id INTEGER NOT NULL REFERENCES budget(budget_id), 
     nom VARCHAR(100),
     description TEXT,
+    lien VARCHAR(255),
     document_requis VARCHAR(255),
     date_fin_validite DATE,
     montant NUMERIC(10,2)
@@ -55,20 +56,27 @@ create table fichier(
     contenu TEXT
 );
 
+
+create table documents_aides(
+    aide_id INTEGER NOT NULL REFERENCES aide(aide_id),
+    fichier_id INTEGER NOT NULL REFERENCES fichier(fichier_id),
+    famille_id INTEGER NOT NULL REFERENCES famille(famille_id),
+    PRIMARY KEY (aide_id, fichier_id)
+);
+
 create table Alerte(
-alerte_id SERIAL PRIMARY KEY,
-famille_id INTEGER REFERENCES famille (famille_id), 
-aide_id INTEGER REFERENCES aide (aide_id), 
-fichier_id INTEGER REFERENCES fichier (fichier_id),
-date_expiration DATE NOT NULL,
-date_rappel DATE
+    alerte_id SERIAL PRIMARY KEY,
+    famille_id INTEGER REFERENCES famille (famille_id), 
+    aide_id INTEGER REFERENCES aide (aide_id), 
+    fichier_id INTEGER REFERENCES fichier (fichier_id),
+    date_expiration DATE NOT NULL,
+    date_rappel DATE
 );
 
 create table Dossier_fichier(
-dossier_id INTEGER REFERENCES dossier (dossier_id),
-fichier_id INTEGER REFERENCES fichier (fichier_id),
-PRIMARY KEY (dossier_id, fichier_id)
-
+    dossier_id INTEGER REFERENCES dossier (dossier_id),
+    fichier_id INTEGER REFERENCES fichier (fichier_id),
+    PRIMARY KEY (dossier_id, fichier_id)
 );
 
 create table suivi_aide(
@@ -76,7 +84,7 @@ create table suivi_aide(
     famille_id INTEGER NOT NULL REFERENCES famille(famille_id),
     alerte_id INTEGER REFERENCES alerte(alerte_id),
     fichier_ajoute BOOLEAN NOT NULL DEFAULT FALSE,
-    statut TEXT NOT NULL CHECK (statut IN ('EN_COURS', 'TERMINE')),
+    statut TEXT NOT NULL CHECK (statut IN ('EN_COURS', 'TERMINE', 'ANNULE')),
     PRIMARY KEY (aide_id, famille_id)
 );
 
@@ -90,14 +98,14 @@ CREATE TABLE membre_famille (
     FOREIGN KEY (famille_id) REFERENCES famille(famille_id)
 );
 
-CREATE TABLE cookie (
-utilisateur_id INTEGER REFERENCES utilisateur(utilisateur_id),
-read_cgu BOOLEAN,
-necessary BOOLEAN,
-functional BOOLEAN,
-performance BOOLEAN,
-ads BOOLEAN
-);
+<<<<<<< database/01_create.sql
+CREATE TABLE projet (
+    projet_id SERIAL PRIMARY KEY,
+    budget_id INTEGER NOT NULL REFERENCES budget(budget_id) ON DELETE CASCADE,
+    nom VARCHAR(100) NOT NULL,
+    montant_cible NUMERIC(10,2) NOT NULL,
+    montant_actuel NUMERIC(10,2) DEFAULT 0
+}
 
 CREATE TABLE cookie (
     utilisateur_id INTEGER PRIMARY KEY REFERENCES utilisateur(utilisateur_id) ON DELETE CASCADE,

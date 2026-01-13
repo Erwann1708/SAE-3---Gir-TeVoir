@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Simulateur - Questionnaire</title>
     <link rel="stylesheet" href="../view/design/questionstyle.css">
+    <link rel="icon" type="image/png" href="../view/img/logo_app.png">
 </head>
 <body>
 
@@ -84,7 +85,7 @@
                     </div>
 
                     <div class="form-group">
-                        <label>Quel est l'âge de la personne aidé ? <span class="required-star">*</span></label>
+                        <label>Quel est l'âge de la personne aidée ? <span class="required-star">*</span></label>
                         <input type="number" id="age" name="user_age" placeholder="Ex: 65">
                     </div>
 

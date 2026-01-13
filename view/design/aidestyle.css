@@ -1,94 +1,159 @@
 body {
-    background-color: #f0f2f5;
+    background-color: #f4f7f6;
     font-family: 'Segoe UI', sans-serif;
-    padding-top: 70px;
+    padding-top: 80px;
+    color: #2c3e50;
 }
 
-.breadcrumb { padding: 10px 20px; font-size: 0.9rem; color: #7f8c8d; }
-.breadcrumb a { color: #6c5ce7; text-decoration: none; }
+/* Breadcrumb "Pill" style */
+.breadcrumb { 
+    margin: 0 20px 20px 20px; 
+    font-size: 0.95rem; 
+    background: white; 
+    display: inline-block; 
+    padding: 8px 20px; 
+    border-radius: 50px; 
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+.breadcrumb a { color: #6c5ce7; text-decoration: none; font-weight: bold; }
+.separator { color: #bdc3c7; margin: 0 10px; }
+.current { color: #7f8c8d; }
 
-/* --- Carte Intro --- */
+/* Intro Card */
 .intro-card {
-    background: #ecf0f1;
-    margin: 15px;
-    padding: 20px;
-    border-radius: 12px;
-    border: 1px solid #bdc3c7;
-}
-.intro-content { display: flex; align-items: center; justify-content: space-between; }
-.intro-img { width: 80px; opacity: 0.7; }
-
-/* --- Liste des aides --- */
-.aide-item {
-    background: white;
-    margin: 10px 15px;
-    padding: 15px;
-    border-radius: 10px;
+    background: linear-gradient(135deg, #6c5ce7, #a29bfe);
+    color: white;
+    margin: 0 20px 30px 20px;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(108, 92, 231, 0.3);
     display: flex;
     justify-content: space-between;
     align-items: center;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
 }
-.aide-title { font-weight: bold; margin-bottom: 5px; }
-.status { font-weight: bold; }
-.status.orange { color: #e67e22; }
-.status.green { color: #27ae60; }
-.status.red { color: #e74c3c; }
+.intro-content h3 { margin: 0; font-size: 1.5rem; }
+.intro-img { width: 100px; filter: drop-shadow(0 5px 10px rgba(0,0,0,0.2)); }
 
+/* Liste des aides */
+.aides-container { display: flex; flex-direction: column; gap: 15px; margin: 0 20px; }
+
+.aide-item {
+    background: white;
+    padding: 20px;
+    border-radius: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+    transition: transform 0.2s, box-shadow 0.2s;
+    border-left: 6px solid #ccc;
+}
+.aide-item:hover { transform: translateY(-3px); box-shadow: 0 8px 25px rgba(0,0,0,0.08); }
+
+.aide-title { font-weight: 800; font-size: 1.1rem; color: #2d3436; margin: 0 0 5px 0; }
+.aide-status { font-size: 0.9rem; color: #636e72; }
+
+/* Badges de statut dans la liste */
+.status-badge { 
+    padding: 5px 12px; border-radius: 20px; font-weight: bold; font-size: 0.85rem; letter-spacing: 0.5px; 
+}
+.status-badge.orange { background: #fff3e0; color: #e67e22; }
+.status-badge.green  { background: #e8f5e9; color: #27ae60; }
+.status-badge.red    { background: #ffebee; color: #e74c3c; }
+.status-badge.blue   { background: #e3f2fd; color: #2980b9; }
+
+/* Bouton Ouvrir */
 .btn-ouvrir {
-    background: #6c5ce7;
-    color: white;
-    border: none;
-    padding: 8px 15px;
-    border-radius: 15px;
-    cursor: pointer;
+    background: #6c5ce7; color: white; border: none; padding: 10px 24px;
+    border-radius: 50px; cursor: pointer; font-weight: bold;
+    box-shadow: 0 4px 10px rgba(108, 92, 231, 0.3); transition: all 0.2s;
 }
+.btn-ouvrir:hover { background: #5b4cc4; transform: scale(1.05); }
 
-/* --- Détail de l'aide --- */
+/* --- DETAIL SECTION --- */
+#section-detail { margin: 0 20px; animation: slideIn 0.3s ease-out; }
+@keyframes slideIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
 .btn-revenir {
-    background: #6c5ce7;
-    color: white;
-    border: none;
-    padding: 10px 20px;
-    border-radius: 20px;
-    margin: 15px;
-    cursor: pointer;
+    background: white; color: #6c5ce7; border: 2px solid #6c5ce7;
+    padding: 10px 25px; border-radius: 50px; margin-bottom: 20px; cursor: pointer;
+    font-weight: bold; transition: all 0.2s;
 }
+.btn-revenir:hover { background: #6c5ce7; color: white; }
 
 .detail-header {
-    background: #7f8c8d;
-    color: white;
-    text-align: center;
-    padding: 12px;
-    margin: 0 15px;
-    font-weight: bold;
+    background: #34495e; color: white; text-align: center; padding: 20px;
+    border-radius: 16px 16px 0 0; font-weight: 800; font-size: 1.3rem; letter-spacing: 1px;
 }
 
 .detail-card {
-    background: white;
-    margin: 0 15px 15px 15px;
-    padding: 20px;
-    border: 1px solid #bdc3c7;
+    background: white; padding: 30px; border-radius: 0 0 16px 16px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
 }
 
-.action-grid {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    padding: 15px;
+.current-status-box {
+    background: #f8f9fa; padding: 15px; border-radius: 12px; margin-bottom: 25px;
+    display: flex; align-items: center; gap: 10px; font-size: 1.1rem;
+}
+.current-status-box i { font-size: 1.2rem; }
+.text-orange { color: #e67e22; } .text-green { color: #27ae60; } .text-red { color: #e74c3c; } .text-blue { color: #2980b9; }
+
+/* --- BOUTONS GOAT --- */
+.action-grid { display: flex; flex-direction: column; gap: 20px; }
+
+/* Gros boutons d'action (Ajouter doc, Supprimer) */
+.btn-goat {
+    width: 100%; border: none; padding: 15px; border-radius: 12px;
+    font-weight: 800; font-size: 1rem; cursor: pointer; display: flex;
+    align-items: center; justify-content: center; gap: 10px;
+    transition: all 0.2s; color: white;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+.btn-goat:hover { transform: translateY(-2px); filter: brightness(1.1); }
+
+.bg-purple { background: linear-gradient(135deg, #a29bfe, #6c5ce7); }
+.bg-red    { background: linear-gradient(135deg, #ff7675, #d63031); }
+.bg-blue   { background: linear-gradient(135deg, #74b9ff, #0984e3); } /* Pour la validation */
+
+/* Groupe de boutons statut (Radio style) */
+.status-group {
+    display: flex; gap: 10px; background: #f1f3f5; padding: 10px; border-radius: 50px;
 }
 
-.btn-action {
-    border: none;
-    padding: 12px;
-    border-radius: 20px;
-    color: white;
-    font-weight: bold;
-    cursor: pointer;
+.btn-statut-opt {
+    flex: 1; border: none; background: transparent; padding: 12px;
+    border-radius: 40px; font-weight: bold; color: #95a5a6; cursor: pointer;
+    transition: all 0.3s;
 }
-.btn-action.red { background: #e74c3c; }
-.btn-action.purple { background: #6c5ce7; }
 
-/* Placeholder visuel pour la maquette */
-.line { height: 10px; background: #bdc3c7; margin: 10px 0; border-radius: 5px; width: 100%; }
-.line.short { width: 60%; }
+.btn-statut-opt:hover { background: rgba(255,255,255,0.5); }
+
+/* Couleurs actives pour les statuts - CORRIGÉ */
+.btn-statut-opt.orange:hover, .btn-statut-opt.orange.active { 
+    background: #e67e22; color: white; box-shadow: 0 4px 10px rgba(230, 126, 34, 0.3); 
+}
+.btn-statut-opt.green:hover,  .btn-statut-opt.green.active  { 
+    background: #27ae60; color: white; box-shadow: 0 4px 10px rgba(39, 174, 96, 0.3); 
+}
+.btn-statut-opt.red:hover,    .btn-statut-opt.red.active    { 
+    background: #e74c3c; color: white; box-shadow: 0 4px 10px rgba(231, 76, 60, 0.3); 
+}
+
+/* Formulaire Rappel */
+.rappel-box {
+    background: #f8f9fa; padding: 20px; border-radius: 16px; border: 2px dashed #bdc3c7;
+    margin-top: 10px;
+}
+.rappel-title { font-weight: bold; margin-bottom: 15px; color: #555; display: block;}
+.input-goat {
+    padding: 10px 15px; border-radius: 8px; border: 1px solid #dfe6e9;
+    margin-right: 10px; outline: none; transition: border 0.3s;
+}
+.input-goat:focus { border-color: #6c5ce7; }
+.btn-create-rappel {
+    background: #0984e3; color: white; border: none; padding: 10px 20px;
+    border-radius: 8px; font-weight: bold; cursor: pointer; transition: background 0.2s;
+}
+.btn-create-rappel:hover { background: #74b9ff; }
+
+.bg-teal { background: linear-gradient(135deg, #1abc9c, #16a085); }
