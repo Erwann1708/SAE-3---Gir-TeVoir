@@ -9,12 +9,14 @@ create table utilisateur(
 
 create table famille(
 famille_id SERIAL UNIQUE NOT NULL primary key,
-name VARCHAR
+nom VARCHAR,
+code_invitation INTEGER NOT NULL
 );
 
 create table budget(
     budget_id SERIAL PRIMARY KEY,
-    famille_id INTEGER NOT NULL REFERENCES famille(famille_id)
+    famille_id INTEGER NOT NULL REFERENCES famille(famille_id),
+    montant NUMERIC(10,2)
 );
 
 create table aide(
@@ -96,10 +98,20 @@ CREATE TABLE membre_famille (
     FOREIGN KEY (famille_id) REFERENCES famille(famille_id)
 );
 
+<<<<<<< database/01_create.sql
 CREATE TABLE projet (
     projet_id SERIAL PRIMARY KEY,
     budget_id INTEGER NOT NULL REFERENCES budget(budget_id) ON DELETE CASCADE,
     nom VARCHAR(100) NOT NULL,
     montant_cible NUMERIC(10,2) NOT NULL,
     montant_actuel NUMERIC(10,2) DEFAULT 0
+}
+
+CREATE TABLE cookie (
+    utilisateur_id INTEGER PRIMARY KEY REFERENCES utilisateur(utilisateur_id) ON DELETE CASCADE,
+    read_cgu BOOLEAN NOT NULL,
+    necessary BOOLEAN NOT NULL,
+    functional BOOLEAN DEFAULT FALSE,
+    performance BOOLEAN DEFAULT FALSE,
+    ads BOOLEAN DEFAULT FALSE
 );

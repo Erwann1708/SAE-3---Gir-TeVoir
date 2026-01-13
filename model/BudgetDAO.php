@@ -6,6 +6,33 @@ require_once(__DIR__ . '/AideDAO.php');
 
 class BudgetDAO {
 
+
+/**
+ * Sauvegarde un objet Budget en base de données.
+ */
+public function save(Budget $budget): bool {
+    $sql = "INSERT INTO budget (famille_id, montant) VALUES (:fid, :montant) RETURNING budget_id";
+    try {
+        $dal = DAL::get();
+        $stmt = $dal->prepare($sql);
+        $stmt->execute([
+            'fid'     => $budget->getFamilleId(),
+            'montant' => $budget->getMontant()
+        ]);
+
+        $row = $stmt->fetch();
+        if ($row) {
+            $budget->setId((int)$row['budget_id']);
+            return true;
+        }
+        return false;
+    } catch (PDOException $e) {
+        error_log("Erreur BudgetDAO::save : " . $e->getMessage());
+        return false;
+    }
+    }
+
+
     /**
      * Récupère le budget associé à une famille donnée.
      * C'est la méthode principale à utiliser dans ton Contrôleur.

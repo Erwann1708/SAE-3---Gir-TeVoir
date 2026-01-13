@@ -1,0 +1,38 @@
+body{
+    background-color:#d0cedf; /* bleu */
+}
+
+h1, h2, p {
+    padding-left: 2%;
+    padding-right: 2%;
+}
+
+
+/* Bandeau supérieur */
+.bandeau {
+    background-color:#6c5ce7;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+}
+
+/* Contenu du bandeau */
+.bandeau-contenu {
+    display: flex;
+    align-items: center;
+}
+
+/* Logo */
+.logo {
+    height: 50px;
+    margin-right: 15px;
+}
+
+/* Nom de l'application */
+.nom-app {
+    color: white;
+    font-size: 24px;
+    font-weight: bold;
+    font-family: Arial, sans-serif;
+}

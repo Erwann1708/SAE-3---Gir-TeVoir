@@ -11,36 +11,82 @@
 
   <div class="container">
     <h1 class="title">GIR &amp; te voir</h1>
-    <h2 class="subtitle">S’inscrire</h2>
+    <h2 class="subtitle">S’inscrire et créer sa famille</h2>
 
-    <form class="form" action="/view/verifyemail.view.php">
+    <?php if (isset($erreur) && $erreur !== ""): ?>
+        <p style="color: #ff4d4d; text-align: center; font-weight: bold;"><?= htmlspecialchars($erreur) ?></p>
+    <?php endif; ?>
+
+    <form class="form" action="../controler/createaccount.ctrl.php" method="POST">
+      
       <div class="input-group">
         <span class="icon">👤</span>
-        <input type="text" placeholder="Prénom" required>
+        <input type="text" name="prenom" placeholder="Prénom" required>
       </div>
 
       <div class="input-group">
         <span class="icon">👤</span>
-        <input type="text" placeholder="Nom" required>
+        <input type="text" name="nom" placeholder="Nom" required>
       </div>
 
       <div class="input-group">
         <span class="icon">📧</span>
-        <input type="email" placeholder="Email" required>
+        <input type="email" name="mail" placeholder="Email" required>
+      </div>
+
+      <div class="input-group">
+        <span class="icon">👨‍👩‍👧‍👦</span>
+        <input type="text" name="nom_famille" placeholder="Nom de votre famille" required>
       </div>
 
       <div class="input-group">
         <span class="icon">🔒</span>
-        <input type="password" placeholder="Mot de passe" required>
+        <input type="password" name="mdp" placeholder="Mot de passe" required>
       </div>
 
       <div class="input-group">
         <span class="icon">🔒</span>
-        <input type="password" placeholder="Confirmer le mot de passe" required>
+        <input type="password" name="mdp_confirm" placeholder="Confirmer le mot de passe" required>
+      </div>
+
+      <hr>
+
+      <div class="consent-section">
+        <h3>Choix des cookies et CGU</h3>
+        <p>
+          Le site <strong>GIR &amp; te voir</strong> souhaite utiliser vos données pour le fonctionnement de l'application. 
+          Consultez les <a href="/view/CGU.view.php" target="_blank">conditions générales d'utilisation</a>.
+        </p>
+
+        <div class="cgu-checkbox">
+            <label class="cgu-line">
+                <input type="checkbox" name="read_cgu" required>
+                J’ai lu et j’accepte les CGU *
+            </label>
+
+            <label class="cgu-line">
+                <input type="checkbox" name="necessary" required>
+                <strong>Accepter les cookies nécessaires * : </strong>Fonctions de base du site.
+            </label>
+
+            <label class="cgu-line">
+                <input type="checkbox" name="functional">
+                <strong>Accepter les cookies fonctionnels : </strong>Fonctionnalités avancées.
+            </label>
+
+            <label class="cgu-line">
+                <input type="checkbox" name="performance">
+                <strong>Accepter les cookies de performances : </strong>Analyse des performances.
+            </label>
+
+            <label class="cgu-line">
+                <input type="checkbox" name="ads">
+                <strong>Accepter les cookies de publicité :</strong> Publicités personnalisées.
+            </label>
+        </div>
       </div>
 
       <button class="btn primary" type="submit">S’inscrire</button>
-
       
     </form>
     <p class="footer-text">Vous avez déjà un compte ? <a href="/controler/login.ctrl.php"><strong>Se connecter</strong></a></p>
