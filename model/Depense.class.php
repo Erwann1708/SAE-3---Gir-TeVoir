@@ -6,16 +6,19 @@ class Depense {
     private string $titre;
     private float $montant;
     private string $categorie;
+    private $date;
 
     /**
      * Le constructeur tel qu'utilisé dans ton DAO :
      * new Depense($titre, $montant, $categorie, $id)
      */
-    public function __construct(string $titre, float $montant, string $categorie, int $id = -1) {
+    public function __construct(string $titre, float $montant, string $categorie, int $id = -1,$date = null) {
         $this->id = $id;
         $this->titre = $titre;
         $this->montant = $montant;
         $this->categorie = $categorie;
+        // Si aucune date n'est donnée, on prend celle d'aujourd'hui
+        $this->date = ($date === null) ? date('Y-m-d') : $date;
     }
 
     /*--------------------------------------------------------*/
@@ -37,6 +40,8 @@ class Depense {
     public function getCategorie(): string {
         return $this->categorie;
     }
+
+    public function getDate() { return $this->date; }
 
     /*--------------------------------------------------------*/
     /*----------------------- Setters ----------------------- */
@@ -60,4 +65,6 @@ class Depense {
     public function setCategorie(string $categorie): void {
         $this->categorie = $categorie;
     }
+
+    public function setDate($d) { $this->date = $d; }
 }

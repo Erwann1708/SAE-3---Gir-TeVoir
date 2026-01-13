@@ -1,8 +1,8 @@
 console.log("JS chargé");
 
 
-function setCookie(name, value, maxAgeSeconds) {
-    document.cookie = `${name}=${encodeURIComponent(value)}; max-age=${maxAgeSeconds}; path=/; SameSite=Lax`;
+function setCookie(name, value) {
+    document.cookie = `${name}=${encodeURIComponent(value)}; SameSite=Lax`;
 }
 
 function getCookie(name) {
@@ -19,9 +19,10 @@ document.addEventListener("DOMContentLoaded", () => {
     const popup = document.getElementById("cookie");
     const form = document.querySelector(".cgu");
     const refuseBtn = document.querySelector(".btn-refuse");
-    const SIX_MONTHS = 60 * 60 * 24 * 30 * 6; //temps de conservation des cookies
 
     console.log(popup, form, refuseBtn);
+    
+    if (!popup || !form || !refuseBtn) return;
 
     // Si déjà consenti → on ne montre pas la popup
     /*if (getCookie("cookieConsent")) {
@@ -39,7 +40,7 @@ document.addEventListener("DOMContentLoaded", () => {
         ads: false
         };
 
-        setCookie("cookieConsent", JSON.stringify(consent), SIX_MONTHS);
+        setCookie("cookieConsent", JSON.stringify(consent));
 
         alert("Le site ne peut pas fonctionner correctement sans les cookies fonctionnels.\nVous devez quitter le site ou changer votre décision.");
 
@@ -58,17 +59,8 @@ document.addEventListener("DOMContentLoaded", () => {
             ads: form.elements["ads"].checked
         };
 
-        setCookie("cookieConsent", JSON.stringify(consent), SIX_MONTHS);
+        setCookie("cookieConsent", JSON.stringify(consent));
         popup.style.display = "none";
-/*
-        // Activer les scripts selon le consentement
-        if (consent.performance) {
-            //console.log("Cookies de performance autorisés");
-        }
-
-        if (consent.ads) {
-            //console.log("Cookies publicitaires autorisés");
-        }*/
     });
 });
 

@@ -1,4 +1,6 @@
 <?php
+
+require_once(__DIR__ . '/Role.enum.php'); // Inclusion indispensable
 class Famille{
     private int $id;
     private string $nom;
@@ -47,7 +49,7 @@ class Famille{
         return $this->codeInvitation;
     }
 
-    public function setId(int $id){
+    public function setId(int $id):void{
         $this->id = $id;
     }
 

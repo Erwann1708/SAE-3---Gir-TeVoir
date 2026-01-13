@@ -1,7 +1,7 @@
 <?php
 require_once(__DIR__ . '/../model/Depense.class.php');
 require_once(__DIR__ . '/../model/Aide.class.php');
-require_once(__DIR__ . '/../model/Categorie.class.php'); // Ton Enum
+require_once(__DIR__ . '/../model/Categorie.class.php'); 
 require_once(__DIR__ . '/helper.php');
 
 try {

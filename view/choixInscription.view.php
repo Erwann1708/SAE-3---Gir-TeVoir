@@ -12,15 +12,15 @@
     <h1 class="title">GIR &amp; te voir</h1>
     <h2 class="subtitle">Dans quel cas êtes vous ?</h2>
 
-    <form class="form" action="/controler/createaccount.ctrl.php" method="POST">
+    <form class="form" action="/controler/choixInscription.ctrl.php" method="POST">
       <p><em>Je veux créer mon compte et ma famille GIR & te voir</em></p>
       <button class="btn-primary" type="submit" name="choice" value="new">
         Je suis nouveau ici
       </button>
       </form>
       <p>___________________________________________________________</p>
-      
-      <form class="form" action="/controler/joinaccount.ctrl.php" method="POST">
+
+      <form class="form" action="/controler/choixInscription.ctrl.php" method="POST">
       <p><em>Je veux créer mon compte pour rejoindre ma famille GIR & te voir</em></p>
       <button class="btn-primary" type="submit" name="choice" value="join">
         Je veux rejoindre une famille

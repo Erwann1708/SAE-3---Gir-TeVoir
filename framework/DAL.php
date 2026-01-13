@@ -4,7 +4,6 @@ class DAL {
     private PDO $db;
 
     private function __construct() {
-        
         $host = 'db';
         $port = '5432';
         $dbName = getenv('DB_NAME');
@@ -12,7 +11,6 @@ class DAL {
         $password = getenv('DB_PASS');
 
         $dsn = "pgsql:host=$host;port=$port;dbname=$dbName";
-
 
         try {
             $this->db = new PDO($dsn, $user, $password);
@@ -34,8 +32,40 @@ class DAL {
         return $this->db->prepare($query);
     }
 
-    public function lastInsertId(): string {
-        return $this->db->lastInsertId();
+    public function lastInsertId(?string $name = null): string {
+        return $this->db->lastInsertId($name);
+    }
+
+    // ============================================================
+    // FONCTIONS AJOUTÉES POUR LA GESTION DES TRANSACTIONS
+    // ============================================================
+
+    /**
+     * Démarre une transaction SQL.
+     */
+    public function beginTransaction(): bool {
+        return $this->db->beginTransaction();
+    }
+
+    /**
+     * Valide les changements en base de données.
+     */
+    public function commit(): bool {
+        return $this->db->commit();
+    }
+
+    /**
+     * Annule les changements effectués depuis le début de la transaction.
+     */
+    public function rollBack(): bool {
+        return $this->db->rollBack();
+    }
+
+    /**
+     * Vérifie si une transaction est actuellement en cours.
+     */
+    public function inTransaction(): bool {
+        return $this->db->inTransaction();
     }
 }
 ?>
