@@ -1,10 +1,12 @@
 create table utilisateur(
-    utilisateur_id SERIAL UNIQUE NOT NULL primary key,
-    mdp VARCHAR(100),
-    nom varchar(50),
-    prenom varchar(50),
-    email VARCHAR(255) NOT NULL UNIQUE,
-    datenaissance date
+utilisateur_id SERIAL UNIQUE NOT NULL primary key,
+mdp VARCHAR(100),
+nom varchar(50),
+prenom varchar(50),
+email VARCHAR(255) NOT NULL UNIQUE,
+datenaissance date,
+code_verification VARCHAR(6),
+est_actif BOOLEAN DEFAULT FALSE
 );
 
 create table famille(
@@ -97,7 +99,6 @@ CREATE TABLE membre_famille (
     FOREIGN KEY (utilisateur_id) REFERENCES utilisateur(utilisateur_id),
     FOREIGN KEY (famille_id) REFERENCES famille(famille_id)
 );
-
 
 CREATE TABLE projet (
     projet_id SERIAL PRIMARY KEY,

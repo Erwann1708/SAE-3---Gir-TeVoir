@@ -13,14 +13,40 @@ require_once(__DIR__."/../model/Utilisateur.class.php");
 require_once(__DIR__."/../model/Famille.class.php");
 require_once(__DIR__."/../model/Projet.class.php"); // AJOUT
 require_once(__DIR__."/../model/ProjetDAO.php");   // AJOUT
+require_once(__DIR__."/../model/FamilleDAO.php");
+
 
 $view = new View();
 $budgetDao = new BudgetDAO();
 $depenseDao = new DepenseDAO();
-$projetDao = new ProjetDAO(); // AJOUT
+$projetDao = new ProjetDAO();
+$familleDao = new FamilleDAO();
 
-$familleId = 1; 
-$userId = 1; 
+// ========================================================================
+// 0. VÉRIFICATION DE LA CONNEXION ET RÉCUPÉRATION DU CONTEXTE
+// ========================================================================
+
+// 1. Est-ce que l'utilisateur est connecté ?
+if (!isset($_SESSION['user_id'])) {
+    // Si non, retour à la case départ
+    header("Location: login.ctrl.php");
+    exit();
+}
+
+$userId = $_SESSION['user_id'];
+
+// 2. Quelle est sa famille ? (Grâce à la nouvelle fonction DAO)
+$maFamille = $familleDao->getByUserId($userId);
+
+// 3. Si l'utilisateur n'a pas de famille dans la table 'membre_famille'
+if ($maFamille === null) {
+    // On le redirige vers la page pour créer ou rejoindre une famille
+    header("Location: choixFamille.ctrl.php");
+    exit();
+}
+
+// 4. On a trouvé la famille, on récupère son ID pour la suite du script
+$familleId = $maFamille->getId();
 
 // ========================================================================
 // 1. TRAITEMENT DES FORMULAIRES (POST)

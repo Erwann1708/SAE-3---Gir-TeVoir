@@ -62,15 +62,15 @@ class FamilleDAO {
     }
     
     public function addMember(Utilisateur $user, Role $role, Famille $famille){
-        $sql = "INSERT INTO MEMBRE_FAMILLE (:utilisateur_id, :famille_id, :role) 
-        VALUES (utilisateur_id,famille_id,role)";
+       $sql = "INSERT INTO membre_famille (utilisateur_id, famille_id, role) 
+            VALUES (:utilisateur_id, :famille_id, :role)";
 
         try {
             $stmt = $this->dal->prepare($sql);
             return $stmt->execute([
                 'utilisateur_id' => $user->getId(),
                 'famille_id' => $famille->getId(),
-                'role' => $role
+                'role' => $role->name
             ]);
         
         } catch (PDOException $e) {
@@ -78,6 +78,8 @@ class FamilleDAO {
             return false;
         }
     }
+
+
 
     public function deleteMember(Utilisateur $user, Role $role, Famille $famille){
         $sql = "DELETE FROM MEMBRE_FAMILLE
@@ -145,7 +147,6 @@ class FamilleDAO {
         // important : forcer l'id
         $ref = new ReflectionClass($admin);
         $prop = $ref->getProperty('id');
-        $prop->setAccessible(true);
         $prop->setValue($admin, (int)$row['utilisateur_id']);
 
         // Création de la famille
@@ -162,8 +163,28 @@ class FamilleDAO {
 
 
 
-    /*
-    findById
-    */
+    /**
+     * Récupère la famille d'un utilisateur donné
+     * @param int $userId
+     * @return Famille|null
+     */
+    public function getByUserId(int $userId): ?Famille {
+        // SQL basé sur votre schéma : table 'membre_famille'
+        $sql = "SELECT famille_id FROM membre_famille WHERE utilisateur_id = :uid LIMIT 1";
+        
+        try {
+            $stmt = $this->dal->prepare($sql);
+            $stmt->execute(['uid' => $userId]);
+            $row = $stmt->fetch();
+            
+            if ($row) {
+                // Si on trouve un lien, on charge la famille complète
+                return $this->findFamilleById((int)$row['famille_id']);
+            }
+        } catch (PDOException $e) {
+            error_log("Erreur FamilleDAO::getByUserId : " . $e->getMessage());
+        }
+        return null;
+    }
 }
 

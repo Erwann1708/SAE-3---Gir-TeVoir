@@ -1,4 +1,6 @@
 <?php
+
+require_once(__DIR__ . '/Role.enum.php');
 class Utilisateur{
     private string $nom;
     private string $prenom;
@@ -6,6 +8,8 @@ class Utilisateur{
     private int $id;
     private string $motDePasse;
     private array $familles;
+
+    
 
 
     private bool $vivant;
@@ -15,7 +19,7 @@ class Utilisateur{
         $this->nom = $nom;
         $this->prenom = $prenom;
         $this->email = $email;
-        $this->id = "-1";
+        $this->id = -1;
         // IMPORTANT : On stocke la valeur telle quelle. 
         // Si elle vient du DAO, c'est un hash. 
         // Si elle vient du formulaire d'inscription, le contrôleur doit la hasher avant ou utiliser un setter.
@@ -112,8 +116,8 @@ class Utilisateur{
     }
  
     public function getMotDePasseHash(): string
-{
-    return $this->motDePasse;
-}
+    {
+        return $this->motDePasse;
+    }
 
 }
