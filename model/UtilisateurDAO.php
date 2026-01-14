@@ -207,4 +207,24 @@ class UtilisateurDAO {
             return false;
         }
     }
+
+    /**
+     * UPDATE : Met à jour uniquement le nom et le prénom d'un utilisateur existant.
+     */
+    public function updateInfo(int $id, string $nouveauNom, string $nouveauPrenom): bool {
+        $dal = DAL::get();
+        $sql = "UPDATE utilisateur SET nom = :nom, prenom = :prenom WHERE utilisateur_id = :id";
+        
+        try {
+            $stmt = $dal->prepare($sql);
+            return $stmt->execute([
+                'nom'    => $nouveauNom,
+                'prenom' => $nouveauPrenom,
+                'id'     => $id
+            ]);
+        } catch (PDOException $e) {
+            error_log("Erreur Update Info : " . $e->getMessage());
+            return false;
+        }
+    }
 }

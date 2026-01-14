@@ -25,7 +25,16 @@
             <div class="avatar-large">
                 <img src="https://cdn-icons-png.flaticon.com/512/1144/1144760.png" alt="Profil">
             </div>
-            <h2 class="user-name">PRENOM NOM <span class="edit-icon">📝</span></h2>
+            <h2 class="user-name">
+                <?php echo htmlspecialchars($user->getPrenom() . ' ' . $user->getNom()); ?>
+                
+                <button onclick="openEditModal()" style="background:none; border:none; cursor:pointer; color:inherit; vertical-align: middle;">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                        <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                    </svg>
+                </button>
+            </h2>
         </section>
 
         <div class="accordion">
@@ -118,6 +127,27 @@
         </div>
     </div>
 
+    <div id="editProfileModal" class="modal">
+        <div class="modal-card">
+            <h3>Modifier mes informations</h3>
+            
+            <form action="../controler/account.ctrl.php" method="POST">
+                <input type="hidden" name="action" value="modifier_infos">
+                
+                <label for="new_nom">Nom :</label>
+                <input type="text" name="new_nom" id="new_nom" value="<?php echo htmlspecialchars($user->getNom()); ?>" required style="width: 100%; margin-bottom: 10px; padding: 8px;">
+                
+                <label for="new_prenom">Prénom :</label>
+                <input type="text" name="new_prenom" id="new_prenom" value="<?php echo htmlspecialchars($user->getPrenom()); ?>" required style="width: 100%; margin-bottom: 20px; padding: 8px;">
+
+                <div class="modal-footer">
+                    <button type="button" class="btn-cancel" onclick="closeEditModal()"><span>❌</span> Annuler</button>
+                    <button type="submit" class="btn-send"><span>💾</span> Enregistrer</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
     <script>
         function toggleAccordion(id) {
             const content = document.getElementById(id);
@@ -135,6 +165,27 @@
         window.onclick = function(event) {
             if (event.target.className === 'modal') {
                 closeInviteModal();
+            }
+        }
+
+                // Ajoutez ceci dans votre bloc <script> existant
+        function openEditModal() {
+            document.getElementById('editProfileModal').style.display = 'flex';
+        }
+
+        function closeEditModal() {
+            document.getElementById('editProfileModal').style.display = 'none';
+        }
+
+        // Mettre à jour la fermeture au clic en dehors (window.onclick)
+        window.onclick = function(event) {
+            // Si on clique sur le fond gris de l'invitation
+            if (event.target == document.getElementById('inviteModal')) {
+                closeInviteModal();
+            }
+            // Si on clique sur le fond gris de la modification
+            if (event.target == document.getElementById('editProfileModal')) {
+                closeEditModal();
             }
         }
     </script>
