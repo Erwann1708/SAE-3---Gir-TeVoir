@@ -7,7 +7,7 @@
     
     <link rel="stylesheet" href="../view/design/questionstyle.css">
     <link rel="stylesheet" href="../view/design/resultstyle.css">
-    
+    <link rel="icon" type="image/png" href="../view/img/logo_app.png">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
 </head>
 <body>

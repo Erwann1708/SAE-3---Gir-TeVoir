@@ -20,6 +20,8 @@
         .text-red { color: #e74c3c; font-weight: bold; }
         #displayDate { text-transform: capitalize; font-weight: bold; min-width: 150px; text-align: center; display: inline-block; }
     </style>
+    <link rel="stylesheet" href="/view/design/budgetstyle.css">
+    <link rel="icon" type="image/png" href="../view/img/logo_app.png">
 </head>
 <body>
 
