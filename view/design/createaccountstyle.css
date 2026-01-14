@@ -39,7 +39,7 @@ html, body {
 .form {
     width: 100%;
     max-width: 400px;
-    /* On ne met pas de margin-bottom ici pour laisser le footer gérer son espace */
+    
 }
 
 .input-group {
@@ -94,7 +94,14 @@ html, body {
     color: #2c3e50;
     font-weight: bold;
 }
-
+.cgu-disabled {
+          opacity: 0.5;
+          cursor: not-allowed;
+      }
+      .cgu-disabled input {
+          cursor: not-allowed;
+      }
+      
 /*****COOKIE******/
 /* Fond sombre */
 #cookie {

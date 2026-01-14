@@ -9,7 +9,7 @@
         </ul>
     </div>
 </footer>
-<a href="../controler/legal.ctrl.php?page=cgu" target="_blank">
+
 <div id="cookie-modal" class="modal-overlay" style="display: none;">
     <div class="modal-box">
         <div class="modal-header">
@@ -103,7 +103,16 @@
         margin-top: auto; 
         text-align: center;
         width: 100%;
+        position: relative; 
+        z-index: 100;
     }
+    
+    /* C'est ICI la correction : on force le texte en blanc */
+    .site-footer p {
+        color: white !important;
+        margin: 0;
+    }
+
     .footer-links {
         list-style: none;
         padding: 0;
@@ -138,6 +147,7 @@
         overflow-y: auto;
         box-shadow: 0 10px 30px rgba(0,0,0,0.3);
         color: #2c3e50;
+        text-align: left;
     }
     .modal-header {
         display: flex; justify-content: space-between; align-items: center;
@@ -187,6 +197,19 @@
     }
 
     .modal-actions { display: flex; gap: 15px; justify-content: flex-end; align-items: center; }
+
+    /* --- STYLES BOUTONS GOAT --- */
+    .btn-goat {
+        border: none; padding: 12px 20px; border-radius: 12px;
+        font-weight: 800; font-size: 1rem; cursor: pointer; display: flex;
+        align-items: center; justify-content: center; gap: 10px;
+        transition: all 0.2s; color: white;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        width: auto;
+    }
+    .btn-goat:hover { transform: translateY(-2px); filter: brightness(1.1); }
+    
+    .bg-purple { background: linear-gradient(135deg, #a29bfe, #6c5ce7); }
 </style>
 
 <script>

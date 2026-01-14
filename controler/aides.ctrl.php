@@ -2,7 +2,7 @@
 session_start();
 
 include_once(__DIR__."/../framework/view.class.php");
-include_once(__DIR__."/../model/aideDAO.php");
+include_once(__DIR__."/../model/AideDAO.php");
 include_once(__DIR__."/../model/SuiviAideDAO.php");
 include_once(__DIR__."/../model/FichierDAO.php");
 

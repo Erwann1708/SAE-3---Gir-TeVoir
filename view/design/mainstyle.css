@@ -1,183 +1,166 @@
-/* --- CONFIGURATION MOBILE --- */
-html, body {
-    margin: 0;
-    padding: 0;
-    width: 100%;
-    height: 100%; /* Important */
-    font-family: 'Segoe UI', Tahoma, sans-serif;
-    background-color: #ffffff;
+/* --- Base & Layout --- */
+html {
+    height: 100%;
 }
 
 body {
-    display: flex;          /* Active Flexbox */
-    flex-direction: column; /* Aligne les éléments verticalement */
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background-color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
 }
 
+/* --- Header Violet --- */
 .main-header {
+    background-color: #6c5ce7;
+    height: 60px;
     display: flex;
-    justify-content: center;
-    padding-top: 40px;
-}
-
-.header-content {
-    display: flex;
-    flex-direction: column;
     align-items: center;
-}
-
-.slogan, .intro-section, .auth-label, .main-footer {
-    display: none; /* Cachés sur mobile comme dans la capture 1 */
-}
-
-.title {
-    font-size: 40px;
-    font-weight: 800;
-    color: #1A202C;
-    margin-top: 20px;
-}
-
-.avatar {
-    width: 180px;
-    height: 180px;
-    background-color: #DDEBE6;
-    border-radius: 50%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    overflow: hidden; /* Ajouté pour masquer les bords de l'image qui dépassent */
-    background-color: transparent; /* On force le fond à être invisible */
-}
-
-.avatar img {
-    width: 100%;       
-    height: 100%;      
-    object-fit: cover; 
-}
-
-.container {
-    padding: 20px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    flex: 1; 
-}
-
-.button-container {
-    width: 100%;
-    max-width: 350px;
-    position: fixed;
-    bottom: 40px;
-    display: flex;
-    flex-direction: column;
+    padding: 0 20px;
     gap: 15px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    flex-shrink: 0; 
 }
 
-.btn {
-    width: 100%;
-    padding: 15px;
-    background-color: #6C5CE7;
+.header-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
     color: white;
-    border: none;
-    border-radius: 8px;
-    font-size: 16px;
+    font-size: 1.4rem;
     font-weight: bold;
+    text-decoration: none;
 }
 
+.header-logo img {
+    height: 40px;
+    width: auto;
+}
 
-/* --- CONFIGURATION PC (- Dès 1024px) --- */
-@media (min-width: 1024px) {
-    .main-header {
-        background-color: #6c5ce7; /* Bandeau violet */
-        padding: 20px 50px;
-        justify-content: flex-start;
-    }
+/* --- Conteneur Principal --- */
+.container {
+    flex: 1; 
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center; 
+    padding: 20px;
+    text-align: center;
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    box-sizing: border-box;
+}
 
-    .header-content {
-        flex-direction: row; /* Avatar à gauche du texte */
-        gap: 20px;
-    }
+/* --- Section Texte (Titre + Sous-titre) --- */
+.intro-section {
+    margin-bottom: 50px;
+}
 
-    .header-text {
-        text-align: left;
-    }
+.intro-section h1 {
+    font-size: 2.5rem;
+    color: #2c3e50;
+    margin-bottom: 15px;
+    line-height: 1.2;
+}
 
-    .title {
-        color: #2c3e50;
-        font-size: 80px;
-        margin: 0;
-    }
+.intro-section p {
+    font-size: 1.1rem;
+    color: #7f8c8d;
+    max-width: 600px;
+    margin: 0 auto;
+    font-style: italic;
+}
 
-    .slogan {
-        display: block;
-        color: white;
-        font-style: italic;
-        margin-top: -10px;
-    }
+/* --- Conteneur des Boutons --- */
+.button-container {
+    display: flex;
+    gap: 40px; 
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+    align-items: flex-start; 
+}
 
-    .avatar {
-        width: 120px;
-        height: 120px;
-    }
+/* Groupe pour chaque action (Label + Bouton) */
+.action-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    width: 350px; 
+}
 
-    .container {
-        height: auto;
-        padding-top: 80px;
-    }
+.action-label {
+    font-size: 1rem;
+    color: #7f8c8d;
+    font-weight: 600;
+    text-align: center;
+    
+    /* ASTUCE D'ALIGNEMENT PC : */
+    min-height: 2.5em;       
+    display: flex;           
+    align-items: flex-end;  
+    justify-content: center;
+    line-height: 1.4;
+}
 
+/* --- Style des Boutons violets --- */
+.btn-main {
+    display: inline-block;
+    width: 100%;
+    padding: 15px 0;
+    background-color: #6c5ce7;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1.1rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(108, 92, 231, 0.3);
+    transition: transform 0.2s, background-color 0.2s;
+    border: none;
+    cursor: pointer;
+    text-align: center;
+}
+
+.btn-main:hover {
+    background-color: #5b4cc4;
+    transform: translateY(-3px);
+}
+
+.btn-main:active {
+    transform: scale(0.98);
+}
+
+/* =========================================
+   --- VERSION MOBILE (Responsive) ---
+   ========================================= */
+@media (max-width: 768px) {
     .intro-section {
-        display: block; /* Visible sur PC */
-        text-align: center;
-        margin-bottom: 80px;
-    }
-
-    .main-intro {
-        font-size: 45px;
-        color: #2c3e50;
-        margin-bottom: 10px;
-    }
-
-    .sub-intro {
-        font-size: 18px;
-        font-style: italic;
-        color: #4a5568;
-    }
-
-    .button-container {
-        position: static;
-        flex-direction: row; /* Boutons côte à côte */
-        max-width: 900px;
-        gap: 50px;
-        justify-content: center;
-    }
-
-    .auth-column {
-        flex: 1;
-        text-align: center;
-    }
-
-    .auth-label {
-        display: block;
         margin-bottom: 30px;
-        font-weight: bold;
-        color: #4a5568;
     }
 
-    .btn {
-        padding: 25px;
-        font-size: 18px;
-        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    .intro-section h1 {
+        font-size: 1.8rem;
     }
-
-    .main-footer {
-        display: flex;
-        justify-content: center;
+    
+    .button-container {
+        flex-direction: column; 
         align-items: center;
-        bottom: 0;
+        gap: 30px;
+    }
+
+    .action-group {
         width: 100%;
-        height: 60px;
-        background-color: #cbd5e0;
-        color: #4a5568;
-        font-size: 14px;
-        letter-spacing: 2px;
+        max-width: 300px; 
+    }
+
+    .action-label {
+        min-height: auto;
+        align-items: center;
+        margin-bottom: 5px;
     }
 }

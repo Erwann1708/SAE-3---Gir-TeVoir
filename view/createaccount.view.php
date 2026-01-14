@@ -6,6 +6,7 @@
   <title>Inscription - GIR & te voir</title>
   <link rel="stylesheet" href="/view/design/createaccountstyle.css">
   <link rel="icon" type="image/png" href="../view/img/logo_app.png">
+
 </head>
 <body>
 
@@ -55,12 +56,12 @@
         <h3>Choix des cookies et CGU</h3>
         <p>
           Le site <strong>GIR &amp; te voir</strong> souhaite utiliser vos données pour le fonctionnement de l'application. 
-          Consultez les <a href="../controler/legal.ctrl.php?page=cgu" target="_blank">conditions générales d'utilisation</a>.
+          Consultez les <a href="../controler/legal.ctrl.php?page=cgu" target="_blank" id="link-cgu" style="color:blue; text-decoration:underline;">conditions générales d'utilisation</a>.
         </p>
 
         <div class="cgu-checkbox">
-            <label class="cgu-line">
-                <input type="checkbox" name="read_cgu" required>
+            <label class="cgu-line cgu-disabled" id="label-cgu" title="Veuillez cliquer sur le lien CGU ci-dessus pour activer cette case">
+                <input type="checkbox" name="read_cgu" id="check-cgu" required disabled>
                 J’ai lu et j’accepte les CGU *
             </label>
 
@@ -92,6 +93,24 @@
     <p class="footer-text">Vous avez déjà un compte ? <a href="/controler/login.ctrl.php"><strong>Se connecter</strong></a></p>
   </div>
 
-  <?php include_once(__DIR__ . '/footer.view.php'); ?>
+
+
+  <script>
+      document.addEventListener('DOMContentLoaded', function() {
+          const link = document.getElementById('link-cgu');
+          const checkbox = document.getElementById('check-cgu');
+          const label = document.getElementById('label-cgu');
+
+          link.addEventListener('click', function() {
+              checkbox.disabled = false;
+              
+              
+              label.classList.remove('cgu-disabled');
+              label.style.cursor = 'pointer';
+              label.removeAttribute('title');
+          });
+      });
+  </script>
+<?php include_once(__DIR__ . '/footer.view.php'); ?>
 </body>
 </html>
