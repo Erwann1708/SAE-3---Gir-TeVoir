@@ -45,8 +45,8 @@ class Mailer {
             $mail->isSMTP();
             $mail->Host       = 'smtp.gmail.com'; 
             $mail->SMTPAuth   = true;
-            $mail->Username   = 'girtevoir@gmail.com'; // Ton vrai login
-            $mail->Password   = 'tzynogaliyiobayu'; // Mets le nouveau ici !
+            $mail->Username   = 'gir.et.tevoir@gmail.com'; // Ton vrai login
+            $mail->Password   = 'enzdplrzpmhamaol'; 
             $mail->SMTPSecure = PHPMailer::ENCRYPTION_SMTPS;
             $mail->Port       = 465;
 
@@ -61,7 +61,7 @@ class Mailer {
 
             // --- Expéditeur ---
             // IMPORTANT : Mets la même chose que Username pour éviter le spam
-            $mail->setFrom('girtevoir@gmail.com', 'GIR & Te Voir'); 
+            $mail->setFrom('gir.et.tevoir@gmail.com', 'GIR & Te Voir'); 
             
             $mail->addAddress($emailDestinataire, $prenom);
 
