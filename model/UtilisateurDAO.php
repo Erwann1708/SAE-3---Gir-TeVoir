@@ -124,20 +124,6 @@ class UtilisateurDAO {
         return $user;
     }
 
-    /**
-     * DELETE : Supprime un utilisateur.
-     */
-    public function delete(int $id): bool {
-        $dal = DAL::get();
-        $sql = "DELETE FROM utilisateur WHERE utilisateur_id = :id";
-        try {
-            $stmt = $dal->prepare($sql);
-            return $stmt->execute(['id' => $id]);
-        } catch (PDOException $e) {
-            error_log("Erreur UtilisateurDAO::delete : " . $e->getMessage());
-            return false;
-        }
-    }
 
     /**
      * UPDATE : Met à jour les informations d'un utilisateur inactif (avant vérification).
@@ -186,6 +172,38 @@ class UtilisateurDAO {
                 'email' => $email
             ]);
         } catch (PDOException $e) {
+            return false;
+        }
+    }
+
+    /**
+     * 
+     * Supprime un utilisateur et toutes ses données associées de manière sécurisée.
+     */
+    public function delete(int $id): bool {
+        $dal = DAL::get();
+        
+        try {
+            $dal->beginTransaction();
+            $stmt1 = $dal->prepare("DELETE FROM membre_famille WHERE utilisateur_id = :id");
+            $stmt1->execute(['id' => $id]);
+            $stmt2 = $dal->prepare("DELETE FROM depense WHERE utilisateur_id = :id");
+            $stmt2->execute(['id' => $id]);
+            $stmt3 = $dal->prepare("DELETE FROM cookie WHERE utilisateur_id = :id");
+            $stmt3->execute(['id' => $id]);
+            $stmt4 = $dal->prepare("DELETE FROM fichier WHERE utilisateur_id = :id");
+            $stmt4->execute(['id' => $id]);
+            $stmtFinal = $dal->prepare("DELETE FROM utilisateur WHERE utilisateur_id = :id");
+            $stmtFinal->execute(['id' => $id]);
+
+            // Si on arrive ici sans erreur, on valide tout
+            $dal->commit();
+            return true;
+
+        } catch (PDOException $e) {
+            // En cas d'erreur, on annule tout pour ne pas casser la base
+            $dal->rollBack();
+            error_log("Erreur UtilisateurDAO::delete : " . $e->getMessage());
             return false;
         }
     }

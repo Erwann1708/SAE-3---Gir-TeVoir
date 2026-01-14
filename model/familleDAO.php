@@ -162,7 +162,6 @@ class FamilleDAO {
         // important : forcer l'id
         $ref = new ReflectionClass($admin);
         $prop = $ref->getProperty('id');
-        $prop->setAccessible(true);
         $prop->setValue($admin, (int)$row['utilisateur_id']);
 
         // Création de la famille
@@ -179,9 +178,28 @@ class FamilleDAO {
 
 
 
-    /*
-    findById
-    */
-    //test git
+    /**
+     * Récupère la famille d'un utilisateur donné
+     * @param int $userId
+     * @return Famille|null
+     */
+    public function getByUserId(int $userId): ?Famille {
+        // SQL basé sur votre schéma : table 'membre_famille'
+        $sql = "SELECT famille_id FROM membre_famille WHERE utilisateur_id = :uid LIMIT 1";
+        
+        try {
+            $stmt = $this->dal->prepare($sql);
+            $stmt->execute(['uid' => $userId]);
+            $row = $stmt->fetch();
+            
+            if ($row) {
+                // Si on trouve un lien, on charge la famille complète
+                return $this->findFamilleById((int)$row['famille_id']);
+            }
+        } catch (PDOException $e) {
+            error_log("Erreur FamilleDAO::getByUserId : " . $e->getMessage());
+        }
+        return null;
+    }
 }
 

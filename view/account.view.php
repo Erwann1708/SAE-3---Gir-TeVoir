@@ -92,10 +92,16 @@
                 <span>Déconnexion</span>
             </a>
 
-            <a href="/controler/delete_account.ctrl.php" class="btn-logout btn-danger" style="margin-top: 15px;" onclick="return confirm('Êtes-vous sûr de vouloir supprimer votre compte ? Cette action est irréversible.');">
-                <span style="font-size: 1.2rem;">🗑️</span>
-                <span>Supprimer le compte</span>
-            </a>
+            <form action="../controler/account.ctrl.php" method="POST" onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer définitivement votre compte ? Cette action est irréversible.');" style="width: 100%;">
+    
+                <input type="hidden" name="action" value="supprimer_compte">
+                
+                <button type="submit" class="btn-logout btn-danger" style="margin-top: 15px; width: 100%; border: none; cursor: pointer; font-family: inherit; font-size: inherit;">
+                    <span style="font-size: 1.2rem;">🗑️</span>
+                    <span>Supprimer le compte</span>
+                </button>
+
+            </form>
 
         </div>
 
