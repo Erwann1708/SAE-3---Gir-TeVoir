@@ -86,8 +86,8 @@ if ($page === 'cgu') {
     <h3>Article 3 : Données collectées</h3>
     <p>Dans le cadre de l'utilisation de l'application, nous collectons les catégories de données suivantes :</p>
     <ul>
-        <li><strong>Identité :</strong> Nom, Prénom, Date de naissance, Adresse email;</li>
-        <li><strong>Données de santé :</strong> Niveau de GIR, statut d'aidant, situation de handicap ;</li>
+        <li><strong>Identité :</strong> Nom, Prénom, Date de naissance, Adresse email, Mot de passe, Age;</li>
+        <li><strong>Données de santé :</strong> Niveau de GIR, statut d'aidant, situation de handicap, Nationalité, Type d'hébergement;</li>
         <li><strong>Données financières :</strong> Revenus, budget, dépenses saisies ;</li>
         <li><strong>Documents :</strong> Fichiers téléchargés (PDF, Images) contenant des justificatifs administratifs ;</li>
         <li><strong>Données de connexion :</strong> Adresse IP, logs de connexion.</li>
@@ -108,7 +108,7 @@ if ($page === 'cgu') {
 
     <h3>Article 6 : Responsable du traitement</h3>
     <p>Le responsable du traitement des données est l'équipe projet <strong>GIR & te voir</strong>.</p>
-    <p>Vous pouvez contacter le responsable par email pour toute question relative à vos données sur Noémie@Girtevoir.org.</p>
+    <p>Vous pouvez contacter la responsable par email pour toute question relative à vos données sur Noémie@Girtevoir.org.</p>
 
     <h3>Article 7 : Vos droits</h3>
     <p>Conformément au RGPD, vous disposez des droits suivants :</p>

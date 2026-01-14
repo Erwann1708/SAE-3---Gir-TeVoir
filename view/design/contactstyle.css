@@ -1,0 +1,131 @@
+/* --- Base et Conteneur --- */
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    font-family: 'Segoe UI', sans-serif;
+    background-color: #ffffff;
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    height: 100vh;
+    padding: 30px 25px;
+    box-sizing: border-box;
+}
+
+/* --- Titres --- */
+.title {
+    font-size: 2.8rem;
+    font-weight: bold;
+    color: #2c3e50;
+    margin-top: 20px;
+    margin-bottom: 5px;
+    text-align: center;
+}
+
+.subtitle {
+    font-size: 1.4rem;
+    color: #2c3e50;
+    margin-bottom: 10px;
+    font-weight: 500;
+    text-align: center;
+}
+
+.intro {
+    max-width: 420px;
+    text-align: center;
+    font-size: 0.95rem;
+    color: #555;
+    margin-bottom: 30px;
+}
+
+/* --- Formulaire --- */
+.form {
+    width: 100%;
+    max-width: 420px;
+}
+
+/* Ligne double (Prénom / Nom) */
+.row {
+    display: flex;
+    gap: 10px;
+}
+
+/* --- Champs --- */
+.input-group {
+    display: flex;
+    align-items: center;
+    border: 1.5px solid #ced4da;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    padding: 12px 15px;
+    background-color: #fff;
+}
+
+.input-group .icon {
+    margin-right: 12px;
+    font-size: 1.2rem;
+    filter: grayscale(100%);
+    opacity: 0.5;
+}
+
+.input-group input, .input-group select, .input-group textarea {
+    border: none;
+    outline: none;
+    width: 100%;
+    font-size: 1rem;
+    background: transparent;
+    font-family: inherit;
+    color: #2c3e50;
+}
+
+/* Select */
+.input-group select {
+    cursor: pointer;
+}
+
+.input-group select option {
+    color: #2c3e50;
+}
+
+/* Textarea */
+.textarea-group {
+    align-items: flex-start;
+}
+
+textarea {
+    resize: none;
+    min-height: 120px;
+}
+
+/* Focus */
+.input-group:focus-within {
+    border-color: #6c5ce7;
+    box-shadow: 0 0 0 2px rgba(108, 92, 231, 0.15);
+}
+
+/* --- Bouton Envoyer --- */
+.btn.primary {
+    width: 100%;
+    padding: 16px;
+    background-color: #6c5ce7;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 6px 15px rgba(108, 92, 231, 0.3);
+    margin-top: 10px;
+    /*transition: background 0.2s ease, transform 0.1s ease;*/
+}
+
+.btn.primary:hover {
+    background-color: #5a4fdc;
+    transform: translateY(-1px);
+}
