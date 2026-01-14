@@ -1,20 +1,20 @@
 <?php
+// model/Application.class.php
+
+// On inclut les dépendances nécessaires
+require_once __DIR__ . '/UtilisateurDAO.php';
+require_once __DIR__ . '/Utilisateur.class.php';
 
 //****PATTERN SINGLETON****/
 class Application
 {
     // Instance unique
     private static ?Application $instance = null;
-    //Possède la liste des utilisateurs de l'application
-    private array $utilisateurs = [];
 
-    private function __construct()
-    {
-        // initialisation (DB, session, etc.)
-    }
+    // Constructeur privé
+    private function __construct() { }
 
-    // 1 ere fois on créé l'App
-    // Les suivantes on renvoie l'instance
+    // Méthode statique pour récupérer l'instance unique
     public static function getInstance(): Application
     {
         if (self::$instance === null) {
@@ -22,7 +22,50 @@ class Application
         }
         return self::$instance;
     }
-    public function choisirFamille( Utilisateur $utilisateur, ?int $familleIdChoisie = null )
+
+    // --- 1. GESTION DE L'AUTHENTIFICATION ---
+
+    /**
+     * Tente d'authentifier un utilisateur avec email et mot de passe.
+     * Retourne l'objet Utilisateur si succès, sinon null.
+     */
+    public function authentifier(string $email, string $mdp): ?Utilisateur
+    {
+        $userDao = new UtilisateurDAO();
+        $user = $userDao->getByEmail($email);
+
+        // Si l'utilisateur existe et que le mot de passe est bon
+        if ($user !== null && $user->verifierMotDePasse($mdp)) {
+            return $user;
+        }
+        
+        return null;
+    }
+
+    /**
+     * Déconnecte l'utilisateur proprement :
+     * - Vide et détruit la session
+     * - Supprime le cookie "user_email" s'il existe
+     */
+    public function deconnecter(): void
+    {
+        // 1. Session PHP
+        if (session_status() === PHP_SESSION_ACTIVE) {
+            session_unset();     // Vide les variables $_SESSION
+            session_destroy();   // Détruit la session sur le serveur
+        }
+
+        // 2. Cookie "Se rappeler de moi"
+        // On le supprime en mettant sa date d'expiration dans le passé
+        if (isset($_COOKIE['user_email'])) {
+            setcookie("user_email", "", time() - 3600, "/");
+            unset($_COOKIE['user_email']); // On le retire du tableau PHP courant
+        }
+    }
+
+    // --- 2. GESTION DES FAMILLES ---
+
+    public function choisirFamille(Utilisateur $utilisateur, ?int $familleIdChoisie = null)
     {
         $familles = $utilisateur->getFamilles();
 
@@ -31,12 +74,14 @@ class Application
         }
 
         if ($familleIdChoisie === null) {
+            // S'il n'a qu'une seule famille, on la prend par défaut
             if (count($familles) === 1) {
                 return $familles[0];
             }
             throw new RuntimeException("Plusieurs familles, ID obligatoire");
         }
 
+        // Sinon on cherche celle qui correspond à l'ID
         foreach ($familles as $famille) {
                 if ($famille->getId() === $familleIdChoisie) {
                     return $famille;
@@ -45,6 +90,7 @@ class Application
         throw new InvalidArgumentException("Famille introuvable");
     }
 
+    // --- 3. AUTRES MÉTHODES ---
 
     // Empêche de cloner l'instance Application
     private function __clone() {}
@@ -52,21 +98,10 @@ class Application
     // Empêche d'obtenir une autre instance en deserialisant
     public function __wakeup() {}
 
-
-    //Lancer la SESSION dans index et eteindre avec ça :
-    public function detruireSession(): void
-    {
-        session_destroy();
-    }
-
     public function creerCompte(string $nom, string $email, string $mdp, DateTime $dateDeNaissance)
     {
-        // logique de création de compte
-        throw new LogicException('Méthode creerCompte() non implémentée.');    }
-
-    public function authentifier(string $email, string $mdp): ?Utilisateur
-    {
-        // logique d’authentification
-        throw new LogicException('Méthode authentifier() non implémentée.');
+        // Logique de création de compte à implémenter plus tard si besoin
+        throw new LogicException('Méthode creerCompte() non implémentée.');
     }
 }
+?>
