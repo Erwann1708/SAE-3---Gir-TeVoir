@@ -90,14 +90,6 @@ CREATE TABLE membre_famille (
     FOREIGN KEY (famille_id) REFERENCES famille(famille_id)
 );
 
-CREATE TABLE cookie (
-utilisateur_id INTEGER REFERENCES utilisateur(utilisateur_id),
-read_cgu BOOLEAN,
-necessary BOOLEAN,
-functional BOOLEAN,
-performance BOOLEAN,
-ads BOOLEAN
-);
 
 CREATE TABLE cookie (
     utilisateur_id INTEGER PRIMARY KEY REFERENCES utilisateur(utilisateur_id) ON DELETE CASCADE,

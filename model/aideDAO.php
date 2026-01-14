@@ -1,6 +1,6 @@
 <?php
 require_once(__DIR__ . '/../framework/DAL.php');
-
+require_once(__DIR__ . '/Aide.class.php');
 class AideDAO {
 
     // Récupérer la liste pour l'affichage
