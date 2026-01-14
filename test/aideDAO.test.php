@@ -3,7 +3,7 @@
 // Adaptation des chemins selon l'endroit où tu places ce fichier
 // (Je suppose qu'il est dans le dossier 'test' comme DepenseDao.test.php)
 require_once(__DIR__ . '/../framework/DAL.php');
-require_once(__DIR__ . '/../model/aideDAO.php');
+require_once(__DIR__ . '/../model/AideDAO.php');
 require_once(__DIR__ . '/helper.php');
 
 try {
