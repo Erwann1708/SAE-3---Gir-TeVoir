@@ -105,7 +105,7 @@ CREATE TABLE projet (
     nom VARCHAR(100) NOT NULL,
     montant_cible NUMERIC(10,2) NOT NULL,
     montant_actuel NUMERIC(10,2) DEFAULT 0
-)
+);
 
 
 CREATE TABLE cookie (
