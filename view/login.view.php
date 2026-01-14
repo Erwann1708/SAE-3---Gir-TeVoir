@@ -36,6 +36,7 @@
       <p class="footer-text">Pas de compte ?<a href="/controler/choixInscription.ctrl.php"><strong> S'inscrire</strong></a></p>
     </form>
   </div>
+  <?php include_once(__DIR__ . '/footer.view.php'); ?>
 
 </body>
 </html>

@@ -4,8 +4,6 @@ html, body {
     padding: 0;
     font-family: 'Segoe UI', sans-serif;
     background-color: #f0f2f5;
-    height: 100vh;
-    overflow: hidden;
 }
 
 /* --- Header Violet --- */
@@ -18,12 +16,21 @@ html, body {
     padding: 0 15px;
     position: relative;
     z-index: 3000;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
 }
 
 .header-logo {
     color: white;
     font-size: 1.2rem;
     font-weight: bold;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+header .header-title, header h1 {
+    text-align: left;
     margin: 0;
 }
 
@@ -32,6 +39,7 @@ html, body {
     height: 35px;
     background: white;
     border-radius: 50%;
+    object-fit: cover;
 }
 
 .menu-burger {
@@ -41,6 +49,7 @@ html, body {
     flex-direction: column;
     gap: 4px;
     cursor: pointer;
+    padding: 0;
 }
 
 .menu-burger span {
@@ -50,6 +59,8 @@ html, body {
     border-radius: 2px;
 }
 
+
+
 /* --- Zone Grise du Simulateur --- */
 .content-area {
     padding: 15px;
@@ -58,7 +69,7 @@ html, body {
 }
 
 .simulator-box {
-    background-color: #cfd8dc; /* Gris bleuté de la maquette */
+    background-color: #cfd8dc;
     border-radius: 10px;
     height: 100%;
     padding: 20px;
