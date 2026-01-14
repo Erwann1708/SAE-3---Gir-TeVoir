@@ -9,40 +9,25 @@ class FamilleDAO {
     }
 
     //INSERT
-   public function save(Famille $famille): bool 
-{  
-    // 1. Correction de la requête : ajout de la colonne code_invitation
-    // On utilise RETURNING pour récupérer l'ID immédiatement avec PostgreSQL
-    $sql = "INSERT INTO famille (nom, code_invitation) 
-            VALUES (:nom, :code) 
-            RETURNING famille_id";
-    
-    try {
-        $dal = DAL::get();
-        $stmt = $dal->prepare($sql);
-        
-        // 2. Exécution avec les deux paramètres nécessaires
+    public function save(Famille $famille)
+    {  
+        //créer famille
+        $sql="INSERT INTO FAMILLE (nom) VALUES (:nom)";
+        $stmt = $this->dal->prepare($sql);
         $success = $stmt->execute([
-            'nom'  => $famille->getNom(),
-            'code' => $famille->getCodeInvitation() // Récupère le code généré par l'objet Famille
+            'nom' => $famille->getNom()
         ]);
 
+        //créer lien avec admin
+
+        //Applique l'ID de la BD a celui du modèle qui est égal à -1
         if ($success) {
-            // 3. Récupération de l'ID via le fetch du RETURNING
-            $row = $stmt->fetch();
-            if ($row) {
-                $newId = (int)$row['famille_id'];
+                $newId = (int)$this->dal->lastInsertId();
                 $famille->setId($newId);
                 return true;
-            }
         }
         return false;
-
-    } catch (PDOException $e) {
-        error_log("Erreur FamilleDAO::save : " . $e->getMessage());
-        return false;
     }
-}
     
     //DELETE
     public function delete(int $familleId): bool {
@@ -177,6 +162,8 @@ class FamilleDAO {
 
 
 
-   
+    /*
+    findById
+    */
 }
 
