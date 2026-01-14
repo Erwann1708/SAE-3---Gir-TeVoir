@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Inscription - GIR & te voir</title>
   <link rel="stylesheet" href="/view/design/createaccountstyle.css">
+  <link rel="icon" type="image/png" href="../view/img/logo_app.png">
 </head>
 <body>
 
@@ -91,5 +92,6 @@
     <p class="footer-text">Vous avez déjà un compte ? <a href="/controler/login.ctrl.php"><strong>Se connecter</strong></a></p>
   </div>
 
+  <?php include_once(__DIR__ . '/footer.view.php'); ?>
 </body>
 </html>

@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Vérification Email - GIR & te voir</title>
   <link rel="stylesheet" href="/view/design/verifymailstyle.css">
+  <link rel="icon" type="image/png" href="../view/img/logo_app.png">
 </head>
 <body>
 
@@ -37,6 +38,7 @@
       <button class="btn primary" type="submit">Vérifier le mail</button>
     </form>
   </div>
+  <?php include_once(__DIR__ . '/footer.view.php'); ?>
 
 </body>
 </html>

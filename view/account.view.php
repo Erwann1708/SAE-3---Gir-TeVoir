@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mon compte - GIR & te voir</title>
     <link rel="stylesheet" href="/view/design/accountstyle.css">
+    <link rel="icon" type="image/png" href="../view/img/logo_app.png">
 </head>
 <body>
 
@@ -81,6 +82,7 @@
         </div>
 
         <div class="logout-container">
+            
             <a href="/view/main.view.php" class="btn-logout">
                 <svg class="logout-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M15 3H19C20.1046 3 21 3.89543 21 5V19C21 20.1046 20.1046 21 19 21H15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -89,7 +91,14 @@
                 </svg>
                 <span>Déconnexion</span>
             </a>
+
+            <a href="/controler/delete_account.ctrl.php" class="btn-logout btn-danger" style="margin-top: 15px;" onclick="return confirm('Êtes-vous sûr de vouloir supprimer votre compte ? Cette action est irréversible.');">
+                <span style="font-size: 1.2rem;">🗑️</span>
+                <span>Supprimer le compte</span>
+            </a>
+
         </div>
+
     </main>
 
     <div id="inviteModal" class="modal">
@@ -123,6 +132,6 @@
             }
         }
     </script>
-    <footer class="footer">FOOTER</footer>
+    <?php include_once(__DIR__ . '/footer.view.php'); ?>
 </body>
 </html>

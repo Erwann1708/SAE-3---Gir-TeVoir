@@ -11,10 +11,13 @@ require_once(__DIR__."/../model/DepenseDAO.php");
 require_once(__DIR__."/../model/Depense.class.php");
 require_once(__DIR__."/../model/Utilisateur.class.php"); 
 require_once(__DIR__."/../model/Famille.class.php");
+require_once(__DIR__."/../model/Projet.class.php"); // AJOUT
+require_once(__DIR__."/../model/ProjetDAO.php");   // AJOUT
 
 $view = new View();
 $budgetDao = new BudgetDAO();
 $depenseDao = new DepenseDAO();
+$projetDao = new ProjetDAO(); // AJOUT
 
 $familleId = 1; 
 $userId = 1; 
@@ -92,6 +95,51 @@ if (isset($_POST['action']) && $_POST['action'] === 'modifier_depense') {
     exit();
 }
 
+// E. AJOUTER PROJET
+if (isset($_POST['action']) && $_POST['action'] === 'ajouter_projet') {
+    $nom = $_POST['nom_projet'];
+    $cible = abs((float)$_POST['montant_cible']);
+    
+    // On met 0 par défaut dans la base de données, car le calcul se fera 
+    // dynamiquement dans la Vue avec le Solde Global.
+    $actuel = 0; 
+    
+    $date = $_POST['date'] ?? date('Y-m-d'); 
+
+    $budgetTemp = $budgetDao->getByFamilleId($familleId);
+    if ($budgetTemp) {
+        $nouveauProjet = new Projet($nom, $cible, $actuel);
+        $projetDao->save($budgetTemp->getId(), $nouveauProjet);
+    }
+    header("Location: budget.ctrl.php?date=" . $date);
+    exit();
+}
+
+// F. SUPPRIMER PROJET
+if (isset($_POST['action']) && $_POST['action'] === 'supprimer_projet') {
+    $idProjet = (int)$_POST['id_projet'];
+    $projetDao->delete($idProjet);
+    header("Location: budget.ctrl.php");
+    exit();
+}
+
+// G. MODIFIER PROJET
+if (isset($_POST['action']) && $_POST['action'] === 'modifier_projet') {
+    $id = (int)$_POST['id_projet'];
+    $nom = $_POST['nom_projet'];
+    $cible = abs((float)$_POST['montant_cible']);
+    $date = $_POST['date'] ?? date('Y-m-d');
+
+    // On crée un objet temporaire avec les nouvelles infos
+    $projetModif = new Projet($nom, $cible, 0, $id); 
+    
+    // On appelle la méthode update du DAO
+    $projetDao->update($projetModif);
+    
+    header("Location: budget.ctrl.php?date=" . $date);
+    exit();
+}
+
 
 // ========================================================================
 // 2. PRÉPARATION DE L'AFFICHAGE (GET)
@@ -146,6 +194,10 @@ foreach ($mesDepenses as $depense) {
         }
     }
 }
+
+$mesProjets = $projetDao->getByBudget($leBudget->getId());
+$view->assign("mesProjets", $mesProjets); // On passe la variable à la vue
+
 
 $view->assign("budget", $leBudget);
 $view->assign("soldeGlobal", $soldeGlobal);
