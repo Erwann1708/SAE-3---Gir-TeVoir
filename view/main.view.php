@@ -9,6 +9,14 @@
 </head>
 
 <body>
+    <?php /****Pour les feedback****/
+    if(isset($_SESSION['feedback'])): ?>
+        <div id="flash-message" class="flash <?= $_SESSION['feedback'][1] ?>">
+            <?= htmlspecialchars($_SESSION['feedback'][0]) ?>
+        </div>
+        <?php unset($_SESSION['feedback']);?>
+    <?php endif; ?>
+
     <header class="main-header">
         <div class="header-content">
             <div class="avatar">
@@ -42,7 +50,9 @@
             </div>
         </div>
     </div>
-    <?php include_once(__DIR__ . '/footer.view.php'); ?>
-    
+
+<script src="/js/feedback.js"></script>
+<?php include_once(__DIR__ . '/footer.view.php'); ?>
+
 </body>
 </html>

@@ -9,8 +9,8 @@ create table utilisateur(
 
 create table famille(
 famille_id SERIAL UNIQUE NOT NULL primary key,
-nom VARCHAR,
-code_invitation INTEGER NOT NULL
+nom VARCHAR
+/*code_invitation INTEGER NOT NULL*/
 );
 
 create table budget(
@@ -98,14 +98,13 @@ CREATE TABLE membre_famille (
     FOREIGN KEY (famille_id) REFERENCES famille(famille_id)
 );
 
-<<<<<<< database/01_create.sql
 CREATE TABLE projet (
     projet_id SERIAL PRIMARY KEY,
     budget_id INTEGER NOT NULL REFERENCES budget(budget_id) ON DELETE CASCADE,
     nom VARCHAR(100) NOT NULL,
     montant_cible NUMERIC(10,2) NOT NULL,
     montant_actuel NUMERIC(10,2) DEFAULT 0
-}
+);
 
 CREATE TABLE cookie (
     utilisateur_id INTEGER PRIMARY KEY REFERENCES utilisateur(utilisateur_id) ON DELETE CASCADE,
