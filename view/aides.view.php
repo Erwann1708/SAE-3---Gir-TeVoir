@@ -15,6 +15,17 @@
     ?>
 
     <main class="content-area">
+
+    <?php if(isset($_SESSION['feedback'])): ?>
+        <div id="flash-message" class="flash <?= $_SESSION['feedback'][1] ?>">
+            <?= htmlspecialchars($_SESSION['feedback'][0]) ?>
+        </div>
+        <?php unset($_SESSION['feedback']); // on supprime le feedback après affichage ?>
+    <?php endif; ?>
+
+
+
+
         <nav class="breadcrumb">
             <a href="../controler/home.ctrl.php">Accueil</a> 
             <span class="separator">></span> 
@@ -242,5 +253,7 @@
             document.getElementById('section-detail').style.display = 'none';
         }
     </script>
+
+    <script src="../js/feedback.js"></script>
 </body>
 </html>

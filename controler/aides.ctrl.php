@@ -14,6 +14,9 @@ $dao = new AideDAO();
 $suiviDao = new SuiviAideDAO();
 $fichierDao = new FichierDAO();
 
+//---Vérification du feedback---
+//if(isset($_SESSION['feedback'])){ var_dump($_SESSION['feedback']); }
+
 // --- ACTIONS ---
 if ($_SERVER['REQUEST_METHOD'] === 'POST' || isset($_GET['action'])) {
     
@@ -47,21 +50,31 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' || isset($_GET['action'])) {
     // Autres actions
     elseif ($action === 'add_aide' && isset($_POST['nom_aide'])) {
         $dao->suivreAide($_POST['nom_aide'], $familleId);
+        
+        $_SESSION['feedback'] = ["Aide ajoutée avec succès", "success"];
+
         if (isset($_POST['is_ajax']) && $_POST['is_ajax'] === '1') { echo "success"; exit; }
     }
     elseif ($action === 'delete_aide' && $aideId) {
         $suiviDao->supprimerSuivi($aideId, $familleId);
+
+        $_SESSION['feedback'] = ['Aide supprimée avec succès', "success"];
     }
     elseif ($action === 'update_statut' && $aideId) {
         $suiviDao->updateStatut($aideId, $familleId, $_POST['statut']);
+    
+        $_SESSION['feedback'] = ["Statut de l'aide mise à jour avec succès", "success"];
     }
     elseif ($action === 'create_rappel' && $aideId) {
         $suiviDao->creerRappel($aideId, $familleId, $_POST['date_acceptation'], $_POST['frequence']);
+        
+        $_SESSION['feedback'] = ["Rappel de l'aide créé avec succès", "success"];
     }
     elseif ($action === 'validate_renewal' && $aideId) {
         $suiviDao->validerRenouvellement($aideId, $familleId);
+        
+        $_SESSION['feedback'] = ['Aide renouvellée avec succès', "success"];
     }
-
     if ($action !== 'download_file') {
         header("Location: aides.ctrl.php");
         exit;

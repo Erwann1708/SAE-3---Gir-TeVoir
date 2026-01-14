@@ -14,13 +14,21 @@
       include_once(__DIR__ . '/menu.view.php'); 
     ?>
 
+    <?php /****Pour les feedback****/
+    if(isset($_SESSION['feedback'])): ?>
+        <div id="flash-message" class="flash <?= $_SESSION['feedback'][1] ?>">
+            <?= htmlspecialchars($_SESSION['feedback'][0]) ?>
+        </div>
+        <?php unset($_SESSION['feedback']);?>
+    <?php endif; ?>
+
     <main class="content-area">
         <nav class="breadcrumb">
             <a href="/controler/home.ctrl.php">Accueil</a> 
             <span class="separator">></span> 
             <span class="current">Mon compte</span>
         </nav>
-
+        <form method="post" name="formAccount">
         <section class="profile-header">
             <div class="avatar-large">
                 <img src="https://cdn-icons-png.flaticon.com/512/1144/1144760.png" alt="Profil">
@@ -42,21 +50,21 @@
                         <span class="name">NOM Prenom</span>
                         <small>Aidant</small>
                     </div>
-                    <button class="btn-delete"><span>❌</span> Supprimer</button>
+                    <button name="accountDelete" class="btn-delete"><span>❌</span> Supprimer</button>
                 </div>
                 <div class="member-item">
                     <div class="member-info">
                         <span class="name">NOM Prenom</span>
                         <small>Professionnel</small>
                     </div>
-                    <button class="btn-delete"><span>❌</span> Supprimer</button>
+                    <button name="accountDelete" class="btn-delete"><span>❌</span> Supprimer</button>
                 </div>
                 <div class="member-item">
                     <div class="member-info">
                         <span class="name">NOM Prenom</span>
                         <small>Aidé</small>
                     </div>
-                    <button class="btn-delete"><span>❌</span> Supprimer</button>
+                    <button name="accountDelete" class="btn-delete"><span>❌</span> Supprimer</button>
                 </div>
             </div>
         </div>
@@ -72,11 +80,15 @@
             <div id="add-member" class="accordion-content">
                 <div class="add-row">
                     <span>Ajouter un aidant</span>
-                    <button class="btn-add-member" onclick="openInviteModal()"><span>+</span> Ajouter</button>
+                    <button name="accountAdd" class="btn-add-member" onclick="openInviteModal()"><span>+</span> Ajouter</button>
                 </div>
                 <div class="add-row">
                     <span>Ajouter un professionnel</span>
-                    <button class="btn-add-member"><span>+</span> Ajouter</button>
+                    <button name="accountAdd" class="btn-add-member"><span>+</span> Ajouter</button>
+                </div>
+                <div class="add-row">
+                    <span>Ajouter un aidé</span>
+                    <button name="accountAdd" class="btn-add-member"><span>+</span> Ajouter</button>
                 </div>
             </div>
         </div>
@@ -92,13 +104,13 @@
                 <span>Déconnexion</span>
             </a>
 
-            <a href="/controler/delete_account.ctrl.php" class="btn-logout btn-danger" style="margin-top: 15px;" onclick="return confirm('Êtes-vous sûr de vouloir supprimer votre compte ? Cette action est irréversible.');">
+            <a href="/controler/deleteaccount.ctrl.php" class="btn-logout btn-danger" style="margin-top: 15px;" onclick="return confirm('Êtes-vous sûr de vouloir supprimer votre compte ? Cette action est irréversible.');">
                 <span style="font-size: 1.2rem;">🗑️</span>
                 <span>Supprimer le compte</span>
             </a>
 
         </div>
-
+        </form>
     </main>
 
     <div id="inviteModal" class="modal">
@@ -133,5 +145,7 @@
         }
     </script>
     <footer class="footer">FOOTER</footer>
+
+<script src="../js/feedback.js"></script>
 </body>
 </html>
