@@ -55,7 +55,7 @@
         <h3>Choix des cookies et CGU</h3>
         <p>
           Le site <strong>GIR &amp; te voir</strong> souhaite utiliser vos données pour le fonctionnement de l'application. 
-          Consultez les <a href="/view/CGU.view.php" target="_blank">conditions générales d'utilisation</a>.
+          Consultez les <a href="../controler/legal.ctrl.php?page=cgu" target="_blank">conditions générales d'utilisation</a>.
         </p>
 
         <div class="cgu-checkbox">

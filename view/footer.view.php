@@ -2,14 +2,14 @@
     <div class="footer-content">
         <p>&copy; <?php echo date('Y'); ?> GIR & te voir. Tous droits réservés.</p>
         <ul class="footer-links">
-            <li><a href="../controler/legal.ctrl.php?page=mentions">Mentions Légales</a></li>
-            <li><a href="../controler/legal.ctrl.php?page=cgu">CGU</a></li>
-            <li><a href="../controler/legal.ctrl.php?page=confidentialite">Politique de Confidentialité</a></li>
+            <li><a href="../controler/legal.ctrl.php?page=mentions" target="_blank">Mentions Légales</a></li>
+            <li><a href="../controler/legal.ctrl.php?page=cgu" target="_blank">CGU</a></li>
+            <li><a href="../controler/legal.ctrl.php?page=confidentialite" target="_blank">Politique de Confidentialité</a></li>
             <li><a href="#" onclick="openCookieModal(event)">Gestion des cookies</a></li>
         </ul>
     </div>
 </footer>
-
+<a href="../controler/legal.ctrl.php?page=cgu" target="_blank">
 <div id="cookie-modal" class="modal-overlay" style="display: none;">
     <div class="modal-box">
         <div class="modal-header">
