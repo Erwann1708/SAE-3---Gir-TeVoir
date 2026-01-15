@@ -105,12 +105,20 @@ body {
     cursor: pointer;
 }
 
-/* --- Déconnexion --- */
+
+/* Espacement du conteneur global */
 .logout-container {
-    padding: 0 15px;
-    margin-top: 30px;
-    margin-bottom: 40px;
+    margin-top: 40px;      /* Espace au dessus (séparer de la liste famille) */
+    margin-bottom: 20px;   /* Espace en bas de page */
+    display: flex;         /* Active le mode Flexbox */
+    flex-direction: column;/* Empile les éléments verticalement */
+    gap: 15px;             /* AJOUT CLÉ : Crée un espace de 15px entre les boutons */
+    margin-left: 20px;
+    margin-right: 20px;
 }
+
+
+
 .btn-logout {
     display: flex;
     align-items: center;
@@ -263,11 +271,13 @@ body {
         margin: 0;
     }
 
+    /* Espacement du conteneur global */
     .logout-container {
-        grid-column: 2;
-        grid-row: 3;
-        margin: 0;
-        padding: 0;
+        margin-top: 40px;      /* Espace au dessus (séparer de la liste famille) */
+        margin-bottom: 20px;   /* Espace en bas de page */
+        display: flex;         /* Active le mode Flexbox */
+        flex-direction: column;/* Empile les éléments verticalement */
+        gap: 15px;             /* AJOUT CLÉ : Crée un espace de 15px entre les boutons */
     }
 
     .btn-logout {
