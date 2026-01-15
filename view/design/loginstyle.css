@@ -1,123 +1,134 @@
-/* 1. Reset et base de la page */
-html, body {
-    margin: 0;
-    padding: 0;
-    width: 100%;
+/* --- Base & Layout (Fix pour le Footer) --- */
+html {
     height: 100%;
-    font-family: 'Segoe UI', sans-serif;
-    background-color: #ffffff;
-    overflow: hidden; /* Empêche le défilement pour garder l'aspect App */
 }
 
-/* 2. Conteneur principal */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background-color: #ffffff;
+    
+    /* Flexbox pour coller le footer en bas */
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* --- Conteneur Principal --- */
 .container {
+    /* Centre le bloc au milieu de la page */
+    margin: auto;
+    
     display: flex;
     flex-direction: column;
     align-items: center;
     width: 100%;
-    height: 100vh; /* Prend toute la hauteur de l'écran */
-    padding: 40px 30px;
+    max-width: 450px; /* Un peu plus étroit pour le login */
+    padding: 30px 20px;
     box-sizing: border-box;
-}
-
-/* 3. Titre et Sous-titre */
-.title {
-    font-size: 3.2rem;
-    color: #2c3e50;
-    margin-top: 20px;
-    margin-bottom: 50px;
-    font-weight: bold;
     text-align: center;
 }
 
-.subtitle {
-    font-size: 1.5rem;
+/* --- Typographie --- */
+.title {
+    font-size: 3rem;
+    font-weight: 800;
     color: #2c3e50;
-    margin-bottom: 40px;
+    margin-top: 0;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    font-size: 1.3rem;
+    color: #7f8c8d;
+    margin-bottom: 30px;
+    font-weight: 500;
+}
+
+/* --- Formulaires --- */
+.form {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 15px; /* Espace entre les champs */
+    margin-bottom: 20px;
+}
+
+p {
+    font-size: 1rem;
+    color: #34495e;
+    margin-bottom: 10px;
+}
+
+p em {
+    font-style: normal;
     font-weight: 600;
 }
 
-/* 4. Formulaire flexible */
-.form {
-    display: flex;
-    flex-direction: column;
-    width: 100%;
-    max-width: 400px;
-    flex-grow: 1; /* Permet au formulaire d'occuper tout l'espace restant */
-}
-
-/* 5. Champs de saisie */
+/* --- Champs de saisie (Inputs) - C'EST CE QU'IL MANQUAIT --- */
 .input-group {
     display: flex;
     align-items: center;
     border: 1.5px solid #ced4da;
-    border-radius: 8px;
-    margin-bottom: 20px;
+    border-radius: 10px;
     padding: 12px 15px;
+    background: white;
+    transition: border-color 0.2s;
+}
+
+.input-group:focus-within {
+    border-color: #6c5ce7;
+    box-shadow: 0 0 0 3px rgba(108, 92, 231, 0.1);
 }
 
 .input-group .icon {
     margin-right: 12px;
     font-size: 1.2rem;
-    color: #555;
-    /* Rendre grisé */
     filter: grayscale(100%);
-    opacity: 0.4;
-    display: flex;
-    align-items: center;
+    opacity: 0.5;
 }
 
 .input-group input {
     border: none;
     outline: none;
     width: 100%;
-    font-size: 1.1rem;
-}
-
-/* 6. Checkbox "Se rappeler" */
-.remember-me {
-    display: flex;
-    align-items: center;
     font-size: 1rem;
-    margin-top: 5px;
-    margin-bottom: 60px; /* Espace important pour descendre le bouton */
+    background: transparent;
     color: #2c3e50;
 }
 
-.remember-me input {
-    margin-right: 10px;
-    width: 18px;
-    height: 18px;
-}
-
-/* 7. Bouton de connexion */
+/* --- Boutons (Thème Violet) --- */
 .btn-primary {
+    width: 100%;
+    padding: 16px;
     background-color: #6c5ce7;
     color: white;
     border: none;
-    width: 100%;
-    padding: 16px;
-    border-radius: 10px;
-    font-size: 1.2rem;
+    border-radius: 12px;
+    font-size: 1.1rem;
     font-weight: bold;
     cursor: pointer;
-    box-shadow: 0 4px 6px rgba(108, 92, 231, 0.2);
+    box-shadow: 0 6px 15px rgba(108, 92, 231, 0.3);
+    transition: transform 0.2s, background-color 0.2s;
+    margin-top: 10px;
 }
 
-/* 8. Pied de page (Pas de compte ? S'inscrire) */
-.footer-text {
-    margin-top: auto; /* Pousse l'élément tout en bas du formulaire */
-    margin-bottom: 20px;
-    text-align: center;
-    font-size: 1rem;
-    color: #2c3e50;
+.btn-primary:hover {
+    transform: translateY(-2px);
+    background-color: #5b4cc4;
 }
 
-.footer-text a {
-    color: #2c3e50;
+.btn-primary:active {
+    transform: scale(0.98);
+}
+
+/* Lien inscription */
+a {
+    color: #6c5ce7;
     text-decoration: none;
+    font-weight: bold;
 }
-
-.footer-text a:hover {
+a:hover {
     text-decoration: underline;
 }

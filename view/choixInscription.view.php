@@ -28,6 +28,6 @@
 
     </form>
   </div>
-
+  <?php include_once(__DIR__ . '/footer.view.php'); ?>
 </body>
 </html>

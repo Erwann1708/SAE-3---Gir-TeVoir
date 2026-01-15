@@ -2,9 +2,9 @@
     <div class="footer-content">
         <p>&copy; <?php echo date('Y'); ?> GIR & te voir. Tous droits réservés.</p>
         <ul class="footer-links">
-            <li><a href="../controler/legal.ctrl.php?page=mentions">Mentions Légales</a></li>
-            <li><a href="../controler/legal.ctrl.php?page=cgu">CGU</a></li>
-            <li><a href="../controler/legal.ctrl.php?page=confidentialite">Politique de Confidentialité</a></li>
+            <li><a href="../controler/legal.ctrl.php?page=mentions" target="_blank">Mentions Légales</a></li>
+            <li><a href="../controler/legal.ctrl.php?page=cgu" target="_blank">CGU</a></li>
+            <li><a href="../controler/legal.ctrl.php?page=confidentialite" target="_blank">Politique de Confidentialité</a></li>
             <li><a href="#" onclick="openCookieModal(event)">Gestion des cookies</a></li>
         </ul>
     </div>
@@ -103,7 +103,16 @@
         margin-top: auto; 
         text-align: center;
         width: 100%;
+        position: relative; 
+        z-index: 100;
     }
+    
+    /* C'est ICI la correction : on force le texte en blanc */
+    .site-footer p {
+        color: white !important;
+        margin: 0;
+    }
+
     .footer-links {
         list-style: none;
         padding: 0;
@@ -138,6 +147,7 @@
         overflow-y: auto;
         box-shadow: 0 10px 30px rgba(0,0,0,0.3);
         color: #2c3e50;
+        text-align: left;
     }
     .modal-header {
         display: flex; justify-content: space-between; align-items: center;
@@ -187,6 +197,19 @@
     }
 
     .modal-actions { display: flex; gap: 15px; justify-content: flex-end; align-items: center; }
+
+    /* --- STYLES BOUTONS GOAT --- */
+    .btn-goat {
+        border: none; padding: 12px 20px; border-radius: 12px;
+        font-weight: 800; font-size: 1rem; cursor: pointer; display: flex;
+        align-items: center; justify-content: center; gap: 10px;
+        transition: all 0.2s; color: white;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        width: auto;
+    }
+    .btn-goat:hover { transform: translateY(-2px); filter: brightness(1.1); }
+    
+    .bg-purple { background: linear-gradient(135deg, #a29bfe, #6c5ce7); }
 </style>
 
 <script>

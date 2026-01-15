@@ -32,7 +32,7 @@
 <body>
 
     <?php 
-      include_once(__DIR__ . '/menu.view.php'); 
+      include_once(__DIR__ . '/menuFooter.view.php'); 
     ?>
 
     <main>

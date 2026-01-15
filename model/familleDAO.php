@@ -11,7 +11,7 @@ class FamilleDAO {
     //INSERT
    public function save(Famille $famille): bool 
 {  
-    // 1. Correction de la requête : ajout de la colonne code_invitation
+    //  Correction de la requête : ajout de la colonne code_invitation
     // On utilise RETURNING pour récupérer l'ID immédiatement avec PostgreSQL
     $sql = "INSERT INTO famille (nom, code_invitation) 
             VALUES (:nom, :code) 
@@ -21,14 +21,14 @@ class FamilleDAO {
         $dal = DAL::get();
         $stmt = $dal->prepare($sql);
         
-        // 2. Exécution avec les deux paramètres nécessaires
+        //  Exécution avec les deux paramètres nécessaires
         $success = $stmt->execute([
             'nom'  => $famille->getNom(),
             'code' => $famille->getCodeInvitation() // Récupère le code généré par l'objet Famille
         ]);
 
         if ($success) {
-            // 3. Récupération de l'ID via le fetch du RETURNING
+            //  Récupération de l'ID via le fetch du RETURNING
             $row = $stmt->fetch();
             if ($row) {
                 $newId = (int)$row['famille_id'];
