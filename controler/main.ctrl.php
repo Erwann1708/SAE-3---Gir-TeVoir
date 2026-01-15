@@ -1,4 +1,5 @@
 <?php
+session_start();
 include_once(__DIR__."/../framework/view.class.php");
 
 // Construction de la vue
