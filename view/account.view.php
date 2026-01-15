@@ -87,6 +87,10 @@
                     <span>Ajouter un professionnel</span>
                     <button class="btn-add-member"><span>+</span> Ajouter</button>
                 </div>
+                <div class="add-row">
+                    <span>Ajouter un aidé</span>
+                    <button name="accountAdd" class="btn-add-member"><span>+</span> Ajouter</button>
+                </div>
             </div>
         </div>
 

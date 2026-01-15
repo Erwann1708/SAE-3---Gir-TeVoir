@@ -1,0 +1,45 @@
+<?php
+// model/InvitationDAO.php
+require_once(__DIR__ . '/../framework/DAL.php');
+
+class InvitationDAO {
+
+    /**
+     * Crée une nouvelle invitation dans la base de données.
+     */
+    public function create(string $email, int $familleId, string $role, string $code): bool {
+        $dal = DAL::get();
+        $sql = "INSERT INTO invitation (email, famille_id, role_prevu, code) VALUES (:email, :fid, :role, :code)";
+        try {
+            return $dal->prepare($sql)->execute([
+                'email' => $email,
+                'fid' => $familleId,
+                'role' => $role,
+                'code' => $code
+            ]);
+        } catch (PDOException $e) {
+            return false;
+        }
+    }
+
+    /**
+     * Récupère une invitation par son code unique.
+     */
+    public function getByCode(string $code): ?array {
+        $dal = DAL::get();
+        $sql = "SELECT * FROM invitation WHERE code = :code";
+        $stmt = $dal->prepare($sql);
+        $stmt->execute(['code' => $code]);
+        $row = $stmt->fetch();
+        return $row ?: null; // Retourne null si pas trouvé
+    }
+
+    /**
+     * Supprime une invitation par son ID.
+     */
+    public function delete(int $id): bool {
+        $dal = DAL::get();
+        return $dal->prepare("DELETE FROM invitation WHERE invitation_id = :id")->execute(['id' => $id]);
+    }
+}
+?>

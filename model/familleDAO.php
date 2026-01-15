@@ -8,41 +8,40 @@ class FamilleDAO {
         $this->dal = DAL::get();
     }
 
-    //INSERT
-   public function save(Famille $famille): bool 
-{  
-    // 1. Correction de la requête : ajout de la colonne code_invitation
-    // On utilise RETURNING pour récupérer l'ID immédiatement avec PostgreSQL
-    $sql = "INSERT INTO famille (nom, code_invitation) 
-            VALUES (:nom, :code) 
-            RETURNING famille_id";
-    
-    try {
-        $dal = DAL::get();
-        $stmt = $dal->prepare($sql);
+
+   public function save(Famille $famille): bool {  
+        // 1. Correction de la requête : ajout de la colonne code_invitation
+        // On utilise RETURNING pour récupérer l'ID immédiatement avec PostgreSQL
+        $sql = "INSERT INTO famille (nom, code_invitation) 
+                VALUES (:nom, :code) 
+                RETURNING famille_id";
         
-        // 2. Exécution avec les deux paramètres nécessaires
-        $success = $stmt->execute([
-            'nom'  => $famille->getNom(),
-            'code' => $famille->getCodeInvitation() // Récupère le code généré par l'objet Famille
-        ]);
+        try {
+            $dal = DAL::get();
+            $stmt = $dal->prepare($sql);
+            
+            // 2. Exécution avec les deux paramètres nécessaires
+            $success = $stmt->execute([
+                'nom'  => $famille->getNom(),
+                'code' => $famille->getCodeInvitation() // Récupère le code généré par l'objet Famille
+            ]);
 
-        if ($success) {
-            // 3. Récupération de l'ID via le fetch du RETURNING
-            $row = $stmt->fetch();
-            if ($row) {
-                $newId = (int)$row['famille_id'];
-                $famille->setId($newId);
-                return true;
+            if ($success) {
+                // 3. Récupération de l'ID via le fetch du RETURNING
+                $row = $stmt->fetch();
+                if ($row) {
+                    $newId = (int)$row['famille_id'];
+                    $famille->setId($newId);
+                    return true;
+                }
             }
-        }
-        return false;
+            return false;
 
-    } catch (PDOException $e) {
-        error_log("Erreur FamilleDAO::save : " . $e->getMessage());
-        return false;
+        } catch (PDOException $e) {
+            error_log("Erreur FamilleDAO::save : " . $e->getMessage());
+            return false;
+        }
     }
-}
     
     //DELETE
     public function delete(int $familleId): bool {

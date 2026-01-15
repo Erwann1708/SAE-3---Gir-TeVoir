@@ -53,19 +53,18 @@ public function save(Budget $budget): bool {
                 return null; 
             }
 
-            // 1. Création de l'objet Budget
+            //Création de l'objet Budget
             // On initialise à 0, le montant se mettra à jour en ajoutant les dépenses/aides
             $budget = new Budget(0.0);
             
-            // 2. Remplissage des IDs (grâce aux Setters que tu as ajoutés)
+            //Remplissage des IDs (grâce aux Setters que tu as ajoutés)
             $budget->setId((int)$row['budget_id']);
             $budget->setFamilleId((int)$row['famille_id']);
 
-            // 3. Récupération et injection automatique des DÉPENSES
-            // C'est ici que la magie opère : on appelle DepenseDAO
+            //Récupération et injection automatique des DÉPENSES
             $depenseDao = new DepenseDAO();
             
-            // Important : on cherche les dépenses liées à l'ID DU BUDGET (pas celui de la famille)
+            //on cherche les dépenses liées à l'ID DU BUDGET 
             $mesDepenses = $depenseDao->getByBudget($budget->getId());
 
             foreach ($mesDepenses as $uneDepense) {

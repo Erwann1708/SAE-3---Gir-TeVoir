@@ -97,5 +97,68 @@ class Mailer {
             return false;
         }
     }
+
+
+    public static function envoyerInvitation(string $emailDestinataire, string $code, string $role): bool {
+        $mail = new PHPMailer(true);
+
+        try {
+            // --- Configuration SMTP (Copiez-collez exactement la même que dans envoyerCodeVerification) ---
+            $mail->isSMTP();
+            $mail->Host       = 'smtp.gmail.com'; 
+            $mail->SMTPAuth   = true;
+            $mail->Username   = 'gir.et.tevoir@gmail.com'; // Votre email
+            $mail->Password   = 'enzdplrzpmhamaol';        // Votre mot de passe d'application
+            $mail->SMTPSecure = PHPMailer::ENCRYPTION_SMTPS;
+            $mail->Port       = 465;
+            $mail->CharSet    = 'UTF-8';
+            
+            // Options SSL si besoin (comme dans l'autre méthode)
+             $mail->SMTPOptions = array(
+                'ssl' => array(
+                    'verify_peer' => false,
+                    'verify_peer_name' => false,
+                    'allow_self_signed' => true
+                )
+            );
+
+            // --- Contenu de l'email ---
+            $mail->setFrom('gir.et.tevoir@gmail.com', 'GIR & Te Voir');
+            $mail->addAddress($emailDestinataire);
+
+            $mail->isHTML(true);
+            $mail->Subject = 'Invitation à rejoindre une famille - GIR & Te Voir';
+            
+            // Le corps du mail avec le Code bien visible
+            $mail->Body = "
+                <html>
+                <body style='font-family: sans-serif;'>
+                    <h2>Bonjour,</h2>
+                    <p>Vous avez été invité(e) à rejoindre une famille sur l'application <strong>GIR & Te Voir</strong>.</p>
+                    <p>Votre rôle sera : <strong>$role</strong>.</p>
+                    <p>Pour accepter l'invitation :</p>
+                    <ol>
+                        <li>Allez sur la page 'Rejoindre une famille' du site.</li>
+                        <li>Entrez vos informations.</li>
+                        <li>Utilisez ce code d'invitation unique :</li>
+                    </ol>
+                    <div style='background:#f0f0f0; padding:15px; text-align:center; font-size:24px; font-weight:bold; letter-spacing: 2px; border-radius:5px; margin: 20px 0;'>
+                        $code
+                    </div>
+                    <p>A bientôt sur l'application !</p>
+                </body>
+                </html>
+            ";
+            
+            $mail->AltBody = "Vous avez été invité sur GIR & Te Voir. Votre code d'invitation est : $code";
+
+            $mail->send();
+            return true;
+
+        } catch (Exception $e) {
+            error_log("Erreur Mail Invitation : " . $mail->ErrorInfo);
+            return false;
+        }
+    }
 }
 ?>

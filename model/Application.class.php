@@ -1,11 +1,8 @@
 <?php
-// model/Application.class.php
 
-// On inclut les dépendances nécessaires
 require_once __DIR__ . '/UtilisateurDAO.php';
 require_once __DIR__ . '/Utilisateur.class.php';
 
-//****PATTERN SINGLETON****/
 class Application
 {
     // Instance unique
@@ -43,9 +40,8 @@ class Application
     }
 
     /**
-     * Déconnecte l'utilisateur proprement :
-     * - Vide et détruit la session
-     * - Supprime le cookie "user_email" s'il existe
+     * Déconnecte l'utilisateur courant en détruisant la session et les cookies.
+     * 
      */
     public function deconnecter(): void
     {
@@ -90,7 +86,7 @@ class Application
         throw new InvalidArgumentException("Famille introuvable");
     }
 
-    // --- 3. AUTRES MÉTHODES ---
+    // --- AUTRES MÉTHODES ---
 
     // Empêche de cloner l'instance Application
     private function __clone() {}

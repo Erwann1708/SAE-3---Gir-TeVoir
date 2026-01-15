@@ -15,7 +15,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['
         $dao->suivreAide($nomAide, $familleId);
     }
     
-    // Si c'est le bouton Radio (AJAX), on répond juste "success" et on s'arrête
+    // Si c'est le bouton Radio, on répond juste "success" et on s'arrête
     if (isset($_POST['is_ajax']) && $_POST['is_ajax'] === '1') {
         echo "success";
         exit;

@@ -63,11 +63,11 @@ if (isset($_POST['action']) && $_POST['action'] === 'ajouter_depense') {
     
     $budgetTemp = $budgetDao->getByFamilleId($familleId);
     if ($budgetTemp) {
-        // CORRECTION : On passe la date en 5ème argument (-1 est l'ID temporaire)
+        
         $nouvelleDepense = new Depense($titre, $montant, $categorie, -1, $date);
         $depenseDao->save($budgetTemp->getId(), $userId, $nouvelleDepense);
     }
-    // Astuce : On recharge la page à la date de l'opération pour la voir
+    //On recharge la page à la date de l'opération pour la voir
     header("Location: budget.ctrl.php?date=" . $date);
     exit();
 }
@@ -78,7 +78,6 @@ if (isset($_POST['action']) && $_POST['action'] === 'ajouter_revenu') {
     $montant = abs((float)$_POST['montant']); 
     $categorie = $_POST['categorie']; 
     
-    // CORRECTION : Récupération de la date
     $date = $_POST['date']; 
     
     $budgetTemp = $budgetDao->getByFamilleId($familleId);

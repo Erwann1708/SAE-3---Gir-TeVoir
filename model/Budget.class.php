@@ -7,7 +7,7 @@ class Budget {
     // Identifiants BDD
     private int $id = -1; 
     
-    // --- MODIFICATION ICI : On stocke l'ID de la famille ---
+    //On stocke l'ID de la famille ---
     private int $familleId = -1; 
 
     public function __construct(float $montant = 0)
@@ -38,9 +38,7 @@ class Budget {
         return $this->familleId; 
     }
 
-    // =========================================================
-    // 2. GETTERS POUR LA VUE (AFFICHAGE)
-    // =========================================================
+    // Getters pour les listes de dépenses et d'aides
 
     public function getDepenses(): array { 
         return $this->depenses; 
@@ -51,7 +49,7 @@ class Budget {
     }
 
     // =========================================================
-    // 3. LOGIQUE MÉTIER (CALCULS)
+    // LOGIQUE MÉTIER (CALCULS)
     // =========================================================
 
     public function ajouterDepense(Depense $depense) {

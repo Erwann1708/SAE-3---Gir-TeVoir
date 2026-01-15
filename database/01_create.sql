@@ -108,3 +108,13 @@ CREATE TABLE cookie (
     performance BOOLEAN DEFAULT FALSE,
     ads BOOLEAN DEFAULT FALSE
 );
+
+CREATE TABLE invitation (
+    invitation_id SERIAL PRIMARY KEY,
+    email VARCHAR(255) NOT NULL,
+    famille_id INTEGER NOT NULL REFERENCES famille(famille_id) ON DELETE CASCADE,
+    role_prevu VARCHAR(50) NOT NULL CHECK (role_prevu IN ('ADMIN', 'AIDE', 'AIDANT', 'AUTRE')),
+    code VARCHAR(10) NOT NULL UNIQUE, -- Le code unique généré (ex: INV-4521)
+    date_creation TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    est_utilise BOOLEAN DEFAULT FALSE
+);
