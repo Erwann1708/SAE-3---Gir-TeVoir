@@ -1,3 +1,8 @@
+<?php
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+?>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -12,6 +17,13 @@
       $pageTitle = "GIR & te voir"; 
       include_once(__DIR__ . '/menu.view.php'); 
    ?>
+
+   <?php if(isset($_SESSION['feedback'])): ?>
+        <div id="flash-message" class="flash <?= $_SESSION['feedback'][1] ?>">
+            <?= htmlspecialchars($_SESSION['feedback'][0]) ?>
+        </div>
+        <?php unset($_SESSION['feedback']); ?>
+    <?php endif; ?>
 
   <div class="container">
     <h1 class="title">Contactez le support</h1>
@@ -56,7 +68,7 @@
         <textarea name="description" placeholder="Décrivez votre problème en détail..." rows="6" required></textarea>
       </div>
 
-      <button class="btn primary" type="submit">Envoyer le message</button>
+      <button class="btn primary" name="submit" type="submit">Envoyer le message</button>
       
     </form>
 
@@ -65,6 +77,7 @@
       <a href="/controler/home.ctrl.php"><strong>Accueil</strong></a>
     </p>
   </div>
+  <script src="/js/feedback.js"></script>
 
   <?php include_once(__DIR__ . '/footer.view.php'); ?>
 </body>

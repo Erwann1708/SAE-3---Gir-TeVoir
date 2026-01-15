@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Accueil - GIR & te voir</title>
-  <link rel="stylesheet" href="../view/design/homestyle.css">
+<link rel="stylesheet" href="../view/design/homestyle.css">
   <link rel="icon" type="image/png" href="../view/img/logo_app.png">
 </head>
 <body>
@@ -14,6 +14,13 @@
       include_once(__DIR__ . '/menu.view.php'); 
     ?>
   
+  <?php if(isset($_SESSION['feedback'])): ?>
+        <div id="flash-message" class="flash <?= $_SESSION['feedback'][1] ?>">
+            <?= htmlspecialchars($_SESSION['feedback'][0]) ?>
+        </div>
+        <?php unset($_SESSION['feedback']); ?>
+  <?php endif; ?>
+
     <main class="home-container">
         <section class="card simulator-card">
           <h3 class="card-title">Simulateur d’aides</h3>
@@ -64,6 +71,8 @@
             </div>
         </section>
     </main>
+    
+<script src="../js/feedback.js"></script>
 
    <?php include_once(__DIR__ . '/footer.view.php'); ?>
 
