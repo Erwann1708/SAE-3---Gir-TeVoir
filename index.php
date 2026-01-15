@@ -1,2 +1,3 @@
 <?php
-header('Location: controler/main.ctrl.php'); // Redirection vers le contrôleur principal
+session_start();
+header('Location: ../controler/main.ctrl.php'); // Redirection vers le contrôleur principal

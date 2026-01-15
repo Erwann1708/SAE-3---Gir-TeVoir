@@ -192,6 +192,17 @@ body {
     display: none;
 }
 
+
+.btn-danger {
+    background-color: #e74c3c !important; /* Rouge */
+    color: white;
+    transition: background-color 0.3s;
+}
+
+.btn-danger:hover {
+    background-color: #c0392b !important; /* Rouge plus foncé au survol */
+}
+
 /* =========================================
    VERSION PC (Dès 1024px)
    ========================================= */

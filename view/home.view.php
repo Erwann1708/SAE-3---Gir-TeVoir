@@ -4,7 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Accueil - GIR & te voir</title>
-  <link rel="stylesheet" href="/SAE_3.01/view/design/homestyle.css">
+  <link rel="stylesheet" href="../view/design/homestyle.css">
+  <link rel="icon" type="image/png" href="../view/img/logo_app.png">
 </head>
 <body>
 
@@ -19,7 +20,7 @@
           <div class="card-body">
             <div class="card-text">
                 <p>Profites enfin des aides auquel tu a le droit !</p>
-                <button class="btn-main" onclick="window.location.href='/SAE_3.01/controler/simulator.ctrl.php'">Je fais la simulation</button>
+                <button class="btn-main" onclick="window.location.href='/controler/simulator.ctrl.php'">Je fais la simulation</button>
             </div>
             <img src="https://cdn-icons-png.flaticon.com/512/2454/2454282.png" alt="Aides" class="card-icon">
           </div>

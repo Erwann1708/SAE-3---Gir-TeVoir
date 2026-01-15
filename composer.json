@@ -1,0 +1,18 @@
+{
+    "name": "kochoedj/girtevoir",
+    "type": "project",
+    "license": "proprietary",
+    "autoload": {
+        "psr-4": {
+            "Kochoedj\\Girtevoir\\": "src/"
+        }
+    },
+    "authors": [
+        {
+            "name": "kochoedj"
+        }
+    ],
+    "require": {
+        "phpmailer/phpmailer": "^7.0"
+    }
+}

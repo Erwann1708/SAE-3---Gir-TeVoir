@@ -4,8 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>GIR & te voir</title>
-    <link rel="stylesheet" href="/SAE_3.01/view/design/mainstyle.css">
+    <link rel="stylesheet" href="/view/design/mainstyle.css">
+    <link rel="icon" type="image/png" href="../view/img/logo_app.png">
 </head>
+
 <body>
     <header class="main-header">
         <div class="header-content">
@@ -27,19 +29,18 @@
         <div class="button-container">
             <div class="auth-column">
                 <p class="auth-label">Vous ne possédez pas encore un compte</p>
-                <form action="/SAE_3.01/controler/createaccount.ctrl.php">
+                <form action="/controler/choixInscription.ctrl.php">
                     <button class="btn primary">S'inscrire</button>
                 </form>
             </div>
 
             <div class="auth-column">
                 <p class="auth-label">Vous avez déjà un compte</p>
-                <form action="/SAE_3.01/controler/login.ctrl.php">
+                <form action="/controler/login.ctrl.php">
                     <button class="btn secondary">Se connecter</button>
                 </form>
             </div>
         </div>
     </div>
-    
 </body>
 </html>
