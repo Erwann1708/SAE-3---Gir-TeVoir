@@ -2,7 +2,7 @@
     <div class="footer-content">
         <p>&copy; <?php echo date('Y'); ?> GIR & te voir. Tous droits réservés.</p>
         <ul class="footer-links">
-            <li><a href="../controler/contact.ctrl.php">Contacter le support</a></li>
+            <li><a target="blank" href="../controler/contact.ctrl.php">Contacter le support</a></li>
             <li><a href="../controler/legal.ctrl.php?page=mentions">Mentions Légales</a></li>
             <li><a href="../controler/legal.ctrl.php?page=cgu">CGU</a></li>
             <li><a href="../controler/legal.ctrl.php?page=confidentialite">Politique de Confidentialité</a></li>

@@ -1,53 +1,35 @@
 <?php
 session_start();
-/*
-ini_set('display_errors', 1);
-ini_set('display_startup_errors', 1);
-error_reporting(E_ALL);
-*/
 require_once __DIR__ . '/../vendor/autoload.php';
 use PHPMailer\PHPMailer\PHPMailer;
 use PHPMailer\PHPMailer\Exception;
-
-// Inclusion du framework
 include_once(__DIR__."/../framework/view.class.php");
 
 $view = new View();
 
-if (isset($_POST['submit'])) {
-
-    /*echo "<pre>DEBUG POST :\n";
-    var_dump($_POST);
-    echo "</pre>";
-    */
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['submit'])) {
     $prenom      = trim($_POST['prenom'] ?? '');
     $nom         = trim($_POST['nom'] ?? '');
     $email       = trim($_POST['email'] ?? '');
     $motif       = trim($_POST['motif'] ?? '');
     $description = trim($_POST['description'] ?? '');
 
-    // Validation des champs
+    // Validation
     if (empty($prenom) || empty($nom) || empty($email) || empty($motif) || empty($description)) {
-        //$erreur = "Veuillez remplir tous les champs obligatoires.";
-        $view->display("contact.view.php");
+        $_SESSION['feedback'] = ["Veuillez remplir tous les champs obligatoires", "error"];
+        header("Location: contact.ctrl.php");
         exit;
     }
 
     if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-        //$erreur = "Adresse email invalide.";
-        //var_dump($erreur);
-        $view->display("contact.view.php");
+        $_SESSION['feedback'] = ["Adresse email invalide", "error"];
+        header("Location: contact.ctrl.php");
         exit;
     }
 
     $mail = new PHPMailer(true);
 
     try {
-        /*
-        $mail->SMTPDebug = 2; // DEBUG complet
-        $mail->Debugoutput = 'html';*/
-
-        // --- Configuration SMTP ---
         $mail->isSMTP();
         $mail->Host       = 'smtp.gmail.com';
         $mail->SMTPAuth   = true;
@@ -56,12 +38,10 @@ if (isset($_POST['submit'])) {
         $mail->SMTPSecure = PHPMailer::ENCRYPTION_SMTPS;
         $mail->Port       = 465;
 
-        // --- Expéditeur et destinataire ---
         $mail->setFrom('gir.et.tevoir@gmail.com', 'GIR & Te Voir');
-        $mail->addAddress('gir.et.tevoir@gmail.com', 'Utilisateur Test');
+        $mail->addAddress('gir.et.tevoir@gmail.com');
         $mail->addReplyTo($email, "$prenom $nom");
 
-        // --- Contenu ---
         $mail->isHTML(true);
         $mail->Subject = '!SUPPORT - ' . $motif;
         $mail->Body    = "
@@ -73,24 +53,17 @@ if (isset($_POST['submit'])) {
         ";
         $mail->AltBody = "Nom: $prenom $nom\nEmail: $email\nMotif: $motif\nMessage: $description";
 
-        // Envoi du mail
-        if ($mail->send()) {
-            $_SESSION['feedback'] = ["Mail envoyé avec succès", "success"];
-            header("Location: home.ctrl.php");
-            exit;
-        } else {
-            $_SESSION['feedback'] = ["Erreur lors de l'envoi du mail ","error"];
-        }
+        $mail->send();
+        $_SESSION['feedback'] = ["Mail envoyé avec succès", "success"];
 
     } catch (Exception $e) {
-        $_SESSION['feedback']= ["Erreur lors de l'envoi du mail",'error'];
-            header("Location: contact.ctrl.php");
-    exit;  
+        $_SESSION['feedback'] = ["Erreur lors de l'envoi du mail : ".$mail->ErrorInfo, "error"];
     }
+
+    // 🔹 Redirection POST → GET (PRG pattern)
     header("Location: contact.ctrl.php");
     exit;
-
-} else {
-    //echo "<p>Formulaire non soumis.</p>";
-    $view->display("contact.view.php");
 }
+
+// Affichage de la vue (GET)
+$view->display("contact.view.php");
