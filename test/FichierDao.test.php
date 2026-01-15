@@ -1,167 +1,96 @@
 <?php
+// test/FichierDao.test.php
+
 require_once(__DIR__ . '/../framework/DAL.php');
-require_once(__DIR__ . '/../model/FichierDAO.php');
-require_once(__DIR__ . '/../model/aideDAO.php'); 
+require_once(__DIR__ . '/../model/AideDAO.php'); 
 require_once(__DIR__ . '/helper.php');
 
 try {
-    print("=== TEST FICHIER DAO ===\n");
+    print("=== TEST FICHIERS (Via AideDAO) ===\n");
 
     $dal = DAL::get();
+    $dao = new AideDAO(); // On utilise AideDAO
 
-    // --- Initialisation des données de base (OBLIGATOIRE SI DB VIDE) ---
-    print("Initialisation (Création Famille/User si inexistants) : ");
+    // --- Initialisation & Pré-requis ---
+    print("Initialisation (Création d'une aide support) : ");
     
-    // On s'assure que la famille 1 existe
-    $stmt = $dal->prepare("INSERT INTO famille (famille_id) VALUES (1) ON CONFLICT (famille_id) DO NOTHING");
-    $stmt->execute();
-
-    // On s'assure que l'utilisateur 1 existe
-    $stmt = $dal->prepare("INSERT INTO utilisateur (utilisateur_id, nom, prenom, email, mdp, datenaissance) 
-                           VALUES (1, 'Test', 'User', 'test@test.com', '1234', '2000-01-01') 
-                           ON CONFLICT (utilisateur_id) DO NOTHING");
-    $stmt->execute();
-
-    // On s'assure qu'un budget existe pour la famille 1 (sinon aideDAO plante)
-    $stmt = $dal->prepare("INSERT INTO budget (famille_id) VALUES (1) ON CONFLICT DO NOTHING");
-    $stmt->execute();
+    // Création famille
+    $dal->prepare("INSERT INTO famille (famille_id, nom, code_invitation) VALUES (1, 'Famille Fichier', 2020) ON CONFLICT (famille_id) DO NOTHING")->execute();
     
-    OK();
-
-    // --- Suite du test normal ---
-    print("Création des objets DAO : ");
-    $fichierDao = new FichierDAO();
-    $aideDao = new AideDAO();
-    OK();
-
     $familleIdTest = 1;
-    $userIdTest = 1; 
+    $nomAideFichier = "Aide Avec Docs " . uniqid();
     
-    // --- Pré-requis : Création d'une aide temporaire ---
-    print("Préparation (Création d'une aide pour le test) : ");
-    $nomAideTest = "Aide Pour Fichier " . uniqid();
+    // On crée une aide pour y attacher des fichiers
+    $dao->suivreAide($nomAideFichier, $familleIdTest);
     
-    // Note : suivreAide gère déjà la création du budget si absent, mais on l'a sécurisé au dessus
-    $aideDao->suivreAide($nomAideTest, $familleIdTest);
-    
-    // Récupération de l'ID de cette aide
-    $aides = $aideDao->getAidesSuivies($familleIdTest);
-    
-    // On cherche l'aide qu'on vient de créer pour être sûr d'avoir le bon ID
-    $aideIdTest = null;
+    // On récupère son ID
+    $aides = $dao->getAidesSuivies($familleIdTest);
+    $aideId = null;
     foreach($aides as $a) {
-        if($a['nom'] === $nomAideTest) {
-            $aideIdTest = $a['aide_id'];
+        if ($a['nom'] === $nomAideFichier) {
+            $aideId = $a['aide_id'];
             break;
         }
     }
     
-    if (!$aideIdTest) {
-        throw new Exception("Impossible de récupérer l'ID de l'aide créée.");
+    if (!$aideId) throw new Exception("Impossible de retrouver l'ID de l'aide créée.");
+    OK();
+
+
+    // --- Test d'AJOUT de lien fichier (ajouterFichier) ---
+    print("Test d'enregistrement d'un fichier en base : ");
+    
+    $nomOrigine = "facture_edf.pdf";
+    $nomStocke = $familleIdTest . "/unique_" . uniqid() . ".pdf"; 
+    
+    if (!$dao->ajouterFichier($aideId, $nomOrigine, $nomStocke)) {
+        throw new Exception("La méthode ajouterFichier() a échoué.");
     }
     OK();
 
 
-    // --- Test d'AJOUT (ajouterFichier) ---
-    print("Test d'ajout d'un fichier (ajouterFichier) : ");
+    // --- Test de LISTE des fichiers (getFichiers) ---
+    print("Test de récupération de la liste des fichiers : ");
     
-    $nomFichier = "test_upload_" . uniqid() . ".txt";
-    $contenuOriginal = "Ceci est un contenu de test pour vérifier le DAO.";
-    $contenuBase64 = base64_encode($contenuOriginal);
-
-    if (!$fichierDao->ajouterFichier($familleIdTest, $userIdTest, $aideIdTest, $nomFichier, $contenuBase64)) {
-        throw new Exception("La méthode ajouterFichier() a retourné false.");
-    }
-    OK();
-
-
-    // --- Test de LISTE (getFichiersByAide) ---
-    print("Test de récupération de la liste (getFichiersByAide) : ");
+    $fichiers = $dao->getFichiers($aideId);
     
-    $listeFichiers = $fichierDao->getFichiersByAide($familleIdTest, $aideIdTest);
-    
-    if (empty($listeFichiers)) {
-        throw new Exception("La liste des fichiers est vide après ajout.");
+    if (empty($fichiers)) {
+        throw new Exception("La liste des fichiers est vide.");
     }
 
-    $found = false;
-    $fichierIdRecupere = 0;
-
-    foreach ($listeFichiers as $f) {
-        if ($f['nom'] === $nomFichier) {
-            $found = true;
-            $fichierIdRecupere = $f['fichier_id'];
+    $fichierTrouve = null;
+    foreach ($fichiers as $f) {
+        if ($f['nom_origine'] === $nomOrigine && $f['nom_stocke'] === $nomStocke) {
+            $fichierTrouve = $f;
             break;
         }
     }
 
-    if (!$found) {
-        throw new Exception("Le fichier ajouté ($nomFichier) est introuvable dans la liste.");
+    if (!$fichierTrouve) {
+        throw new Exception("Le fichier ajouté n'est pas présent dans la liste récupérée.");
     }
     OK();
 
 
-    // --- Test de RECUPERATION CONTENU (getFichierById) ---
-    print("Test de lecture du contenu (getFichierById) : ");
-
-    $fichierComplet = $fichierDao->getFichierById($fichierIdRecupere);
-
-    if (!$fichierComplet) {
-        throw new Exception("Impossible de récupérer le fichier par son ID ($fichierIdRecupere).");
-    }
-
-    $contenuDecode = base64_decode($fichierComplet['contenu']);
+    // --- Test de RÉCUPÉRATION par ID (getFichierById) ---
+    print("Test de récupération d'un fichier par son ID : ");
     
-    if ($contenuDecode !== $contenuOriginal) {
-        throw new Exception("Le contenu récupéré ne correspond pas à l'original.\nAttendu: '$contenuOriginal'\nReçu: '$contenuDecode'");
+    $idRecup = $fichierTrouve['fichier_id'];
+    $fichierUniq = $dao->getFichierById($idRecup);
+
+    if (!$fichierUniq) {
+        throw new Exception("Impossible de récupérer le fichier avec l'ID $idRecup.");
+    }
+
+    if ($fichierUniq['nom_stocke'] !== $nomStocke) {
+        throw new Exception("Le chemin stocké ne correspond pas.");
     }
     OK();
 
-    print("\n--- Fin des tests FichierDAO ---\n");
+    print("\n--- Fin des tests Fichiers ---\n");
 
 } catch (Exception $e) {
-    if (function_exists('FAILED')) {
-        FAILED();
-    }
-    
-    if (function_exists('printCol')) {
-        printCol("\nErreur sur FichierDAO : " . $e->getMessage() . "\n");
-    } else {
-        echo "\nErreur : " . $e->getMessage() . "\n";
-    }
+    if (function_exists('FAILED')) FAILED();
+    echo "\nErreur : " . $e->getMessage() . "\n";
 }
-
-
-// il faut d'abord lancer le test pour tester en local avec 
-// 
-// 
-//  docker compose -f docker-compose.dev.yml exec app php test/FichierDao.test.php
-// 
-/* 
-SELECT 
-    a.nom AS aide,
-    sa.statut,
-    f.nom AS fichier_recu,
-    f.date_creation
-FROM suivi_aide sa
-JOIN aide a ON sa.aide_id = a.aide_id
--- LEFT JOIN pour garder l'aide même s'il n'y a pas de fichier
-LEFT JOIN documents_aides da ON a.aide_id = da.aide_id AND da.famille_id = sa.famille_id
-LEFT JOIN fichier f ON da.fichier_id = f.fichier_id
-WHERE sa.famille_id = 1;
-
-
-
-
-SELECT 
-    sa.famille_id,
-    a.nom AS nom_aide, 
-    sa.statut, 
-    sa.fichier_ajoute,
-    a.description
-FROM suivi_aide sa
-JOIN aide a ON sa.aide_id = a.aide_id
-WHERE sa.famille_id = 1;
- */
 ?>
-

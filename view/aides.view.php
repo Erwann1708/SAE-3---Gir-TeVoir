@@ -138,20 +138,31 @@
                         </form>
                     </div>
 
-                    <div class="rappel-box">
+                    <div id="rappel-active" class="rappel-box" style="display:none;">
                         <span class="rappel-title"><i class="fas fa-sync-alt"></i> Configurer le renouvellement automatique</span>
                         <form action="../controler/aides.ctrl.php" method="POST">
                             <input type="hidden" name="action" value="create_rappel">
                             <input type="hidden" name="aide_id" id="form-rappel-id">
+                            
                             <div style="display:flex; flex-direction:column; gap:10px;">
                                 <select name="frequence" class="input-goat" style="width:100%;" required>
                                     <option value="mensuel">Mensuel (Alerte 7 jours avant)</option>
                                     <option value="annuel">Annuel (Alerte 1 mois avant)</option>
                                 </select>
+                                
+                                <label style="font-size:0.9rem; color:#555; margin-bottom:-5px;">Date d'acceptation / de début :</label>
                                 <input type="date" name="date_acceptation" class="input-goat" style="width:100%; box-sizing:border-box;" required>
                             </div>
+                            
                             <button type="submit" class="btn-create-rappel" style="width:100%; margin-top:15px;">Activer le suivi</button>
                         </form>
+                    </div>
+
+                    <div id="rappel-locked" class="rappel-box" style="display:none; opacity: 0.6; background: #eee; border-color: #ddd;">
+                        <p style="margin: 0; color: #7f8c8d; font-style: italic; display: flex; align-items: center; gap: 10px;">
+                            <i class="fas fa-lock"></i> 
+                            Validez l'aide (Statut "Terminé") pour configurer le renouvellement.
+                        </p>
                     </div>
 
                     <form action="../controler/aides.ctrl.php" method="POST" onsubmit="return confirm('Confirmer la suppression ?');" style="margin-top:10px;">
@@ -189,10 +200,11 @@
                 fichiers.forEach(f => {
                     const div = document.createElement('div');
                     div.style.cssText = 'display:flex; justify-content:space-between; align-items:center; background:white; padding:10px; margin-bottom:8px; border-radius:8px; border:1px solid #eee;';
+                    // ICI LA MODIFICATION : f.nom_origine
                     div.innerHTML = `
                         <div style="display:flex; align-items:center; gap:10px;">
                             <i class="fas fa-file-pdf" style="color:#e74c3c; font-size:1.2rem;"></i>
-                            <span style="font-weight:bold; color:#555;">${f.nom}</span>
+                            <span style="font-weight:bold; color:#555;">${f.nom_origine}</span>
                             <span style="font-size:0.8rem; color:#999;">(${f.date_creation})</span>
                         </div>
                         <a href="../controler/aides.ctrl.php?action=download_file&id=${f.fichier_id}" class="btn-create-rappel" style="padding:5px 10px; font-size:0.8rem; text-decoration:none;">
@@ -230,6 +242,20 @@
                 }
             }
 
+            // --- LOGIQUE DE BLOCAGE ---
+            const cleanStatut = statutDB ? statutDB.trim().toUpperCase() : '';
+            const boxActive = document.getElementById('rappel-active');
+            const boxLocked = document.getElementById('rappel-locked');
+
+            if (cleanStatut === 'TERMINE') {
+                boxActive.style.display = 'block';
+                boxLocked.style.display = 'none';
+            } else {
+                boxActive.style.display = 'none';
+                boxLocked.style.display = 'block';
+            }
+
+            // Mise à jour des IDs cachés
             document.getElementById('form-statut-id').value = id;
             document.getElementById('form-rappel-id').value = id;
             document.getElementById('form-delete-id').value = id;

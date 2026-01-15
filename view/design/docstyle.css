@@ -1,72 +1,252 @@
+/* =========================================
+   1. STRUCTURE GLOBALE & STICKY FOOTER
+   ========================================= */
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
 body {
-    background-color: #f0f2f5;
-    font-family: 'Segoe UI', sans-serif;
-    padding-top: 70px;
+    background-color: #f4f7f6; 
+    font-family: 'Segoe UI', 'Roboto', Helvetica, Arial, sans-serif;
+    color: #2c3e50;
+    padding-top: 80px;
+    
+    /* MAGIE FLEXBOX POUR LE FOOTER */
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    box-sizing: border-box;
 }
 
-/* Fil d'Ariane */
-.breadcrumb { padding: 10px 20px; font-size: 0.85rem; color: #7f8c8d; }
-.breadcrumb a { color: #6c5ce7; text-decoration: none; font-weight: bold; }
+/* Le conteneur principal prend toute la place disponible */
+.content-area, main {
+    flex: 1; 
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
 
-/* Carte Intro */
+/* =========================================
+   2. ÉLÉMENTS DE NAVIGATION
+   ========================================= */
+
+/* Fil d'Ariane (Breadcrumb) style "Pilule" */
+.breadcrumb { 
+    background: white; 
+    display: inline-block; 
+    padding: 10px 20px; 
+    border-radius: 50px; 
+    font-size: 0.9rem; 
+    color: #7f8c8d;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+    margin-bottom: 10px;
+    align-self: flex-start; 
+}
+
+.breadcrumb a { 
+    color: #6c5ce7; 
+    text-decoration: none; 
+    font-weight: 700; 
+}
+
+.breadcrumb a:hover { text-decoration: underline; }
+
+/* =========================================
+   3. CARTE D'INTRODUCTION (Style "Vos Aides")
+   ========================================= */
 .intro-card-doc {
-    background: #ecf0f1;
-    margin: 10px 15px 20px;
-    padding: 15px;
-    border-radius: 12px;
-    border: 1px solid #bdc3c7;
+    background: linear-gradient(135deg, #a29bfe, #6c5ce7);
+    color: white;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(108, 92, 231, 0.25);
+    border: none; 
+    margin-bottom: 20px;
 }
-.intro-flex { display: flex; align-items: center; justify-content: space-between; }
-.intro-icon { width: 60px; }
 
-/* Cartes Documents/Dossiers */
+.intro-flex { 
+    display: flex; 
+    align-items: center; 
+    justify-content: space-between; 
+}
+
+.intro-flex h3 {
+    margin: 0 0 10px 0;
+    font-size: 1.5rem;
+}
+
+.intro-flex p {
+    margin: 0;
+    opacity: 0.9;
+    font-size: 1rem;
+}
+
+.intro-icon { 
+    width: 80px; 
+    filter: drop-shadow(0 4px 6px rgba(0,0,0,0.2)); 
+}
+
+/* =========================================
+   4. LISTE DES DOCUMENTS & DOSSIERS
+   ========================================= */
+
+/* Carte Document unifiée */
 .doc-card {
     background: white;
-    margin: 10px 15px;
-    padding: 15px;
-    border-radius: 10px;
+    padding: 20px 25px;
+    border-radius: 16px;
+    margin-bottom: 15px; 
     display: flex;
     justify-content: space-between;
     align-items: center;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    border-left: 5px solid #bdc3c7; 
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.file-item { align-items: flex-start; }
-.file-info { display: flex; flex-direction: column; }
-.file-info small { color: #7f8c8d; font-size: 0.75rem; }
+.doc-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+}
 
-.doc-label { font-weight: bold; font-size: 1.1rem; }
+/* Style spécifique pour les Dossiers (Bordure Violette) */
+.doc-card.folder {
+    border-left-color: #6c5ce7;
+}
 
-/* Boutons */
-.doc-btns { display: flex; gap: 8px; }
-.doc-btns.vertical { flex-direction: column; width: 120px; }
+/* Style spécifique pour les Fichiers (Bordure Bleue ou Rouge selon type) */
+.doc-card.file {
+    border-left-color: #3498db;
+}
+
+/* Infos du fichier (Icône + Texte) */
+.file-item { 
+    display: flex; 
+    align-items: center; 
+    gap: 15px; 
+}
+
+.file-icon {
+    font-size: 1.8rem;
+    color: #6c5ce7;
+    background: #f0f3ff;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+}
+
+.file-info { 
+    display: flex; 
+    flex-direction: column; 
+}
+
+.doc-label { 
+    font-weight: 700; 
+    font-size: 1.1rem; 
+    color: #2c3e50; 
+}
+
+.file-info small { 
+    color: #95a5a6; 
+    font-size: 0.85rem; 
+    margin-top: 2px;
+}
+
+/* =========================================
+   5. BOUTONS D'ACTION
+   ========================================= */
+.doc-btns { 
+    display: flex; 
+    gap: 10px; 
+    align-items: center;
+}
+
+.doc-btns.vertical {
+    flex-direction: column; 
+    gap: 5px;
+}
 
 .btn-doc {
     border: none;
-    padding: 8px 12px;
-    border-radius: 15px;
+    padding: 10px 20px;
+    border-radius: 50px; 
     color: white;
-    font-weight: bold;
+    font-weight: 600;
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 5px;
+    gap: 8px;
     font-size: 0.9rem;
+    transition: filter 0.2s, transform 0.2s;
+    text-decoration: none;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
 }
 
-.btn-doc.purple { background: #6c5ce7; }
-.btn-doc.red { background: #e74c3c; }
-.btn-doc.small { padding: 5px 10px; font-size: 0.8rem; }
+.btn-doc:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.1);
+}
 
-/* Retour et Titre Dossier */
+/* Couleurs des boutons */
+.btn-doc.purple { background: linear-gradient(135deg, #6c5ce7, #a29bfe); }
+.btn-doc.blue   { background: linear-gradient(135deg, #3498db, #74b9ff); } 
+.btn-doc.red    { background: linear-gradient(135deg, #e74c3c, #ff7675); }
+
+.btn-doc.small { 
+    padding: 6px 12px; 
+    font-size: 0.8rem; 
+    border-radius: 8px;
+}
+
+/* Bouton Retour (Détail Dossier) */
 .btn-retour-doc {
+    background: white;
+    color: #6c5ce7;
+    border: 2px solid #6c5ce7;
+    padding: 10px 20px;
+    border-radius: 50px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s;
+    align-self: flex-start;
+    margin-bottom: 20px;
+}
+
+.btn-retour-doc:hover {
     background: #6c5ce7;
     color: white;
-    border: none;
-    padding: 8px 15px;
-    border-radius: 15px;
-    margin: 10px 15px;
-    cursor: pointer;
 }
-.folder-title { text-align: center; color: #2c3e50; font-size: 1.2rem; margin-bottom: 20px; }
+
+/* Titre du dossier ouvert */
+.folder-title { 
+    text-align: center; 
+    color: #2c3e50; 
+    font-size: 1.5rem; 
+    font-weight: 800;
+    margin-bottom: 25px; 
+    position: relative;
+    padding-bottom: 10px;
+}
+
+.folder-title::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 50px;
+    height: 4px;
+    background: #6c5ce7;
+    border-radius: 2px;
+}
