@@ -124,7 +124,6 @@ body {
     align-items: center;
     padding: 15px 20px;
     border-bottom: 1px solid #f8f9fa;
-    transition: background 0.2s;
 }
 
 .alert-list li:last-child { border-bottom: none; }
@@ -234,7 +233,33 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: background 0.2s;
 }
 
 .btn-send:hover { background: #5b4cc4; }
+
+/******** Message flash pour le feed back *************/
+
+/* Couleurs selon le type */
+.flash.success { background-color: #4caf50; }
+.flash.error { background-color: #f44336; }
+.flash.info { background-color: #505457; }
+
+#flash-message {
+    position: fixed;
+    top: 90px;
+    left: 50%;
+    transform: translateX(-50%) translateY(0);
+    padding: 15px 30px;
+    border-radius: 6px;
+    color: #fff;
+    font-weight: 600;
+    z-index: 99999;
+    opacity: 1;
+    transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+/* disparition */
+#flash-message.fade-out {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-20px);
+}

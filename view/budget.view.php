@@ -30,7 +30,10 @@
     <?php endif; ?>
 
     <?php 
-      if(file_exists(__DIR__ . '/menu.view.php')) include_once(__DIR__ . '/menu.view.php'); 
+      if(file_exists(__DIR__ . '/menu.view.php')){
+        $pageTitle = "GIR & te voir"; 
+        include_once(__DIR__ . '/menu.view.php'); 
+      }  
       
       $nomsAffiches = [
           'COURSES' => 'Courses', 'LOYER' => 'Loyer', 'MEDICAMENTS' => 'Santé', 

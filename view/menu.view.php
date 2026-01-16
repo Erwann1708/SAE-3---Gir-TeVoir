@@ -176,6 +176,7 @@
         background-color: rgba(255, 255, 255, 0.25);
         font-weight: bold;
     }
+
 }
 
 body { padding-top: 60px; }
@@ -195,27 +196,43 @@ body { padding-top: 60px; }
     <span></span><span></span><span></span>
   </div>
 
+    
+
   <nav id="sideMenu" class="side-nav">
     <div class="side-nav-content">
       <?php $current = basename($_SERVER['PHP_SELF']); ?>
-      <a href="../controler/home.ctrl.php" class="nav-item <?= ($current == 'home.view.php') ? 'active' : '' ?>">
-          <span class="nav-icon">🏠</span> <span>Accueil</span>
-      </a>
-      <a href="../controler/simulator.ctrl.php" class="nav-item <?= ($current == 'simulator.view.php') ? 'active' : '' ?>">
-          <span class="nav-icon">❓</span> <span>Simulateur</span>
-      </a>
-      <a href="../controler/budget.ctrl.php" class="nav-item <?= ($current == 'budget.view.php') ? 'active' : '' ?>">
-          <span class="nav-icon">💳</span> <span>Budget</span>
-      </a>
-      <a href="../controler/aides.ctrl.php" class="nav-item <?= ($current == 'aides.view.php') ? 'active' : '' ?>">
-          <span class="nav-icon">📋</span> <span>Aides financières</span>
-      </a>
-      <a href="../controler/document.ctrl.php" class="nav-item <?= ($current == 'document.view.php') ? 'active' : '' ?>">
-          <span class="nav-icon">📁</span> <span>Documents</span>
-      </a>
-      <a href="../controler/account.ctrl.php" class="nav-item <?= ($current == 'account.view.php') ? 'active' : '' ?>">
-          <span class="nav-icon">👤</span> <span>Mon compte</span>
-      </a>
+     <?php $current = basename($_SERVER['PHP_SELF']); ?>
+
+<a href="../controler/home.ctrl.php"
+   class="nav-item <?= ($current === 'home.ctrl.php') ? 'active' : '' ?>">
+   <span class="nav-icon">🏠</span> <span>Accueil</span>
+</a>
+
+<a href="../controler/simulator.ctrl.php"
+   class="nav-item <?= ($current === 'simulator.ctrl.php') ? 'active' : '' ?>">
+   <span class="nav-icon">❓</span> <span>Simulateur</span>
+</a>
+
+<a href="../controler/budget.ctrl.php"
+   class="nav-item <?= ($current === 'budget.ctrl.php') ? 'active' : '' ?>">
+   <span class="nav-icon">💳</span> <span>Budget</span>
+</a>
+
+<a href="../controler/aides.ctrl.php"
+   class="nav-item <?= ($current === 'aides.ctrl.php') ? 'active' : '' ?>">
+   <span class="nav-icon">📋</span> <span>Aides financières</span>
+</a>
+
+<a href="../controler/document.ctrl.php"
+   class="nav-item <?= ($current === 'document.ctrl.php') ? 'active' : '' ?>">
+   <span class="nav-icon">📁</span> <span>Documents</span>
+</a>
+
+<a href="../controler/account.ctrl.php"
+   class="nav-item <?= ($current === 'account.ctrl.php') ? 'active' : '' ?>">
+   <span class="nav-icon">👤</span> <span>Mon compte</span>
+</a>
+
     </div>
   </nav>
 </header>

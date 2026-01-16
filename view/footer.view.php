@@ -2,6 +2,7 @@
     <div class="footer-content">
         <p>&copy; <?php echo date('Y'); ?> GIR & te voir. Tous droits réservés.</p>
         <ul class="footer-links">
+            <li><a target="blank" href="../controler/contact.ctrl.php">Contacter le support</a></li>
             <li><a href="../controler/legal.ctrl.php?page=mentions" target="_blank">Mentions Légales</a></li>
             <li><a href="../controler/legal.ctrl.php?page=cgu" target="_blank">CGU</a></li>
             <li><a href="../controler/legal.ctrl.php?page=confidentialite" target="_blank">Politique de Confidentialité</a></li>
@@ -173,7 +174,6 @@
         justify-content: space-between;
         align-items: center;
         cursor: pointer;
-        transition: background 0.2s;
     }
     .cookie-header:hover { background: #ecf0f1; }
     

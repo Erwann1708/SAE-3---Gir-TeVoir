@@ -7,6 +7,10 @@
   <link rel="stylesheet" href="/view/design/verifymailstyle.css">
   <link rel="icon" type="image/png" href="../view/img/logo_app.png">
 </head>
+<?php 
+    $pageTitle = "GIR & te voir"; 
+    include_once(__DIR__ . '/menuSimple.view.php'); 
+    ?>
 <body>
 
   <div class="container">

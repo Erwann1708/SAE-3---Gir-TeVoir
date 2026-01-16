@@ -20,4 +20,3 @@ $view->assign('mesAlertes', $mesAlertes);
 $view->assign('prenom', $_SESSION['prenom']);
 
 $view->display('home.view.php');
-?>
