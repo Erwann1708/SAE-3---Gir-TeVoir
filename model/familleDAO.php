@@ -125,18 +125,6 @@ class FamilleDAO {
         WHERE f.famille_id = :id
         ";
 
-        /*try {
-            $stmt = $this->dal->prepare($sql);
-            $familleTrouve = $stmt->execute([
-                'id' => $id
-            ]);
-            return new Famille($familleTrouve);
-            
-        } catch (PDOException $e) {
-            error_log("Erreur pas de famille correspondant à l'id : " . $e->getMessage());
-            return null;
-        }
-*/
         try {
         $stmt = $this->dal->prepare($sql);
         $stmt->execute([
@@ -174,11 +162,5 @@ class FamilleDAO {
         return null;
     }
     }
-
-
-
-    /*
-    findById
-    */
 }
 
