@@ -1,123 +1,54 @@
 <?php
+ini_set('display_errors', 1);
+ini_set('display_startup_errors', 1);
+error_reporting(E_ALL);
+
 session_start();
+
+// --- INCLUSIONS UNIQUES ET PROPRES ---
 require_once(__DIR__ . '/../framework/view.class.php');
-require_once(__DIR__ . '/../model/AideDAO.php');
+require_once(__DIR__ . '/../model/AideDAO.php');     
+require_once(__DIR__ . '/../model/BudgetDAO.php');
+require_once(__DIR__ . '/../model/DepenseDAO.php');
+require_once(__DIR__ . '/../model/Depense.class.php');
 
-include_once(__DIR__."/../framework/view.class.php");
-include_once(__DIR__."/../model/aideDAO.php");
-include_once(__DIR__."/../model/SuiviAideDAO.php");
-include_once(__DIR__."/../model/FichierDAO.php");
-
-// Simulé
-$familleId = 1; 
-$userId = 1; 
-
-$dao = new AideDAO();
-$suiviDao = new SuiviAideDAO();
-$fichierDao = new FichierDAO();
-
-//---Vérification du feedback---
-//if(isset($_SESSION['feedback'])){ var_dump($_SESSION['feedback']); }
-
-// --- ACTIONS ---
-if ($_SERVER['REQUEST_METHOD'] === 'POST' || isset($_GET['action'])) {
-    
-    $action = $_POST['action'] ?? $_GET['action'] ?? null;
-    $aideId = $_POST['aide_id'] ?? $_GET['aide_id'] ?? null;
-
-    // Upload
-    if ($action === 'upload_file' && $aideId && isset($_FILES['document'])) {
-        $file = $_FILES['document'];
-        if ($file['error'] === 0) {
-            $nomFichier = $file['name'];
-            $contenu = base64_encode(file_get_contents($file['tmp_name']));
-            $fichierDao->ajouterFichier($familleId, $userId, $aideId, $nomFichier, $contenu);
-        }
-    }
-    
-    // Download
-    elseif ($action === 'download_file' && isset($_GET['id'])) {
-        $fileData = $fichierDao->getFichierById($_GET['id']);
-        if ($fileData) {
-            $nom = $fileData['nom'];
-            $contenuDecode = base64_decode($fileData['contenu']);
-            header('Content-Description: File Transfer');
-            header('Content-Type: application/octet-stream');
-            header('Content-Disposition: attachment; filename="' . basename($nom) . '"');
-            header('Content-Length: ' . strlen($contenuDecode));
-            echo $contenuDecode;
-            exit;
-        }
-    }
-    // Autres actions
-    elseif ($action === 'add_aide' && isset($_POST['nom_aide'])) {
-        $dao->suivreAide($_POST['nom_aide'], $familleId);
-        
-        $_SESSION['feedback'] = ["Aide ajoutée avec succès", "success"];
-
-        if (isset($_POST['is_ajax']) && $_POST['is_ajax'] === '1') { echo "success"; exit; }
-    }
-    elseif ($action === 'delete_aide' && $aideId) {
-        $suiviDao->supprimerSuivi($aideId, $familleId);
-
-        $_SESSION['feedback'] = ['Aide supprimée avec succès', "success"];
-    }
-    elseif ($action === 'update_statut' && $aideId) {
-        $suiviDao->updateStatut($aideId, $familleId, $_POST['statut']);
-    
-        $_SESSION['feedback'] = ["Statut de l'aide mise à jour avec succès", "success"];
-    }
-    elseif ($action === 'create_rappel' && $aideId) {
-        $suiviDao->creerRappel($aideId, $familleId, $_POST['date_acceptation'], $_POST['frequence']);
-        
-        $_SESSION['feedback'] = ["Rappel de l'aide créé avec succès", "success"];
-    }
-    elseif ($action === 'validate_renewal' && $aideId) {
-        $suiviDao->validerRenouvellement($aideId, $familleId);
-        
-        $_SESSION['feedback'] = ['Aide renouvellée avec succès', "success"];
-    }
-    if ($action !== 'download_file') {
-        header("Location: aides.ctrl.php");
-        exit;
-    }
-}
-
-// --- PREPARATION VUE ---
-$rawAides = $dao->getAidesSuivies($familleId);
-$mesAides = [];
-
-foreach($rawAides as $a) {
-    $a['rappel_info'] = $suiviDao->getInfoRappel($a['aide_id'], $familleId);
-    $a['fichiers'] = $fichierDao->getFichiersByAide($familleId, $a['aide_id']);
-    $mesAides[] = $a;
+// ============================================================
+// MODE TEST "EN DUR"
+// ============================================================
+if (!isset($_SESSION['utilisateur_id'])) {
+    $_SESSION['utilisateur_id'] = 1;
+    $_SESSION['famille_id'] = 1; 
+    $_SESSION['prenom'] = "Testeur";
 }
 // ============================================================
 
 $view = new View();
 $aideDao = new AideDAO();
+$budgetDao = new BudgetDAO();
+$depenseDao = new DepenseDAO();
 
 $familleId = $_SESSION['famille_id']; 
+$userId = $_SESSION['utilisateur_id'];
 
 $action = $_POST['action'] ?? $_GET['action'] ?? 'list';
 
 switch ($action) {
 
-    // --- AJOUT VIA SIMULATEUR ---
+    // --- AJOUT D'UNE AIDE ---
     case 'add_aide':
         $nomAide = $_POST['nom_aide'] ?? '';
         if (!empty($nomAide)) {
             $success = $aideDao->suivreAide($nomAide, $familleId);
-            echo $success ? "success" : "error_db"; 
-        } else {
-            echo "error_empty";
-        }
+            if ($success) {
+                $_SESSION['feedback'] = ["Aide ajoutée avec succès", "success"];
+                echo "success"; 
+            } else { echo "error_db"; }
+        } else { echo "error_empty"; }
         exit(); 
 
     // --- UPLOAD FICHIER ---
     case 'upload_file':
         $aideId = $_POST['aide_id'];
-        
         if (isset($_FILES['document']) && $_FILES['document']['error'] === 0) {
             $nomOrigine = $_FILES['document']['name'];
             $tmpName = $_FILES['document']['tmp_name'];
@@ -134,12 +65,13 @@ switch ($action) {
             
             if (move_uploaded_file($tmpName, $targetDir . $uniqueName)) {
                 $aideDao->ajouterFichier($aideId, $nomOrigine, $nomStocke);
+                $_SESSION['feedback'] = ["Document ajouté avec succès", "success"];
             }
         }
         header('Location: aides.ctrl.php');
         exit();
 
-    // --- TÉLÉCHARGEMENT ---
+    // --- TELECHARGEMENT ---
     case 'download_file':
         $fichierId = $_GET['id'];
         $fichier = $aideDao->getFichierById($fichierId);
@@ -157,15 +89,61 @@ switch ($action) {
         }
         die("Fichier introuvable sur le serveur.");
 
-    // --- MISE À JOUR STATUT ---
+    // --- MISE A JOUR SIMPLE STATUT ---
     case 'update_statut':
         $aideId = $_POST['aide_id'];
         $statut = $_POST['statut'];
         $aideDao->updateStatut($aideId, $familleId, $statut);
+        $_SESSION['feedback'] = ["Statut mis à jour", "success"];
         header('Location: aides.ctrl.php');
         exit();
 
-    // --- CRÉATION RAPPEL (Renouvellement) ---
+    // --- VALIDATION REÇU + BUDGET + RAPPEL ---
+    case 'confirm_receipt':
+        $aideId = $_POST['aide_id'];
+        $nomAide = $_POST['nom_aide_hidden'] ?? 'Aide';
+        $dateAcceptation = $_POST['date_acceptation'];
+
+        // 1. Statut RECU
+        $aideDao->updateStatut($aideId, $familleId, 'RECU');
+        $msg = "Félicitations ! Statut passé à Reçu.";
+
+        // 2. Budget
+        if (isset($_POST['add_budget']) && $_POST['add_budget'] == '1') {
+            $montant = abs((float)$_POST['montant_revenu']);
+            $frequence = $_POST['frequence_revenu'];
+            
+            $leBudget = $budgetDao->getByFamilleId($familleId);
+            if (!$leBudget) {
+                $budgetDao->create($familleId);
+                $leBudget = $budgetDao->getByFamilleId($familleId);
+            }
+
+            // Ajout du revenu (montant négatif dans ta logique Depense)
+            $titre = "Aide : " . $nomAide . " (" . $frequence . ")";
+            $nouvelleDepense = new Depense($titre, -$montant, 'AIDE', -1, $dateAcceptation);
+            $depenseDao->save($leBudget->getId(), $userId, $nouvelleDepense);
+            
+            $msg .= " + Ajouté au budget.";
+        }
+
+        // 3. Rappel
+        if (isset($_POST['add_rappel']) && $_POST['add_rappel'] == '1') {
+            $freqRappel = $_POST['frequence_rappel'];
+            if ($freqRappel === 'mensuel') {
+                $dateRappel = date('Y-m-d', strtotime("$dateAcceptation +1 month -7 days"));
+            } else {
+                $dateRappel = date('Y-m-d', strtotime("$dateAcceptation +1 year -1 month"));
+            }
+            $aideDao->createRappel($aideId, $familleId, $dateRappel);
+            $msg .= " + Rappel activé.";
+        }
+
+        $_SESSION['feedback'] = [$msg, "success"];
+        header('Location: aides.ctrl.php');
+        exit();
+
+    // --- RAPPEL MANUEL ---
     case 'create_rappel':
         $aideId = $_POST['aide_id'];
         $frequence = $_POST['frequence'];
@@ -178,6 +156,7 @@ switch ($action) {
                 $dateRappel = date('Y-m-d', strtotime("$dateDebut +1 year -1 month"));
             }
             $aideDao->createRappel($aideId, $familleId, $dateRappel);
+            $_SESSION['feedback'] = ["Rappel activé avec succès", "success"];
         }
         header('Location: aides.ctrl.php');
         exit();
@@ -186,17 +165,19 @@ switch ($action) {
     case 'validate_renewal':
         $aideId = $_POST['aide_id'];
         $aideDao->deleteRappel($aideId, $familleId);
+        $_SESSION['feedback'] = ["Renouvellement validé", "success"];
         header('Location: aides.ctrl.php');
         exit();
 
-    // --- SUPPRESSION  ---
+    // --- SUPPRESSION ---
     case 'delete_aide':
         $aideId = $_POST['aide_id'];
         $aideDao->deleteAide($aideId, $familleId);
+        $_SESSION['feedback'] = ["Aide supprimée", "success"];
         header('Location: aides.ctrl.php');
         exit();
 
-    // --- LISTE PAR DÉFAUT ---
+    // --- LISTE ---
     default:
         $mesAides = $aideDao->getAidesSuivies($familleId);
         
@@ -209,3 +190,4 @@ switch ($action) {
         $view->display('aides.view.php');
         break;
 }
+?>

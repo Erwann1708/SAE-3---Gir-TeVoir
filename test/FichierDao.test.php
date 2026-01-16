@@ -1,15 +1,13 @@
 <?php
-// test/FichierDao.test.php
-
 require_once(__DIR__ . '/../framework/DAL.php');
 require_once(__DIR__ . '/../model/AideDAO.php'); 
 require_once(__DIR__ . '/helper.php');
 
 try {
-    print("=== TEST FICHIERS (Via AideDAO) ===\n");
+    print("=== TEST FICHIERS (Via AideDAO sur table fichierAide) ===\n");
 
     $dal = DAL::get();
-    $dao = new AideDAO(); // On utilise AideDAO
+    $dao = new AideDAO(); 
 
     // --- Initialisation & Pré-requis ---
     print("Initialisation (Création d'une aide support) : ");
@@ -37,7 +35,7 @@ try {
     OK();
 
 
-    // --- Test d'AJOUT de lien fichier (ajouterFichier) ---
+    // ---  Test d'AJOUT de lien fichier (ajouterFichier) ---
     print("Test d'enregistrement d'un fichier en base : ");
     
     $nomOrigine = "facture_edf.pdf";
@@ -60,6 +58,7 @@ try {
 
     $fichierTrouve = null;
     foreach ($fichiers as $f) {
+        // On vérifie que notre fichier est bien dedans
         if ($f['nom_origine'] === $nomOrigine && $f['nom_stocke'] === $nomStocke) {
             $fichierTrouve = $f;
             break;
@@ -72,7 +71,7 @@ try {
     OK();
 
 
-    // --- Test de RÉCUPÉRATION par ID (getFichierById) ---
+    // ---  Test de RÉCUPÉRATION par ID (getFichierById) ---
     print("Test de récupération d'un fichier par son ID : ");
     
     $idRecup = $fichierTrouve['fichier_id'];
