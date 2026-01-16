@@ -1,6 +1,6 @@
 <?php
 require_once(__DIR__ . '/../framework/DAL.php');
-require_once(__DIR__ . '/Famille.class.php');
+require_once(__DIR__ . '/famille.class.php');
 require_once(__DIR__ . '/Utilisateur.class.php');
 require_once(__DIR__ . '/Role.enum.php');
 

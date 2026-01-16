@@ -37,7 +37,22 @@
 
       <button class="btn-primary" type="submit" name="submit">Se connecter</button>
 
-      <p class="footer-text">Pas de compte ?<a href="/controler/choixInscription.ctrl.php"><strong> S'inscrire</strong></a></p>
+      <div class="footer-links" style="text-align: center; margin-top: 20px;">
+          
+          <p class="footer-text" style="margin-bottom: 10px;">
+              Pas de compte ? 
+              <a href="/controler/choixInscription.ctrl.php"><strong>S'inscrire</strong></a>
+          </p>
+
+          <p class="footer-text" style="font-size: 0.9em; border-top: 1px solid #eee; padding-top: 10px;">
+              Vous avez un code d'invitation ?<br>
+              <a href="/controler/joinaccount.ctrl.php" style="color: #6c5ce7; font-weight: bold; text-decoration: none;">
+                  🎁 Rejoindre une famille
+              </a>
+          </p>
+      
+      </div>
+
     </form>
   </div>
   <?php include_once(__DIR__ . '/footer.view.php'); ?>

@@ -1,12 +1,12 @@
-/* --- 1. UTILISATEURS & FAMILLES --- */
-
-CREATE TABLE utilisateur (
-    utilisateur_id SERIAL UNIQUE NOT NULL PRIMARY KEY,
-    mdp VARCHAR(100),
-    nom VARCHAR(50),
-    prenom VARCHAR(50),
-    email VARCHAR(255) NOT NULL UNIQUE,
-    datenaissance DATE
+create table utilisateur(
+utilisateur_id SERIAL UNIQUE NOT NULL primary key,
+mdp VARCHAR(100),
+nom varchar(50),
+prenom varchar(50),
+email VARCHAR(255) NOT NULL UNIQUE,
+datenaissance date,
+code_verification VARCHAR(6),
+est_actif BOOLEAN DEFAULT FALSE
 );
 
 CREATE TABLE famille (
@@ -24,6 +24,7 @@ CREATE TABLE membre_famille (
     FOREIGN KEY (utilisateur_id) REFERENCES utilisateur(utilisateur_id),
     FOREIGN KEY (famille_id) REFERENCES famille(famille_id)
 );
+
 
 CREATE TABLE cookie (
     utilisateur_id INTEGER PRIMARY KEY REFERENCES utilisateur(utilisateur_id) ON DELETE CASCADE,
@@ -117,11 +118,21 @@ CREATE TABLE dossier_fichier (
     PRIMARY KEY (dossier_id, fichier_id)
 );
 
+create table fichier(
+    fichier_id SERIAL PRIMARY KEY,
+    famille_id INTEGER NOT NULL REFERENCES famille(famille_id), 
+    utilisateur_id INTEGER NOT NULL REFERENCES utilisateur(utilisateur_id),
+    nom VARCHAR(100),
+    date_creation DATE,
+    contenu TEXT
+);
+
+
 
 /* ---  DONNÉES DE TEST (INDISPENSABLE POUR ÉVITER LES ERREURS) --- */
-
-INSERT INTO utilisateur (utilisateur_id, nom, prenom, email, mdp, datenaissance) 
-VALUES (1, 'Testeur', 'Principal', 'test@app.fr', 'secret', '2000-01-01');
+/*
+INSERT INTO utilisateur (nom, prenom, email, mdp, datenaissance) 
+VALUES ('Testeur', 'Principal', 'test@app.fr', 'secret', '2000-01-01');
 
 INSERT INTO famille (famille_id, nom, code_invitation) 
 VALUES (1, 'Famille Test', 1234);
@@ -130,4 +141,14 @@ INSERT INTO membre_famille (utilisateur_id, famille_id, role)
 VALUES (1, 1, 'AIDANT');
 
 INSERT INTO budget (budget_id, famille_id, montant) 
-VALUES (1, 1, 0);
+VALUES (1, 1, 0);*/
+
+CREATE TABLE invitation (
+    invitation_id SERIAL PRIMARY KEY,
+    email VARCHAR(255) NOT NULL,
+    famille_id INTEGER NOT NULL REFERENCES famille(famille_id) ON DELETE CASCADE,
+    role_prevu VARCHAR(50) NOT NULL CHECK (role_prevu IN ('ADMIN', 'AIDE', 'AIDANT', 'AUTRE')),
+    code VARCHAR(10) NOT NULL UNIQUE, -- Le code unique généré (ex: INV-4521)
+    date_creation TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    est_utilise BOOLEAN DEFAULT FALSE
+);

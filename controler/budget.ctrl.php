@@ -5,22 +5,53 @@ ini_set('display_startup_errors', 1);
 error_reporting(E_ALL);
 session_start();
 
-include_once(__DIR__."/../framework/view.class.php");
+require_once(__DIR__."/../framework/view.class.php");
 require_once(__DIR__."/../model/BudgetDAO.php");
 require_once(__DIR__."/../model/DepenseDAO.php");
 require_once(__DIR__."/../model/Depense.class.php");
 require_once(__DIR__."/../model/Utilisateur.class.php"); 
-require_once(__DIR__."/../model/Famille.class.php");
+
+// CORRECTION 1 : Le nom du fichier est en minuscule dans votre liste de fichiers
+require_once(__DIR__."/../model/famille.class.php"); 
+
 require_once(__DIR__."/../model/Projet.class.php");
-require_once(__DIR__."/../model/ProjetDAO.php");
+require_once(__DIR__."/../model/ProjetDAO.php");   
+
+// CORRECTION 2 : Le fichier s'appelle FDAO.php, pas FamilleDAO.php ni FDO.class.php
+require_once(__DIR__."/../model/FDAO.php");
+
 
 $view = new View();
 $budgetDao = new BudgetDAO();
 $depenseDao = new DepenseDAO();
 $projetDao = new ProjetDAO();
+$familleDao = new FamilleDAO();
 
-$familleId = 1; 
-$userId = 1; 
+// ========================================================================
+// 0. VÉRIFICATION DE LA CONNEXION ET RÉCUPÉRATION DU CONTEXTE
+// ========================================================================
+
+// 1. Est-ce que l'utilisateur est connecté ?
+if (!isset($_SESSION['user_id'])) {
+    // Si non, retour à la case départ
+    header("Location: login.ctrl.php");
+    exit();
+}
+
+$userId = $_SESSION['user_id'];
+
+// 2. Quelle est sa famille ? (Grâce à la nouvelle fonction DAO)
+$maFamille = $familleDao->getByUserId($userId);
+
+// 3. Si l'utilisateur n'a pas de famille dans la table 'membre_famille'
+if ($maFamille === null) {
+    // On le redirige vers la page pour créer ou rejoindre une famille
+    header("Location: choixFamille.ctrl.php");
+    exit();
+}
+
+// 4. On a trouvé la famille, on récupère son ID pour la suite du script
+$familleId = $maFamille->getId();
 
 // ========================================================================
 // 1. TRAITEMENT DES FORMULAIRES (POST)
@@ -37,13 +68,13 @@ if (isset($_POST['action']) && $_POST['action'] === 'ajouter_depense') {
     
     $budgetTemp = $budgetDao->getByFamilleId($familleId);
     if ($budgetTemp) {
-        // CORRECTION : On passe la date en 5ème argument (-1 est l'ID temporaire)
+        
         $nouvelleDepense = new Depense($titre, $montant, $categorie, -1, $date);
         $depenseDao->save($budgetTemp->getId(), $userId, $nouvelleDepense);
 
         $_SESSION['feedback'] = ["Dépense ajoutée avec succès", "success"];
     }
-    // Astuce : On recharge la page à la date de l'opération pour la voir
+    //On recharge la page à la date de l'opération pour la voir
     header("Location: budget.ctrl.php?date=" . $date);
     exit();
 }
@@ -54,7 +85,6 @@ if (isset($_POST['action']) && $_POST['action'] === 'ajouter_revenu') {
     $montant = abs((float)$_POST['montant']); 
     $categorie = $_POST['categorie']; 
     
-    // CORRECTION : Récupération de la date
     $date = $_POST['date']; 
     
     $budgetTemp = $budgetDao->getByFamilleId($familleId);

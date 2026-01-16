@@ -12,13 +12,26 @@ require_once(__DIR__ . '/../model/BudgetDAO.php');
 require_once(__DIR__ . '/../model/DepenseDAO.php');
 require_once(__DIR__ . '/../model/Depense.class.php');
 
-// ============================================================
-// MODE TEST "EN DUR"
-// ============================================================
-if (!isset($_SESSION['utilisateur_id'])) {
-    $_SESSION['utilisateur_id'] = 1;
-    $_SESSION['famille_id'] = 1; 
-    $_SESSION['prenom'] = "Testeur";
+$familleId = 1; 
+$dao = new AideDAO(); 
+
+// --- TRAITEMENT DU FORMULAIRE ---
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['action'] === 'add_aide') {
+    $nomAide = $_POST['nom_aide'] ?? null;
+    
+    if ($nomAide) {
+        $dao->suivreAide($nomAide, $familleId);
+    }
+    
+    // Si c'est le bouton Radio, on répond juste "success" et on s'arrête
+    if (isset($_POST['is_ajax']) && $_POST['is_ajax'] === '1') {
+        echo "success";
+        exit;
+    }
+    
+    // Sécurité : si jamais le JS plante, ça redirige quand même
+    header("Location: aides.ctrl.php");
+    exit;
 }
 // ============================================================
 
