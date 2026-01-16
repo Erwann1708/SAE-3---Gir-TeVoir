@@ -1,4 +1,9 @@
 <?php
+require_once(__DIR__ . '/../framework/DAL.php');
+require_once(__DIR__ . '/Famille.class.php');
+require_once(__DIR__ . '/Utilisateur.class.php');
+require_once(__DIR__ . '/Role.enum.php');
+
 class FamilleDAO {
 
     private DAL $dal;
@@ -8,172 +13,145 @@ class FamilleDAO {
         $this->dal = DAL::get();
     }
 
-    //INSERT
-   public function save(Famille $famille): bool 
-    {  
-    // 1. Correction de la requête : ajout de la colonne code_invitation
-    // On utilise RETURNING pour récupérer l'ID immédiatement avec PostgreSQL
-    $sql = "INSERT INTO famille (nom, code_invitation) 
-            VALUES (:nom, :code) 
-            RETURNING famille_id";
-    
-    try {
-        $dal = DAL::get();
-        $stmt = $dal->prepare($sql);
+   public function save(Famille $famille): bool {  
+        $sql = "INSERT INTO famille (nom, code_invitation) 
+                VALUES (:nom, :code) 
+                RETURNING famille_id";
         
-        // 2. Exécution avec les deux paramètres nécessaires
-        $success = $stmt->execute([
-            'nom'  => $famille->getNom(),
-            'code' => $famille->getCodeInvitation() // Récupère le code généré par l'objet Famille
-        ]);
+        try {
+            $stmt = $this->dal->prepare($sql);
+            $success = $stmt->execute([
+                'nom'  => $famille->getNom(),
+                'code' => $famille->getCodeInvitation() 
+            ]);
 
-        if ($success) {
-            // 3. Récupération de l'ID via le fetch du RETURNING
-            $row = $stmt->fetch();
-            if ($row) {
-                $newId = (int)$row['famille_id'];
-                $famille->setId($newId);
-                return true;
+            if ($success) {
+                $row = $stmt->fetch();
+                if ($row) {
+                    $newId = (int)$row['famille_id'];
+                    $famille->setId($newId);
+                    return true;
+                }
             }
-        }
-        return false;
+            return false;
 
-    } catch (PDOException $e) {
-        error_log("Erreur FamilleDAO::save : " . $e->getMessage());
-        return false;
-    }
+        } catch (PDOException $e) {
+            error_log("Erreur FamilleDAO::save : " . $e->getMessage());
+            return false;
+        }
     }
     
-    //DELETE
     public function delete(int $familleId): bool {
         $sql = "DELETE FROM famille WHERE famille_id = :id";
-        
         try {
             $stmt = $this->dal->prepare($sql);
             return $stmt->execute(['id' => $familleId]);
         } catch (PDOException $e) {
-            error_log("Erreur lors de la suppression de la famille : " . $e->getMessage());
             return false;
         }
     }
 
-    //UPDATE SET
     public function update(Famille $famille): bool {
-        $sql = "UPDATE famille
-                SET nom = :nom 
-                WHERE famille_id = :id";
-        
+        $sql = "UPDATE famille SET nom = :nom WHERE famille_id = :id";
         try {
             $stmt = $this->dal->prepare($sql);
             return $stmt->execute([
                 'nom' => $famille->getNom(),
                 'id' => $famille->getId()
             ]);
-        
         } catch (PDOException $e) {
-            error_log("Erreur de mise à jour de la famille : " . $e->getMessage());
             return false;
         }
     }
     
-    public function addMember(Utilisateur $user, Role $role, Famille $famille){
-        $sql = "INSERT INTO MEMBRE_FAMILLE (:utilisateur_id, :famille_id, :role) 
-        VALUES (utilisateur_id,famille_id,role)";
+    public function addMember(Utilisateur $user, $role, Famille $famille){
+        // Accepte soit un string, soit un Enum Role
+        // Si Role est un enum PHP 8.1+
+        $roleStr = ($role instanceof Role) ? $role->name : $role;
+
+       $sql = "INSERT INTO membre_famille (utilisateur_id, famille_id, role) 
+            VALUES (:utilisateur_id, :famille_id, :role)";
 
         try {
             $stmt = $this->dal->prepare($sql);
             return $stmt->execute([
                 'utilisateur_id' => $user->getId(),
                 'famille_id' => $famille->getId(),
-                'role' => $role
+                'role' => $roleStr
             ]);
-        
         } catch (PDOException $e) {
-            error_log("Erreur d'ajout de membre de la famille : " . $e->getMessage());
             return false;
         }
     }
 
-    public function deleteMember(Utilisateur $user, Role $role, Famille $famille){
-        $sql = "DELETE FROM MEMBRE_FAMILLE
+    public function deleteMember(Utilisateur $user, Famille $famille){
+        $sql = "DELETE FROM membre_famille
                 WHERE utilisateur_id = :utilisateur_id
                 AND famille_id = :famille_id";
-    
         try {
             $stmt = $this->dal->prepare($sql);
             return $stmt->execute([
                 'utilisateur_id' => $user->getId(),
                 'famille_id' => $famille->getId()
             ]);
-            
         } catch (PDOException $e) {
-            error_log("Erreur de suppression d'un membre de la famille : " . $e->getMessage());
             return false;
         }
     }
 
-    public function findFamilleById(int $id):Famille{
-        $sql = "SELECT * FROM Famille where famille_id = :id";
-    
-
+    public function findFamilleById(int $id): ?Famille {
         $sql = "SELECT f.famille_id, f.nom AS famille_nom, u.utilisateur_id, u.nom AS user_nom, u.prenom, u.email, u.mdp
-        FROM famille f JOIN membre_famille mf 
-                           ON mf.famille_id = f.famille_id
-                           AND mf.role = 'ADMIN'
-                       JOIN utilisateur u
-                           ON u.utilisateur_id = mf.utilisateur_id
-        WHERE f.famille_id = :id
-        ";
+        FROM famille f JOIN membre_famille mf ON mf.famille_id = f.famille_id AND mf.role = 'ADMIN'
+        JOIN utilisateur u ON u.utilisateur_id = mf.utilisateur_id
+        WHERE f.famille_id = :id LIMIT 1";
 
-        /*try {
-            $stmt = $this->dal->prepare($sql);
-            $familleTrouve = $stmt->execute([
-                'id' => $id
-            ]);
-            return new Famille($familleTrouve);
-            
-        } catch (PDOException $e) {
-            error_log("Erreur pas de famille correspondant à l'id : " . $e->getMessage());
-            return null;
-        }
-*/
         try {
-        $stmt = $this->dal->prepare($sql);
-        $stmt->execute([
-            'id' => $id
-        ]);
+            $stmt = $this->dal->prepare($sql);
+            $stmt->execute(['id' => $id]);
+            $row = $stmt->fetch(PDO::FETCH_ASSOC);
 
-        $row = $stmt->fetch(PDO::FETCH_ASSOC);
+            if (!$row) return null;
 
-        if (!$row) {
+            $admin = new Utilisateur($row['user_nom'], $row['prenom'], $row['email'], $row['mdp']);
+            // Astuce pour définir l'ID privé si nécessaire, ou utiliser un setter
+            if(method_exists($admin, 'setId')) {
+                 $admin->setId((int)$row['utilisateur_id']);
+            }
+
+            $famille = new Famille($admin, $row['famille_nom']);
+            $famille->setId((int)$row['famille_id']);
+
+            return $famille;
+        } catch (PDOException $e) {
             return null;
         }
+    }
 
-        // Création de l'utilisateur admin
-        $admin = new Utilisateur(
-            $row['user_nom'],
-            $row['prenom'],
-            $row['email'],
-            $row['mdp']
-        );
-
-        // important : forcer l'id
-        $ref = new ReflectionClass($admin);
-        $prop = $ref->getProperty('id');
-        $prop->setAccessible(true);
-        $prop->setValue($admin, (int)$row['utilisateur_id']);
-
-        // Création de la famille
-        $famille = new Famille($admin, $row['famille_nom']);
-        $famille->setId((int)$row['famille_id']);
-
-        return $famille;
-
-    } catch (PDOException $e) {
-        error_log("Erreur findFamilleById : " . $e->getMessage());
+    public function getByUserId(int $userId): ?Famille {
+        $sql = "SELECT famille_id FROM membre_famille WHERE utilisateur_id = :uid LIMIT 1";
+        try {
+            $stmt = $this->dal->prepare($sql);
+            $stmt->execute(['uid' => $userId]);
+            $row = $stmt->fetch();
+            if ($row) return $this->findFamilleById((int)$row['famille_id']);
+        } catch (PDOException $e) {}
         return null;
     }
+
+    // --- NOUVELLE MÉTHODE AJOUTÉE ---
+    public function getMembres(int $familleId): array {
+        $sql = "SELECT u.nom, u.prenom, mf.role, u.email 
+                FROM membre_famille mf
+                JOIN utilisateur u ON mf.utilisateur_id = u.utilisateur_id
+                WHERE mf.famille_id = :id
+                ORDER BY mf.role ASC";
+        try {
+            $stmt = $this->dal->prepare($sql);
+            $stmt->execute(['id' => $familleId]);
+            return $stmt->fetchAll(PDO::FETCH_ASSOC);
+        } catch (PDOException $e) {
+            return [];
+        }
     }
 }
-
-
+?>
