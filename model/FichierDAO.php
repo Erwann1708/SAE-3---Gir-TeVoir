@@ -18,7 +18,7 @@ class FichierDAO {
     }
 
     public function getFichierById(int $fichierId) {
-        $sql = "SELECT nom, contenu FROM fichier WHERE fichier_id = :id";
+        $sql = "SELECT nom, contenu FROM fichierAide WHERE fichier_id = :id";
         
         $dal = DAL::get();
         $stmt = $dal->prepare($sql);
@@ -32,7 +32,7 @@ class FichierDAO {
         
         try {
             //  Création du fichier
-            $sqlFichier = "INSERT INTO fichier (famille_id, utilisateur_id, nom, date_creation, contenu) 
+            $sqlFichier = "INSERT INTO fichierAide (famille_id, utilisateur_id, nom, date_creation, contenu) 
                            VALUES (:fid, :uid, :nom, CURRENT_DATE, :contenu)";
             $stmt = $dal->prepare($sqlFichier);
             $stmt->execute([

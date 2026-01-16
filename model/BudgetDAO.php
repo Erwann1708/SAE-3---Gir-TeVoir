@@ -2,7 +2,7 @@
 require_once(__DIR__ . '/../framework/DAL.php');
 require_once(__DIR__ . '/Budget.class.php');
 require_once(__DIR__ . '/DepenseDAO.php');
-require_once(__DIR__ . '/aideDAO.php');
+require_once(__DIR__ . '/AideDAO.php');
 
 class BudgetDAO {
 
@@ -85,7 +85,7 @@ public function save(Budget $budget): bool {
             return $budget;
 
         } catch (PDOException $e) {
-            // En cas d'erreur technique (ex: base de données éteinte)
+            
             error_log("Erreur BudgetDAO::getByFamilleId : " . $e->getMessage());
             return null;
         }
