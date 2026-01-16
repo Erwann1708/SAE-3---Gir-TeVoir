@@ -1,199 +1,37 @@
-/* --- Reset et Police --- */
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-}
+/* =========================================
+   1. STYLE MOBILE (BASE)
+   ========================================= */
 
+/* --- Reset et Police --- */
+* { box-sizing: border-box; margin: 0; padding: 0; }
 body {
     font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-    background-color: #f0f2f5;
-    color: #2c3e50;
-    padding-top: 60px; /* Taille standard mobile */
+    background-color: #f0f2f5; color: #2c3e50; padding-top: 60px;
 }
 
 /* --- Fil d'Ariane --- */
-.breadcrumb {
-    padding: 10px 20px;
-    font-size: 0.9rem;
+.breadcrumb { padding: 10px 20px; font-size: 0.9rem; margin-bottom: 10px; }
+.breadcrumb a { color: #6c5ce7; text-decoration: none; }
+.breadcrumb .separator { margin: 0 5px; color: #95a5a6; }
+
+/* --- Structure Principale (Mobile par défaut) --- */
+.content-area {
+    padding: 15px;
+    max-width: 1400px;
+    margin: 0 auto;
 }
 
-.breadcrumb a {
-    color: #6c5ce7;
-    text-decoration: none;
-}
-
-.breadcrumb .separator {
-    margin: 0 5px;
-    color: #95a5a6;
+/* Le conteneur grille (Mobile : colonne unique) */
+.dashboard-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
 }
 
 /* --- Sélecteur de période --- */
-.period-selector {
-    padding: 0 15px;
-    margin-bottom: 20px;
-}
+.period-selector { padding: 0 15px; margin-bottom: 20px; }
 
-.nav-bar {
-    background: #bdc3c7;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 8px 15px;
-    border-radius: 8px;
-}
-
-.arrow {
-    background: none;
-    border: none;
-    font-size: 1.2rem;
-    cursor: pointer;
-    color: #2c3e50;
-}
-
-/* --- Cercle du Solde --- */
-.circle-container {
-    display: flex;
-    justify-content: center;
-    margin-bottom: 25px;
-}
-
-.balance-circle {
-    width: 160px;
-    height: 160px;
-    background: white;
-    border-radius: 50%;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-}
-
-.balance-circle .amount {
-    font-size: 2rem;
-    font-weight: bold;
-    color: #000;
-}
-
-.balance-circle .label {
-    font-size: 1rem;
-    color: #7f8c8d;
-}
-
-/* --- Boutons Action (Violets) --- */
-.budget-actions {
-    display: flex;
-    justify-content: center;
-    gap: 15px;
-    margin-bottom: 25px;
-}
-
-.btn-budget {
-    background-color: #6c5ce7;
-    color: white;
-    border: none;
-    border-radius: 25px;
-    padding: 10px 20px;
-    font-weight: bold;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    cursor: pointer;
-    font-size: 1rem;
-    box-shadow: 0 4px 0px #5a4bcf;
-}
-
-/* --- Liste des catégories --- */
-.category-card {
-    background: white;
-    margin: 0 15px 25px;
-    border-radius: 12px;
-    border: 1px solid #dcdde1;
-    overflow: hidden;
-}
-
-.item {
-    display: flex;
-    align-items: center;
-    padding: 15px;
-    border-bottom: 1px solid #f1f2f6;
-}
-
-.item:last-child { border-bottom: none; }
-
-.item-name {
-    flex-grow: 1;
-    font-weight: 500;
-}
-
-.price {
-    font-weight: bold;
-    font-size: 1.1rem;
-}
-
-.icon-box {
-    width: 32px;
-    height: 32px;
-    border-radius: 6px;
-    margin-right: 15px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.2rem;
-}
-
-.yellow { background: #f1c40f; }
-.blue { background: #3498db; }
-.green { background: #2ecc71; }
-.orange { background: #e67e22; }
-.grey { background: #95a5a6; }
-
-/* --- Historique --- */
-.history-container {
-    margin: 0 15px 40px;
-    border: 2px solid #6c5ce7;
-    border-radius: 12px 12px 0 0;
-    background: #fdfbff;
-}
-
-.history-header {
-    background: #6c5ce7;
-    color: white;
-    padding: 12px 15px;
-    display: flex;
-    justify-content: space-between;
-    font-weight: bold;
-}
-
-.empty-text {
-    padding: 30px;
-    text-align: center;
-    color: #95a5a6;
-    font-style: italic;
-}
-
-/* --- Modale --- */
-.modal {
-    display: none;
-    position: fixed;
-    top: 0; left: 0;
-    width: 100%; height: 100%;
-    background: rgba(0,0,0,0.6);
-    z-index: 10000;
-    align-items: center;
-    justify-content: center;
-}
-
-.modal-content {
-    background: white;
-    padding: 25px;
-    border-radius: 15px;
-    width: 85%;
-    max-width: 400px;
-}
-
-/* --- Onglets de filtrage --- */
+/* C'EST CE BLOC QUI MANQUAIT : */
 .filter-tabs {
     display: flex;
     justify-content: center;
@@ -217,84 +55,147 @@ body {
     background: #6c5ce7;
     color: white;
 }
+/* FIN DU BLOC MANQUANT */
 
-.date-display-box {
-    position: relative;
-    flex-grow: 1;
-    text-align: center;
-    font-weight: bold;
-    padding: 5px 0;
+.nav-bar {
+    background: #bdc3c7; display: flex; justify-content: space-between;
+    align-items: center; padding: 8px 15px; border-radius: 8px;
+}
+.arrow { background: none; border: none; font-size: 1.2rem; cursor: pointer; color: #2c3e50; }
+
+/* --- Cercle du Solde --- */
+.circle-container { display: flex; justify-content: center; margin-bottom: 25px; }
+.balance-circle {
+    width: 160px; height: 160px; background: white; border-radius: 50%;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+.balance-circle .amount { font-size: 2rem; font-weight: bold; color: #000; }
+.balance-circle .label { font-size: 1rem; color: #7f8c8d; }
+
+/* --- Boutons Actions --- */
+.budget-actions { display: flex; justify-content: center; gap: 15px; margin-bottom: 25px; }
+.btn-budget {
+    background-color: #6c5ce7; color: white; border: none; border-radius: 25px;
+    padding: 10px 20px; font-weight: bold; display: flex; align-items: center; gap: 8px;
+    cursor: pointer; font-size: 1rem; box-shadow: 0 4px 0px #5a4bcf;
 }
 
-.calendar-hidden {
-    position: absolute;
-    top: 0; left: 0; width: 100%; height: 100%;
-    opacity: 0; cursor: pointer; display: none;
+/* --- Liste Catégories --- */
+.category-card {
+    background: white; margin: 0 15px 25px; border-radius: 12px;
+    border: 1px solid #dcdde1; overflow: hidden;
 }
+.item { display: flex; align-items: center; padding: 15px; border-bottom: 1px solid #f1f2f6; }
+.item:last-child { border-bottom: none; }
+.item-name { flex-grow: 1; font-weight: 500; }
+.price { font-weight: bold; font-size: 1.1rem; }
+.icon-box {
+    width: 32px; height: 32px; border-radius: 6px; margin-right: 15px;
+    display: flex; align-items: center; justify-content: center; font-size: 1.2rem;
+}
+.yellow { background: #f1c40f; } .blue { background: #3498db; } .green { background: #2ecc71; }
+.orange { background: #e67e22; } .grey { background: #95a5a6; }
 
-.date-display-box.clickable .calendar-hidden { display: block; pointer-events: auto; }
+/* --- Historique --- */
+.history-container {
+    margin: 0 15px 40px; border: 2px solid #6c5ce7;
+    border-radius: 12px 12px 0 0; background: #fdfbff;
+}
+.history-header {
+    background: #6c5ce7; color: white; padding: 12px 15px;
+    display: flex; justify-content: space-between; font-weight: bold;
+}
+.empty-text { padding: 30px; text-align: center; color: #95a5a6; font-style: italic; }
+
+/* --- Projets --- */
+.projects-section {
+    background: white; margin: 0 15px 25px; padding: 15px;
+    border-radius: 12px; border: 1px solid #dcdde1;
+}
+.project-card {
+    background: #f8f9fa; border-radius: 8px; padding: 10px;
+    margin-bottom: 10px; border: 1px solid #eee;
+}
+.project-info { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.project-name { font-weight: bold; color: #34495e; }
+.btn-add-mini {
+    background: #8e44ad; color: white; border: none; width: 30px; height: 30px;
+    border-radius: 50%; cursor: pointer; font-size: 1.2rem; display: flex; align-items: center; justify-content: center;
+}
+.btn-trash-mini { background: none; border: none; cursor: pointer; font-size: 0.9rem; opacity: 0.5; }
+.btn-trash-mini:hover { opacity: 1; transform: scale(1.1); color: red; }
+
+.progress-container { width: 100%; height: 10px; background-color: #e0e0e0; border-radius: 5px; overflow: hidden; margin-bottom: 5px; }
+.progress-bar { height: 100%; border-radius: 5px; transition: width 0.5s ease; }
+.project-stats { display: flex; justify-content: space-between; font-size: 0.85rem; }
 
 /* =========================================
-   CSS pour les écrans PC (min-width: 1024px)
+   2. VERSION PC (Dès 1024px) - GRILLE
    ========================================= */
 @media (min-width: 1024px) {
-    body {
-        background-color: #cfd8dc; /* Fond gris bleuté maquette */
-        padding-top: 85px; /* Ajusté pour le menu PC */
-    }
+    body { background-color: #cfd8dc; padding-top: 85px; }
 
-    /* Conteneur principal en Grille */
-    .content-area {
+    /* On active la grille à 2 colonnes */
+    .dashboard-grid {
         display: grid;
-        grid-template-columns: 1fr 1fr; /* 2 colonnes égales */
-        grid-template-areas: 
-            "ariane ariane"
-            "gauche droite";
-        max-width: 1200px;
-        margin: 0 auto;
-        gap: 20px;
-        padding: 20px;
+        grid-template-columns: 1fr 1fr; /* 50% Gauche | 50% Droite */
+        gap: 40px; /* Espace entre les colonnes */
+        align-items: start; /* Aligner en haut */
     }
 
-    .breadcrumb { grid-area: ariane; padding: 0; margin-bottom: 10px; }
-
-    /* --- Colonne Gauche --- */
-    .period-selector, .balance-display, .budget-actions, .history-container {
-        grid-column: 1;
-        margin: 0;
+    /* Les colonnes s'affichent normalement en bloc */
+    .col-left, .col-right {
+        display: flex;
+        flex-direction: column;
+        gap: 25px; /* Espacement vertical entre les widgets */
     }
 
-    .balance-circle {
-        width: 250px; /* Plus grand sur PC */
-        height: 250px;
-    }
+    /* Ajustements esthétiques PC */
+    .balance-circle { width: 250px; height: 250px; }
     .balance-circle .amount { font-size: 3.5rem; }
 
-    /* --- Colonne Droite --- */
-    .category-section {
-        grid-column: 2;
-        grid-row: 2 / 5; /* S'étend vers le bas */
+    /* Suppression des fonds de cartes conteneurs sur PC pour un look épuré */
+    .category-card, .projects-section {
+        margin: 0; background: transparent; border: none; padding: 0;
     }
 
-    .category-card {
-        margin: 0;
-        background: transparent;
-        border: none;
+    /* Mais on garde le fond blanc sur les items eux-mêmes */
+    .item, .project-card {
+        background: white; margin-bottom: 10px; border-radius: 8px;
+        border: none; box-shadow: 0 2px 5px rgba(0,0,0,0.05);
     }
-
-    /* Style des items façon "cartes blanches" sur PC */
-    .item {
-        background: white;
-        margin-bottom: 10px;
-        border-radius: 8px;
-        border: none;
-        box-shadow: 0 2px 5px rgba(0,0,0,0.05);
-    }
-
-    /* --- Chatbot (Simulation visuelle pour PC) --- */
-    /* On utilise l'historique ou un nouveau bloc pour le chatbot */
+    
     .history-container {
-        border-radius: 12px;
-        overflow: hidden;
+        border-radius: 12px; overflow: hidden; border: none; margin: 0;
     }
 }
+
+
+/******** Message flash pour le feed back *************/
+
+/* Couleurs selon le type */
+.flash.success { background-color: #4caf50; }
+.flash.error { background-color: #f44336; }
+.flash.info { background-color: #505457; }
+
+#flash-message {
+    position: fixed;
+    top: 90px;
+    left: 50%;
+    transform: translateX(-50%) translateY(0);
+    padding: 15px 30px;
+    border-radius: 6px;
+    color: #fff;
+    font-weight: 600;
+    z-index: 99999;
+    opacity: 1;
+    transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+/* disparition */
+#flash-message.fade-out {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-20px);
+}
+

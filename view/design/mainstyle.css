@@ -81,8 +81,8 @@ body {
     border-radius: 8px;
     font-size: 16px;
     font-weight: bold;
-    cursor: pointer;
 }
+
 
 /* --- CONFIGURATION PC (- Dès 1024px) --- */
 @media (min-width: 1024px) {
@@ -180,4 +180,32 @@ body {
         font-size: 14px;
         letter-spacing: 2px;
     }
+}
+
+
+/******** Message flash pour le feed back *************/
+
+/* Couleurs selon le type */
+.flash.success { background-color: #4caf50; }
+.flash.error { background-color: #f44336; }
+.flash.info { background-color: #505457; }
+
+#flash-message {
+    position: fixed;
+    top: 180px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 15px 30px;
+    border-radius: 6px;
+    color: #fff;
+    font-weight: 600;
+    z-index: 99999;
+    opacity: 1;
+    transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+/* disparition */
+#flash-message.fade-out {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-20px); 
 }

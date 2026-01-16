@@ -35,6 +35,10 @@ class Repertoire extends Element {
         return $dateMax;
     }
 
+    public function getContenu(): array {
+    return $this->m_contenu;
+    }
+
     // ajouter un élément dans le répertoire
     public function ajouter(Element $element): void {
         $this->m_contenu[] = $element;

@@ -6,17 +6,17 @@ try {
     
     // 1. Tenter la connexion
     $dal = DAL::get();
-    echo "<p style='color:green'>✅ Connexion au DAL réussie !</p>";
+    echo "<p style='color:green'>Connexion au DAL réussie !</p>";
     
     // 2. Tenter une requête simple
     $stmt = $dal->prepare("SELECT version()");
     $stmt->execute();
     $version = $stmt->fetch();
     
-    echo "<p style='color:green'>✅ Requête SQL réussie !</p>";
+    echo "<p style='color:green'>Requête SQL réussie !</p>";
     echo "<p>Version de PostgreSQL : " . $version['version'] . "</p>";
     
 } catch (Exception $e) {
-    echo "<p style='color:red'>❌ Erreur : " . $e->getMessage() . "</p>";
+    echo "<p style='color:red'>Erreur : " . $e->getMessage() . "</p>";
 }
 ?>

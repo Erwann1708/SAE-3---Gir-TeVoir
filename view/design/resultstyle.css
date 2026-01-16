@@ -1,203 +1,143 @@
-/* --- Conteneur grille pour les cartes --- */
-.results-grid {
+/* --- Base & Fix Footer --- */
+html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    font-family: 'Segoe UI', sans-serif;
+    background-color: #f0f2f5;
+}
+
+body {
     display: flex;
     flex-direction: column;
-    gap: 20px;
-    width: 100%;
-    margin-bottom: 30px;
+    min-height: 100vh;
 }
 
-/* --- Style de la Carte --- */
-.aid-card {
-    background: white;
-    border-radius: 12px;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
-    overflow: hidden;
-    transition: transform 0.2s;
-    border-left: 6px solid #ccc;
-}
-
-.aid-card:hover {
-    transform: translateY(-3px);
-}
-
-/* --- Variations Eligible / Non Eligible --- */
-.aid-card.eligible {
-    border-left-color: #27ae60;
-}
-.aid-card.eligible .aid-icon {
-    color: #27ae60;
-}
-
-.aid-card.not-eligible {
-    border-left-color: #e74c3c;
-    background-color: #fafafa;
-}
-.aid-card.not-eligible .aid-icon {
-    color: #e74c3c;
-}
-.aid-card.not-eligible .aid-title {
-    color: #7f8c8d;
-}
-
-/* --- Header & Body --- */
-.aid-header {
-    display: flex;
-    align-items: center;
-    padding: 20px;
-    border-bottom: 1px solid #f0f2f5;
-}
-
-.aid-icon {
-    font-size: 1.8rem;
-    margin-right: 15px;
-}
-
-.aid-title {
-    margin: 0;
-    font-size: 1.2rem;
-    color: #2c3e50;
-}
-
-.aid-body {
-    padding: 20px;
-}
-
-.aid-description {
-    margin: 0 0 15px 0;
-    color: #546e7a;
-    line-height: 1.5;
-}
-
-/* --- Tags / Badges --- */
-.aid-tags {
-    display: flex;
-    gap: 10px;
-    margin-bottom: 15px;
-}
-
-.tag {
-    font-size: 0.8rem;
-    padding: 5px 10px;
-    border-radius: 15px;
-    background-color: #eceff1;
-    color: #455a64;
-    font-weight: bold;
-}
-
-.tag-success {
-    background-color: #d4edda;
-    color: #155724;
-}
-
-.tag-error {
-    background-color: #f8d7da;
-    color: #721c24;
-}
-
-/* --- Boutons d'action généraux --- */
-.btn-details {
-    display: inline-block;
+/* --- Header Violet (Standardisé) --- */
+.main-header {
     background-color: #6c5ce7;
-    color: white;
-    padding: 8px 16px;
-    border-radius: 6px;
-    text-decoration: none;
-    font-size: 0.9rem;
-    transition: background 0.2s;
-}
-
-.btn-details:hover {
-    background-color: #5b4cc4;
-}
-
-.btn-restart {
-    background-color: #455a64; 
-    color: white; 
-    text-align: center;
-    text-decoration: none;
-    padding: 12px 24px;
-    border-radius: 25px;
-    font-weight: bold;
-    display: inline-block;
-}
-
-/* =========================================================
-   STYLE "GOAT" POUR LES BOUTONS RADIO (OUI/NON)
-   ========================================================= */
-
-/* Le conteneur gris */
-.choix-suivi {
-    background: #f1f3f5;
-    padding: 15px 20px;
-    border-radius: 12px;
-    border: 1px solid #dce4ec;
+    height: 60px;
     display: flex;
     align-items: center;
-    flex-wrap: wrap;
-    gap: 15px;
-    margin-top: 20px;
-    box-shadow: inset 0 2px 4px rgba(0,0,0,0.03);
+    justify-content: space-between;
+    padding: 0 15px;
+    position: relative;
+    z-index: 3000;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
 }
 
-/* Le texte "Suivre cette aide ?" */
-.choix-label {
-    font-weight: 800;
-    color: #2c3e50;
-    font-size: 1.1em;
-    margin-right: 10px;
-}
-
-/* Les boutons pilules */
-.radio-option {
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    gap: 12px;
-    padding: 12px 25px;
-    background: white;
-    border: 2px solid #bdc3c7;
-    border-radius: 50px;
-    font-weight: 700;
-    color: #7f8c8d;
-    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
-    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
-}
-
-.radio-option:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 8px rgba(0,0,0,0.1);
-    border-color: #95a5a6;
-}
-
-.radio-option input[type="radio"] {
-    transform: scale(1.6);
-    accent-color: #27ae60;
-    margin: 0;
-    cursor: pointer;
-}
-
-/* ETAT OUI (Vert) */
-.radio-option:has(input[value="oui"]:checked) {
-    border-color: #27ae60;
-    background-color: #eafaf1;
-    color: #219653;
-    box-shadow: 0 4px 10px rgba(39, 174, 96, 0.3);
-}
-
-/* ETAT NON (Gris propre) */
-.radio-option:has(input[value="non"]:checked) {
-     border-color: #7f8c8d;
-     background-color: #f8f9fa;
-     color: #2c3e50;
-}
-
-/* Message de feedback */
-.feedback {
-    margin-left: auto;
-    font-size: 1em;
+.header-logo {
+    color: white;
+    font-size: 1.2rem;
     font-weight: bold;
-    padding: 8px 15px;
-    border-radius: 8px;
-    background: white;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
 }
+
+.user-badge img {
+    width: 35px; height: 35px; background: white; border-radius: 50%; object-fit: cover;
+}
+.menu-burger {
+    background: none; border: none; display: flex; flex-direction: column; gap: 4px; cursor: pointer; padding: 0;
+}
+.menu-burger span {
+    width: 25px; height: 3px; background: white; border-radius: 2px;
+}
+
+/* --- Layout --- */
+.content-area {
+    padding: 15px;
+    flex: 1;
+    box-sizing: border-box;
+}
+
+.simulator-box {
+    background-color: #cfd8dc;
+    border-radius: 10px;
+    padding: 20px;
+    box-sizing: border-box;
+    height: 100%;
+}
+
+.breadcrumb {
+    font-size: 0.85rem; font-weight: bold; color: #455a64; margin-bottom: 20px;
+}
+.breadcrumb a { text-decoration: none; color: #6c5ce7; }
+
+.form-container {
+    width: 100%; max-width: 800px; margin: 0 auto;
+}
+.form-title {
+    font-size: 1.5rem; color: #263238; margin-bottom: 25px; text-align: center;
+}
+
+/* --- Résultats Grid --- */
+.results-grid {
+    display: flex; flex-direction: column; gap: 20px; width: 100%; margin-bottom: 30px;
+}
+
+/* --- Carte Aide --- */
+.aid-card {
+    background: white; border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    transition: transform 0.2s; border-left: 6px solid #ccc;
+}
+.aid-card:hover { transform: translateY(-3px); }
+
+.aid-card.eligible { border-left-color: #27ae60; }
+.aid-card.eligible .aid-icon { color: #27ae60; }
+
+.aid-card.not-eligible { border-left-color: #e74c3c; background-color: #fafafa; }
+.aid-card.not-eligible .aid-icon { color: #e74c3c; }
+.aid-card.not-eligible .aid-title { color: #7f8c8d; }
+
+.aid-header {
+    display: flex; align-items: center; padding: 20px; border-bottom: 1px solid #f0f2f5;
+}
+.aid-icon { font-size: 1.8rem; margin-right: 15px; }
+.aid-title { margin: 0; font-size: 1.2rem; color: #2c3e50; }
+
+.aid-body { padding: 20px; }
+.aid-description { margin: 0 0 15px 0; color: #546e7a; line-height: 1.5; }
+
+/* Tags */
+.aid-tags { display: flex; gap: 10px; margin-bottom: 15px; }
+.tag { font-size: 0.8rem; padding: 5px 10px; border-radius: 15px; background-color: #eceff1; color: #455a64; font-weight: bold; }
+.tag-success { background-color: #d4edda; color: #155724; }
+.tag-error { background-color: #f8d7da; color: #721c24; }
+
+/* --- Choix Suivi (Radio) --- */
+.choix-suivi {
+    background: #f1f3f5; padding: 15px 20px; border-radius: 12px; border: 1px solid #dce4ec;
+    display: flex; align-items: center; flex-wrap: wrap; gap: 15px; margin-top: 20px;
+}
+.choix-label { font-weight: 800; color: #2c3e50; font-size: 1.1em; margin-right: 10px; }
+
+.radio-option {
+    cursor: pointer; display: inline-flex; align-items: center; gap: 12px;
+    padding: 8px 20px; background: white; border: 2px solid #bdc3c7; border-radius: 50px;
+    font-weight: 700; color: #7f8c8d; transition: all 0.3s;
+}
+.radio-option:hover { transform: translateY(-2px); border-color: #95a5a6; }
+.radio-option input[type="radio"] { transform: scale(1.3); margin: 0; cursor: pointer; }
+
+/* États Radio */
+.radio-option:has(input[value="oui"]:checked) {
+    border-color: #27ae60; background-color: #eafaf1; color: #219653;
+}
+.radio-option:has(input[value="non"]:checked) {
+     border-color: #7f8c8d; background-color: #f8f9fa; color: #2c3e50;
+}
+
+.feedback { margin-left: auto; font-size: 0.9em; font-weight: bold; padding: 5px 10px; border-radius: 6px; }
+
+/* Boutons Action */
+.form-actions { text-align: center; margin-top: 20px; }
+.btn-restart {
+    background-color: #27ae60; color: white; padding: 12px 30px; border-radius: 25px;
+    font-weight: bold; text-decoration: none; display: inline-block;
+    box-shadow: 0 4px 10px rgba(39, 174, 96, 0.3); transition: transform 0.2s;
+}
+.btn-restart:hover { transform: scale(1.05); background-color: #219150; }

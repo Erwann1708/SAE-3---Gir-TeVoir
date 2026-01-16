@@ -4,9 +4,7 @@ require_once(__DIR__ . '/../model/Budget.class.php');
 require_once(__DIR__ . '/../model/Utilisateur.class.php');
 require_once(__DIR__ . '/../model/Depense.class.php');
 require_once(__DIR__ . '/../model/Aide.class.php');
-// J'inclus ces classes car tes constructeurs les demandent
-// Assure-toi que les noms de fichiers correspondent bien !
-require_once(__DIR__ . '/../model/Categorie.class.php'); 
+require_once(__DIR__ . '/../model/Categorie.enum.php'); 
 require_once(__DIR__ . '/../model/Famille.class.php');
 require_once(__DIR__ . '/helper.php');
 
