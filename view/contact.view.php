@@ -10,7 +10,7 @@
 <body>
    <?php 
       $pageTitle = "GIR & te voir"; 
-      include_once(__DIR__ . '/menu.view.php'); 
+      include_once(__DIR__ . '/menuSimple.view.php'); 
    ?>
 
 

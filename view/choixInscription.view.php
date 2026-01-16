@@ -6,6 +6,10 @@
   <title>Bienvenue - GIR & te voir</title>
   <link rel="stylesheet" href="/view/design/loginstyle.css">
 </head>
+<?php 
+      $pageTitle = "GIR & te voir"; 
+      include_once(__DIR__ . '/menuSimple.view.php'); 
+   ?>
 <body>
 
   <div class="container">

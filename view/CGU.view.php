@@ -6,12 +6,10 @@
     <title>CGU - GIR & te voir</title>
     <link rel="stylesheet" href="./design/CGUstyle.css">
 </head>
-<header class="bandeau">
-    <div class="bandeau-contenu">
-        <img src="../view/img/logo_app.png" alt="GIR & te voir" class="logo">
-        <span class="nom-app">GIR & te voir</span>
-    </div>
-</header>
+<?php 
+      $pageTitle = "GIR & te voir"; 
+      include_once(__DIR__ . '/menuSimple.view.php'); 
+   ?>
 
 <body>
     <h1>Conditions Générales d’Utilisation (CGU) de GIR & te voir</h1>

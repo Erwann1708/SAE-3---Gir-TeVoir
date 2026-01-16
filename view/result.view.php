@@ -13,7 +13,7 @@
 <body>
 
     <?php 
-    $pageTitle = "Resultat"; 
+    $pageTitle = "GIR & te voir"; 
     include_once(__DIR__ . '/menu.view.php'); 
     ?>
 

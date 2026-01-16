@@ -3,7 +3,7 @@
    ========================================= */
 
 /* --- Reset et Police --- */
-* { box-sizing: border-box; margin: 0; padding: 0; }
+.content-area { box-sizing: border-box; margin: 0; padding: 0; }
 body {
     font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
     background-color: #f0f2f5; color: #2c3e50; padding-top: 60px;
