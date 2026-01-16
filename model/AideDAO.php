@@ -5,6 +5,7 @@ require_once(__DIR__ . '/Categorie.enum.php');
 
 class AideDAO {
 
+    // Récupérer la liste des aides suivies
     public function getAidesSuivies(int $familleId): array {
         $sql = "SELECT a.aide_id, a.nom, a.description, a.lien, sa.statut 
                 FROM suivi_aide sa
@@ -18,10 +19,11 @@ class AideDAO {
         return $stmt->fetchAll();
     }
 
+    // Ajouter une aide au suivi (Démarrage en statut "A_DEMANDER")
     public function suivreAide(string $nomAide, int $familleId): bool {
         $dal = DAL::get();
         
-        // --- DESCRIPTIONS COMPLÈTES ---
+        // --- DESCRIPTIONS COMPLÈTES (Textes officiels) ---
         $infos = [
             'Aide au Répit' => [
                 'desc' => "Le droit au répit permet aux aidants de bénéficier de temps de repos ou de soutien, en confiant temporairement leur proche à des professionnels ou en participant à des séjours adaptés. Défini par la loi ASV de 2015, il vise à prévenir l'épuisement de l'aidant.",
@@ -53,10 +55,12 @@ class AideDAO {
             ]
         ];
 
+        // Récupération des infos ou valeurs par défaut
         $description = $infos[$nomAide]['desc'] ?? "Aucune description disponible pour le moment.";
         $lien = $infos[$nomAide]['lien'] ?? "";
 
         try {
+            // Gestion du Budget (Création automatique si absent)
             $sqlBudget = "SELECT budget_id FROM budget WHERE famille_id = :familleId LIMIT 1";
             $stmt = $dal->prepare($sqlBudget);
             $stmt->execute([':familleId' => $familleId]);
@@ -69,6 +73,7 @@ class AideDAO {
                 $budgetId = $dal->lastInsertId();
             }
 
+            //  Gestion de l'Aide (Vérification existence)
             $sqlCheck = "SELECT aide_id FROM aide WHERE nom = :nom AND budget_id = :bid";
             $stmtCheck = $dal->prepare($sqlCheck);
             $stmtCheck->execute([':nom' => $nomAide, ':bid' => $budgetId]);
@@ -77,21 +82,25 @@ class AideDAO {
             if ($existing) {
                 $aideId = $existing['aide_id'];
                 
-                // Mise à jour (au cas où la description change)
+                // Mise à jour de la description
                 $sqlUpdate = "UPDATE aide SET description = :desc, lien = :lien WHERE aide_id = :aid";
                 $dal->prepare($sqlUpdate)->execute([':desc' => $description, ':lien' => $lien, ':aid' => $aideId]);
 
+                // Vérification doublon suivi
                 $checkSuivi = $dal->prepare("SELECT 1 FROM suivi_aide WHERE aide_id = :aid AND famille_id = :fid");
                 $checkSuivi->execute([':aid' => $aideId, ':fid' => $familleId]);
                 if($checkSuivi->fetch()) return false;
             } else {
+                // Création nouvelle aide
                 $sqlInsert = "INSERT INTO aide (nom, budget_id, montant, description, lien) VALUES (:nom, :bid, 0, :desc, :lien)";
                 $stmtInsert = $dal->prepare($sqlInsert);
                 $stmtInsert->execute([':nom' => $nomAide, ':bid' => $budgetId, ':desc' => $description, ':lien' => $lien]);
                 $aideId = $dal->lastInsertId();
             }
 
-            $sqlSuivi = "INSERT INTO suivi_aide (aide_id, famille_id, statut, fichier_ajoute) VALUES (:aid, :fid, 'EN_COURS', FALSE)";
+            //  Création du Suivi (Statut initial : A_DEMANDER)
+            $sqlSuivi = "INSERT INTO suivi_aide (aide_id, famille_id, statut, fichier_ajoute) 
+                         VALUES (:aid, :fid, 'A_DEMANDER', FALSE)";
             return $dal->prepare($sqlSuivi)->execute([':aid' => $aideId, ':fid' => $familleId]);
 
         } catch (PDOException $e) {
@@ -99,6 +108,7 @@ class AideDAO {
         }
     }
 
+    // Récupérer les aides liées au budget (Pour la page Budget)
     public function getByBudget(int $budgetId): array {
         $dal = DAL::get();
         $sql = "SELECT * FROM aide WHERE budget_id = :bid";
@@ -117,9 +127,11 @@ class AideDAO {
         }
     }
 
+    // --- GESTION DES FICHIERS (Sur table fichierAide) ---
+
     public function getFichiers(int $aideId): array {
         $dal = DAL::get();
-        $sql = "SELECT * FROM fichier WHERE aide_id = :aid ORDER BY date_creation DESC";
+        $sql = "SELECT * FROM fichierAide WHERE aide_id = :aid ORDER BY date_creation DESC";
         $stmt = $dal->prepare($sql);
         $stmt->execute([':aid' => $aideId]);
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
@@ -127,7 +139,7 @@ class AideDAO {
 
     public function getFichierById(int $fichierId) {
         $dal = DAL::get();
-        $sql = "SELECT * FROM fichier WHERE fichier_id = :fid";
+        $sql = "SELECT * FROM fichierAide WHERE fichier_id = :fid";
         $stmt = $dal->prepare($sql);
         $stmt->execute([':fid' => $fichierId]);
         return $stmt->fetch(PDO::FETCH_ASSOC);
@@ -135,9 +147,11 @@ class AideDAO {
 
     public function ajouterFichier(int $aideId, string $nomOrigine, string $nomStocke): bool {
         $dal = DAL::get();
-        $sql = "INSERT INTO fichier (aide_id, nom_origine, nom_stocke) VALUES (:aid, :nomO, :nomS)";
+        $sql = "INSERT INTO fichierAide (aide_id, nom_origine, nom_stocke) VALUES (:aid, :nomO, :nomS)";
         return $dal->prepare($sql)->execute([':aid' => $aideId, ':nomO' => $nomOrigine, ':nomS' => $nomStocke]);
     }
+
+    // --- GESTION DES STATUTS ---
 
     public function updateStatut(int $aideId, int $familleId, string $nouveauStatut): bool {
         $dal = DAL::get();
@@ -145,12 +159,15 @@ class AideDAO {
         return $dal->prepare($sql)->execute([':statut' => $nouveauStatut, ':aid' => $aideId, ':fid' => $familleId]);
     }
 
+    // --- GESTION DU RENOUVELLEMENT (RAPPELS) ---
+
     public function createRappel(int $aideId, int $familleId, string $dateRappel): bool {
         $dal = DAL::get();
         try {
             $sqlAlerte = "INSERT INTO alerte (famille_id, aide_id, date_rappel, date_expiration) VALUES (:fid, :aid, :dateR, :dateE)";
+            // Date expiration fictive (+30j) pour la contrainte SQL
             $dateExpiration = date('Y-m-d', strtotime("$dateRappel +30 days"));
-
+            
             $dal->prepare($sqlAlerte)->execute([':fid' => $familleId, ':aid' => $aideId, ':dateR' => $dateRappel, ':dateE' => $dateExpiration]);
             $alerteId = $dal->lastInsertId();
 
@@ -175,17 +192,15 @@ class AideDAO {
             $info = $this->getRappel($aideId, $familleId);
             if ($info) {
                 $alerteId = $info['alerte_id'];
-                //  Détacher
-                $dal->prepare("UPDATE suivi_aide SET alerte_id = NULL WHERE aide_id = :aid AND famille_id = :fid")
-                    ->execute([':aid' => $aideId, ':fid' => $familleId]);
-                // Supprimer
+                $dal->prepare("UPDATE suivi_aide SET alerte_id = NULL WHERE aide_id = :aid AND famille_id = :fid")->execute([':aid' => $aideId, ':fid' => $familleId]);
                 $dal->prepare("DELETE FROM alerte WHERE alerte_id = :alid")->execute([':alid' => $alerteId]);
             }
             return true;
         } catch (Exception $e) { return false; }
     }
 
-    // Fonction de suppression de l'aide complète (que tu avais déjà testée)
+    // --- SUPPRESSION COMPLETE ---
+
     public function deleteAide(int $aideId, int $familleId): bool {
         $dal = DAL::get();
         try {
@@ -204,9 +219,10 @@ class AideDAO {
             return false;
         }
     }
+    
+    // --- POUR LA PAGE D'ACCUEIL ---
     public function getAlertesByFamille(int $familleId): array {
         $dal = DAL::get();
-        // On join la table ALERTE avec la table AIDE pour avoir le nom
         $sql = "SELECT a.nom, al.date_rappel 
                 FROM alerte al
                 JOIN aide a ON al.aide_id = a.aide_id

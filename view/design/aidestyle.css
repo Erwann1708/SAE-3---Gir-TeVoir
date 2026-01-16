@@ -75,6 +75,42 @@ body {
 .status-badge { 
     padding: 5px 12px; border-radius: 20px; font-weight: bold; font-size: 0.85rem; letter-spacing: 0.5px; 
 }
+.status-badge.purple { background: #f3e5f5; color: #8e44ad; } /* À demander */
+.status-badge.orange { background: #fff3e0; color: #e67e22; } /* En attente */
+.status-badge.red    { background: #ffebee; color: #e74c3c; } /* Docs manquants */
+.status-badge.green  { background: #e8f5e9; color: #27ae60; } /* Reçu */
+.status-badge.gray   { background: #eceff1; color: #7f8c8d; } /* Archivé */
+.status-badge.blue   { background: #e3f2fd; color: #2980b9; } /* Renouvellement */
+
+.status-group {
+    display: flex; 
+    flex-wrap: wrap;
+    gap: 10px; 
+    background: #f1f3f5; 
+    padding: 10px; 
+    border-radius: 16px;
+}
+
+.btn-statut-opt {
+    flex: 1 1 auto; /* S'adapte à la largeur */
+    min-width: 100px;
+    border: none; background: white; padding: 10px;
+    border-radius: 12px; font-weight: bold; color: #95a5a6; cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.btn-statut-opt:hover { transform: translateY(-2px); }
+
+/* Couleurs actives pour les boutons */
+.btn-statut-opt.purple:hover, .btn-statut-opt.purple.active { background: #9b59b6; color: white; }
+.btn-statut-opt.orange:hover, .btn-statut-opt.orange.active { background: #e67e22; color: white; }
+.btn-statut-opt.red:hover,    .btn-statut-opt.red.active    { background: #e74c3c; color: white; }
+.btn-statut-opt.green:hover,  .btn-statut-opt.green.active  { background: #27ae60; color: white; }
+.btn-statut-opt.gray:hover,   .btn-statut-opt.gray.active   { background: #7f8c8d; color: white; }
+.status-badge { 
+    padding: 5px 12px; border-radius: 20px; font-weight: bold; font-size: 0.85rem; letter-spacing: 0.5px; 
+}
 .status-badge.orange { background: #fff3e0; color: #e67e22; }
 .status-badge.green  { background: #e8f5e9; color: #27ae60; }
 .status-badge.red    { background: #ffebee; color: #e74c3c; }
