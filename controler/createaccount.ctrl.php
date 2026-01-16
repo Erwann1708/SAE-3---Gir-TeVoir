@@ -8,7 +8,7 @@ error_reporting(E_ALL);
 require_once(__DIR__."/../framework/view.class.php");
 require_once(__DIR__."/../framework/DAL.php");
 require_once(__DIR__."/../model/UtilisateurDAO.php");
-require_once(__DIR__."/../model/FamilleDAO.php");
+require_once(__DIR__."/../model/FDAO.php");
 require_once(__DIR__."/../model/BudgetDAO.php");
 require_once(__DIR__."/../model/CookieDAO.php");
 require_once(__DIR__."/../model/Utilisateur.class.php");
