@@ -14,8 +14,15 @@ services:
       - ./database:/docker-entrypoint-initdb.d
     ports:
       - "5432:5432"
+    healthcheck:
+      # On utilise l'outil natif de Postgres pour vérifier s'il est prêt
+      test: ["CMD-SHELL", "pg_isready -U kochoedj -d girtevoir_db"]
+      interval: 10s    # Vérifier toutes les 10 secondes
+      timeout: 5s      # Si pas de réponse en 5s, c'est un échec
+      retries: 5       # Après 5 échecs, le conteneur est marqué "unhealthy"
+      start_period: 10s # Laisser 10s au démarrage avant de commencer à tester
 
-  # 2. Application (Votre code)
+  # 2. Application
   app:
     build: .             # Utilise le Dockerfile présent dans le dossier
     container_name: projet_app_dev
@@ -23,7 +30,8 @@ services:
     ports:
       - "8080:80"        # On utilise 8080 pour ne pas bloquer leur PC
     depends_on:
-      - db
+      db : 
+        condition : service_healthy 
     environment:
       - DB_HOST=db
       - DB_PORT=5432

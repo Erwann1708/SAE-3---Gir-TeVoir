@@ -1,8 +1,26 @@
+
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
 body {
     background-color: #f4f7f6;
     font-family: 'Segoe UI', sans-serif;
-    padding-top: 80px;
+    padding-top: 80px; 
     color: #2c3e50;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh; 
+    box-sizing: border-box;
+}
+
+.content-area {
+    flex: 1; 
+    width: 100%;
+    display: flex;           
+    flex-direction: column;  
 }
 
 /* Breadcrumb "Pill" style */
@@ -113,7 +131,7 @@ body {
 
 .bg-purple { background: linear-gradient(135deg, #a29bfe, #6c5ce7); }
 .bg-red    { background: linear-gradient(135deg, #ff7675, #d63031); }
-.bg-blue   { background: linear-gradient(135deg, #74b9ff, #0984e3); } /* Pour la validation */
+.bg-blue   { background: linear-gradient(135deg, #74b9ff, #0984e3); }
 
 /* Groupe de boutons statut (Radio style) */
 .status-group {
@@ -157,3 +175,31 @@ body {
 .btn-create-rappel:hover { background: #74b9ff; }
 
 .bg-teal { background: linear-gradient(135deg, #1abc9c, #16a085); }
+
+/******** Message flash pour le feed back *************/
+
+/* Couleurs selon le type */
+.flash.success { background-color: #4caf50; }
+.flash.error { background-color: #f44336; }
+.flash.info { background-color: #505457; }
+
+#flash-message {
+    position: fixed;
+    top: 90px;
+    left: 50%;
+    transform: translateX(-50%) translateY(0);
+    padding: 15px 30px;
+    border-radius: 6px;
+    color: #fff;
+    font-weight: 600;
+    z-index: 99999;
+    opacity: 1;
+    transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+/* disparition */
+#flash-message.fade-out {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-20px);
+}
+

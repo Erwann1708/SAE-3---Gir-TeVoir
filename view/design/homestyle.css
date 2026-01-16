@@ -1,230 +1,240 @@
 /* =========================================
-   STYLE MOBILE (BASE)
+   RESET & GLOBAL
    ========================================= */
 html, body {
     margin: 0;
     padding: 0;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background-color: #ffffff; 
+    font-family: 'Segoe UI', 'Roboto', Helvetica, Arial, sans-serif;
+    background-color: #f0f2f5; 
     color: #2c3e50;
-    overflow-x: hidden;
-    padding-top: 20px; /* Espace minimal pour le header fixe */
+    min-height: 100vh;
 }
 
+body {
+    padding-top: 80px;
+    display: flex;
+    flex-direction: column;
+}
+
+/* =========================================
+   GRID LAYOUT
+   ========================================= */
 .home-container {
+    padding: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+    box-sizing: border-box;
     display: flex;
     flex-direction: column;
-    /* On réduit le padding-top à 5px pour supprimer le gros espace blanc */
-    padding: 5px 15px 15px 15px; 
-    gap: 15px;
+    gap: 20px;
+    flex: 1; 
 }
 
-/* --- Cartes --- */
+/* Version PC (Tablette et +) */
+@media (min-width: 900px) {
+    .home-container {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: auto auto;
+        gap: 30px;
+    }
+}
+
+/* =========================================
+   STYLE DES CARTES (MODERNE)
+   ========================================= */
 .card {
-    background: #ffffff; /* Corps blanc sur mobile */
-    border-radius: 12px;
-    border: 1.5px solid #dcdde1;
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
     overflow: hidden;
-    margin-bottom: 5px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
     display: flex;
     flex-direction: column;
+    transition: transform 0.2s ease;
+}
+
+.card:hover {
+    transform: translateY(-3px); 
+}
+
+/* En-tête de carte */
+.card-header {
+    padding: 15px 20px;
+    border-bottom: 1px solid #f1f1f1;
 }
 
 .card-title {
-    font-size: 1.05rem;
-    font-weight: bold;
-    background: #f1f3f5; /* En-tête gris clair sur mobile */
     margin: 0;
-    padding: 12px 15px;
-    border-bottom: 1.5px solid #dcdde1;
-    color: #2c3e50;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #34495e;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
 }
 
-/* Simulateur */
+/* Corps de carte */
 .card-body {
+    padding: 25px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 15px;
-    background: #ffffff;
 }
 
+/* --- CARTE SIMULATEUR --- */
 .card-text p {
-    font-weight: 600;
     font-size: 1rem;
-    margin: 0 0 12px 0;
-    line-height: 1.3;
+    color: #7f8c8d;
+    margin-bottom: 20px;
+    line-height: 1.5;
 }
 
 .card-icon {
-    width: 65px;
-    height: auto;
+    width: 80px;
+    opacity: 0.9;
 }
 
 .btn-main {
-    background-color: #6c5ce7;
+    background: linear-gradient(135deg, #6c5ce7, #a29bfe);
     color: white;
     border: none;
-    padding: 12px 25px;
-    border-radius: 25px;
-    font-weight: bold;
-    font-size: 0.95rem;
+    padding: 12px 28px;
+    border-radius: 50px;
+    font-weight: 600;
     cursor: pointer;
+    box-shadow: 0 4px 15px rgba(108, 92, 231, 0.3);
+    transition: all 0.3s;
 }
 
-/* Alertes */
+.btn-main:hover {
+    background: linear-gradient(135deg, #5b4cc4, #8e44ad);
+    transform: scale(1.05);
+}
+
+/* --- CARTE ALERTES (LISTE JOLIE) --- */
 .alert-list {
     list-style: none;
-    padding: 15px;
+    padding: 0;
     margin: 0;
-    background: #ffffff;
 }
 
 .alert-list li {
     display: flex;
     justify-content: space-between;
-    padding: 10px 0;
-    font-size: 0.95rem;
-    border-bottom: 1px solid #f1f2f6;
+    align-items: center;
+    padding: 15px 20px;
+    border-bottom: 1px solid #f8f9fa;
+    transition: background 0.2s;
+}
+
+.alert-list li:last-child { border-bottom: none; }
+.alert-list li:hover { background-color: #fbfbfb; }
+
+.alert-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.alert-name {
+    font-weight: bold;
+    color: #2c3e50;
+}
+
+.alert-desc {
+    font-size: 0.85rem;
+    color: #95a5a6;
 }
 
 .date-alert {
-    color: #e74c3c;
-    font-weight: bold;
+    font-weight: 700;
+    font-size: 0.95rem;
+    background: #ecf0f1;
+    padding: 5px 10px;
+    border-radius: 8px;
 }
 
-/* Profil */
-.profile-layout {
+.empty-state {
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: 20px;
-    background: #ffffff;
-    text-align: center;
+    justify-content: center;
+    padding: 40px;
+    color: #bdc3c7;
+    font-style: italic;
+}
+
+/* --- CARTE PROFIL --- */
+.profile-layout {
+    display: flex;
+    align-items: center;
+    padding: 25px;
+    gap: 30px;
 }
 
 .profile-avatar {
-    width: 90px;
-    height: 90px;
-    border: 1px solid #6c5ce7;
+    width: 100px;
+    height: 100px;
     border-radius: 50%;
-    margin-bottom: 15px;
+    border: 4px solid #f1f3f5;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
 }
 
 .profile-details p {
-    margin: 5px 0;
+    margin: 8px 0;
+    font-size: 0.95rem;
+}
+
+.profile-details .label {
+    color: #95a5a6;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    margin-right: 10px;
     font-weight: bold;
-    font-size: 0.9rem;
 }
 
-.profile-details span {
-    font-weight: normal;
-    color: #4a5568;
+/* --- CARTE CHATBOT --- */
+.purple-header {
+    background: #6c5ce7;
+    border-bottom: none;
 }
 
-/* Chatbot (Invisible sur mobile) */
-.chat-card {
-    display: none;
+.purple-header .card-title {
+    color: white;
 }
 
-.footer{
-    display: none;
+.chat-area {
+    padding: 20px;
+    background-color: #fdfdfd;
 }
 
-/* =========================================
-   STYLE PC (Dès 1024px)
-   ========================================= */
-@media (min-width: 1024px) {
-    body {
-        padding-top: 80px; /* Plus d'espace pour le menu PC */
-    }
-
-    .home-container {
-        display: grid;
-        grid-template-columns: 1fr 1fr; /* Grille 2x2 */
-        gap: 30px;
-        max-width: 1400px;
-        margin: 20px auto;
-        padding: 0 40px;
-    }
-
-    .card {
-        background-color: #cfd8dc; /* Fond gris bleuté sur PC */
-        min-height: 300px;
-        margin: 0;
-        border: none;
-    }
-
-    .card-title {
-        background: none;
-        border-bottom: 1px solid rgba(0,0,0,0.1);
-        font-size: 1.2rem;
-    }
-
-    .card-body, .alert-list, .profile-layout {
-        background: transparent;
-    }
-
-    /* Profil PC */
-    .profile-layout {
-        flex-direction: row;
-        text-align: left;
-        gap: 50px;
-        padding: 30px;
-    }
-
-    .profile-avatar {
-        width: 140px;
-        height: 140px;
-        background-color: #bbdefb;
-    }
-
-    /* Chatbot PC */
-    .chat-card {
-        display: flex;
-        border: 2px solid #6c5ce7;
-    }
-
-    .chat-card .card-title {
-        background-color: #6c5ce7 !important;
-        color: white !important;
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        border: none;
-    }
-
-    .chat-area {
-        flex-grow: 1;
-        background-color: #ffffff; /* Intérieur blanc pour la zone de texte */
-        display: flex;
-        flex-direction: column;
-        justify-content: flex-end;
-        padding: 20px;
-    }
-
-    .chat-input-wrapper {
-        background-color: #e9ecef;
-        border-radius: 25px;
-        padding: 10px 20px;
-        display: flex;
-        align-items: center;
-    }
-
-    .chat-input-wrapper input {
-        border: none;
-        background: transparent;
-        flex: 1;
-        outline: none;
-    }
-
-    .btn-send {
-        background: none;
-        border: none;
-        cursor: pointer;
-        font-size: 1.5rem;
-    }
-    
+.chat-input-wrapper {
+    background: #f1f3f5;
+    border-radius: 50px;
+    padding: 8px 15px;
+    display: flex;
+    align-items: center;
 }
 
+.chat-input-wrapper input {
+    border: none;
+    background: transparent;
+    flex: 1;
+    padding: 10px;
+    outline: none;
+}
+
+.btn-send {
+    background: #6c5ce7;
+    color: white;
+    border: none;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+}
+
+.btn-send:hover { background: #5b4cc4; }

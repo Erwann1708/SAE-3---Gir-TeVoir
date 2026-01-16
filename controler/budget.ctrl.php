@@ -11,8 +11,8 @@ require_once(__DIR__."/../model/DepenseDAO.php");
 require_once(__DIR__."/../model/Depense.class.php");
 require_once(__DIR__."/../model/Utilisateur.class.php"); 
 require_once(__DIR__."/../model/Famille.class.php");
-require_once(__DIR__."/../model/Projet.class.php"); // AJOUT
-require_once(__DIR__."/../model/ProjetDAO.php");   // AJOUT
+require_once(__DIR__."/../model/Projet.class.php");
+require_once(__DIR__."/../model/ProjetDAO.php");   
 require_once(__DIR__."/../model/FamilleDAO.php");
 
 
@@ -66,6 +66,8 @@ if (isset($_POST['action']) && $_POST['action'] === 'ajouter_depense') {
         // CORRECTION : On passe la date en 5ème argument (-1 est l'ID temporaire)
         $nouvelleDepense = new Depense($titre, $montant, $categorie, -1, $date);
         $depenseDao->save($budgetTemp->getId(), $userId, $nouvelleDepense);
+
+        $_SESSION['feedback'] = ["Dépense ajoutée avec succès", "success"];
     }
     // Astuce : On recharge la page à la date de l'opération pour la voir
     header("Location: budget.ctrl.php?date=" . $date);
@@ -87,6 +89,8 @@ if (isset($_POST['action']) && $_POST['action'] === 'ajouter_revenu') {
         // CORRECTION : On passe la date ici aussi
         $nouveauRevenu = new Depense($titre, $montantNegatif, $categorie, -1, $date);
         $depenseDao->save($budgetTemp->getId(), $userId, $nouveauRevenu);
+    
+        $_SESSION['feedback'] = ["Revenu ajoutée avec succès", "success"];
     }
     header("Location: budget.ctrl.php?date=" . $date);
     exit();
@@ -96,6 +100,9 @@ if (isset($_POST['action']) && $_POST['action'] === 'ajouter_revenu') {
 if (isset($_POST['action']) && $_POST['action'] === 'supprimer_depense') {
     $idDepense = (int)$_POST['id_depense'];
     $depenseDao->delete($idDepense); 
+
+    $_SESSION['feedback'] = ["Dépense supprimé avec succès", "success"];
+
     header("Location: budget.ctrl.php");
     exit();
 }
@@ -116,7 +123,9 @@ if (isset($_POST['action']) && $_POST['action'] === 'modifier_depense') {
     // CORRECTION : On recrée l'objet avec la bonne date
     $depenseModifiee = new Depense($titre, $montantFinal, $categorie, $id, $date);
     $depenseDao->update($depenseModifiee);
-    
+
+    $_SESSION['feedback'] = ["Modification réussie", "success"];
+
     header("Location: budget.ctrl.php?date=" . $date);
     exit();
 }
@@ -136,6 +145,8 @@ if (isset($_POST['action']) && $_POST['action'] === 'ajouter_projet') {
     if ($budgetTemp) {
         $nouveauProjet = new Projet($nom, $cible, $actuel);
         $projetDao->save($budgetTemp->getId(), $nouveauProjet);
+
+        $_SESSION['feedback'] = ["Pojet financier ajouté avec succès", "success"];
     }
     header("Location: budget.ctrl.php?date=" . $date);
     exit();
@@ -145,6 +156,9 @@ if (isset($_POST['action']) && $_POST['action'] === 'ajouter_projet') {
 if (isset($_POST['action']) && $_POST['action'] === 'supprimer_projet') {
     $idProjet = (int)$_POST['id_projet'];
     $projetDao->delete($idProjet);
+
+    $_SESSION['feedback'] = ["Projet financier supprimé avec succès", "success"];
+
     header("Location: budget.ctrl.php");
     exit();
 }
@@ -161,6 +175,8 @@ if (isset($_POST['action']) && $_POST['action'] === 'modifier_projet') {
     
     // On appelle la méthode update du DAO
     $projetDao->update($projetModif);
+
+    $_SESSION['feedback'] = ["Projet financier modifié avec succès", "success"];
     
     header("Location: budget.ctrl.php?date=" . $date);
     exit();

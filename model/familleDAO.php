@@ -9,24 +9,39 @@ class FamilleDAO {
     }
 
     //INSERT
-    public function save(Famille $famille)
+   public function save(Famille $famille): bool 
     {  
-        //créer famille
-        $sql="INSERT INTO FAMILLE (nom) VALUES (:nom)";
-        $stmt = $this->dal->prepare($sql);
+    // 1. Correction de la requête : ajout de la colonne code_invitation
+    // On utilise RETURNING pour récupérer l'ID immédiatement avec PostgreSQL
+    $sql = "INSERT INTO famille (nom, code_invitation) 
+            VALUES (:nom, :code) 
+            RETURNING famille_id";
+    
+    try {
+        $dal = DAL::get();
+        $stmt = $dal->prepare($sql);
+        
+        // 2. Exécution avec les deux paramètres nécessaires
         $success = $stmt->execute([
-            'nom' => $famille->getNom()
+            'nom'  => $famille->getNom(),
+            'code' => $famille->getCodeInvitation() // Récupère le code généré par l'objet Famille
         ]);
 
-        //créer lien avec admin
-
-        //Applique l'ID de la BD a celui du modèle qui est égal à -1
         if ($success) {
-                $newId = (int)$this->dal->lastInsertId();
+            // 3. Récupération de l'ID via le fetch du RETURNING
+            $row = $stmt->fetch();
+            if ($row) {
+                $newId = (int)$row['famille_id'];
                 $famille->setId($newId);
                 return true;
+            }
         }
         return false;
+
+    } catch (PDOException $e) {
+        error_log("Erreur FamilleDAO::save : " . $e->getMessage());
+        return false;
+    }
     }
     
     //DELETE
@@ -62,15 +77,15 @@ class FamilleDAO {
     }
     
     public function addMember(Utilisateur $user, Role $role, Famille $famille){
-       $sql = "INSERT INTO membre_famille (utilisateur_id, famille_id, role) 
-            VALUES (:utilisateur_id, :famille_id, :role)";
+        $sql = "INSERT INTO MEMBRE_FAMILLE (:utilisateur_id, :famille_id, :role) 
+        VALUES (utilisateur_id,famille_id,role)";
 
         try {
             $stmt = $this->dal->prepare($sql);
             return $stmt->execute([
                 'utilisateur_id' => $user->getId(),
                 'famille_id' => $famille->getId(),
-                'role' => $role->name
+                'role' => $role
             ]);
         
         } catch (PDOException $e) {
@@ -78,8 +93,6 @@ class FamilleDAO {
             return false;
         }
     }
-
-
 
     public function deleteMember(Utilisateur $user, Role $role, Famille $famille){
         $sql = "DELETE FROM MEMBRE_FAMILLE
@@ -147,6 +160,7 @@ class FamilleDAO {
         // important : forcer l'id
         $ref = new ReflectionClass($admin);
         $prop = $ref->getProperty('id');
+        $prop->setAccessible(true);
         $prop->setValue($admin, (int)$row['utilisateur_id']);
 
         // Création de la famille
@@ -163,28 +177,8 @@ class FamilleDAO {
 
 
 
-    /**
-     * Récupère la famille d'un utilisateur donné
-     * @param int $userId
-     * @return Famille|null
-     */
-    public function getByUserId(int $userId): ?Famille {
-        // SQL basé sur votre schéma : table 'membre_famille'
-        $sql = "SELECT famille_id FROM membre_famille WHERE utilisateur_id = :uid LIMIT 1";
-        
-        try {
-            $stmt = $this->dal->prepare($sql);
-            $stmt->execute(['uid' => $userId]);
-            $row = $stmt->fetch();
-            
-            if ($row) {
-                // Si on trouve un lien, on charge la famille complète
-                return $this->findFamilleById((int)$row['famille_id']);
-            }
-        } catch (PDOException $e) {
-            error_log("Erreur FamilleDAO::getByUserId : " . $e->getMessage());
-        }
-        return null;
-    }
+    /*
+    findById
+    */
 }
 

@@ -5,11 +5,17 @@ require_once(__DIR__ . '/../framework/view.class.php');
 require_once(__DIR__ . '/../model/UtilisateurDAO.php');
 
 
+if(isset($_POST['accountDelete'])){
+    $_SESSION['feedback'] = ["Membre supprimé avec succès", "info"];
+}if(isset($_POST['accountAdd'])){
+    //$_SESSION['feedback'] = ["Invitation envoyée avec succès", "succès"];
+}
+
 $userDao = new UtilisateurDAO();
 $userId = $_SESSION['user_id'];
 $message = "";
 
-// 2. Traitement de la suppression (POST)
+// Traitement de la suppression (POST)
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['action'] === 'supprimer_compte') {
     
     // On tente la suppression
@@ -23,7 +29,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['
     }
 }
 
-// 3. Affichage de la vue "Mon Compte"
+// Affichage de la vue "Mon Compte"
 $user = $userDao->getById($userId);
 $view = new View();
 $view->assign('user', $user);
