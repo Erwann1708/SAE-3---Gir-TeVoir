@@ -143,15 +143,19 @@
                 <?php else: ?>
                     <p style="padding:10px;">Aucune famille trouvée.</p>
                 <?php endif; ?>
+                
+                <?php if (isset($_SESSION['role_famille']) && $_SESSION['role_famille'] === 'ADMIN'): ?>
+                    
+                    <div class="create-family-form">
+                        <h4>Créer une nouvelle famille</h4>
+                        <form action="../controler/account.ctrl.php" method="POST" style="display:flex; gap:10px;">
+                            <input type="hidden" name="action" value="creer_famille">
+                            <input type="text" name="nom_famille" placeholder="Nom de la nouvelle famille..." required class="input-inline">
+                            <button type="submit" class="btn-add-member" style="margin:0;">Créer</button>
+                        </form>
+                    </div>
 
-                <div class="create-family-form">
-                    <h4>Créer une nouvelle famille</h4>
-                    <form action="../controler/account.ctrl.php" method="POST" style="display:flex; gap:10px;">
-                        <input type="hidden" name="action" value="creer_famille">
-                        <input type="text" name="nom_famille" placeholder="Nom de la nouvelle famille..." required class="input-inline">
-                        <button type="submit" class="btn-add-member" style="margin:0;">Créer</button>
-                    </form>
-                </div>
+                <?php endif; ?>
             </div>
         </div>
         <div class="accordion">
