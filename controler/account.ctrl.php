@@ -94,9 +94,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
     // ACTION 4 : CRÉATION NOUVELLE FAMILLE (AVEC VERIFICATION NOM)
     // ----------------------------------------------------------------
     elseif ($_POST['action'] === 'creer_famille') {
-        // En théorie n'importe qui peut créer une famille s'il le souhaite, 
-        // ou vous pouvez restreindre aux admins d'une famille existante.
-        // Ici je garde votre restriction Admin.
         if (!$isAdminSession) {
              $message = "Refusé : Action réservée aux administrateurs.";
         } else {
@@ -199,8 +196,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
 
         if ($isAuthorized && !empty($newName)) {
             // Mise à jour en base
-            // On crée un objet temporaire juste pour l'update
-            // (Note: FDao::update attend un objet Famille)
             $dummyUser = new Utilisateur("", "", "", ""); // user bidon car non utilisé par update
             $familleToUpdate = new Famille($dummyUser, $newName);
             $familleToUpdate->setId($targetId);
@@ -286,7 +281,6 @@ foreach($toutesLesFamilles as $f) {
 }
 
 if ((!isset($_SESSION['famille_id']) || !$familleExiste) && count($toutesLesFamilles) > 0) {
-    // Par défaut la plus récente
     $lastId = 0; $lastFam = null;
     foreach($toutesLesFamilles as $f) {
         if ($f['famille_id'] > $lastId) { $lastId = $f['famille_id']; $lastFam = $f; }
