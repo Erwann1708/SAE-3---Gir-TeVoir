@@ -34,7 +34,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
 
         // Redirection vers le budget
-        header("Location: budget.ctrl.php");
+        header("Location: choixFamille.ctrl.php");
         exit();
     } else {
         // Échec

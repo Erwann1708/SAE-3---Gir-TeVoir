@@ -41,5 +41,25 @@ class InvitationDAO {
         $dal = DAL::get();
         return $dal->prepare("DELETE FROM invitation WHERE invitation_id = :id")->execute(['id' => $id]);
     }
+
+
+    /**
+     * Supprime une invitation par email et famille.
+     * @return bool Succès ou échec de la suppression
+     */
+    public function deleteByEmailAndFamille(string $email, int $familleId): bool {
+        $dal = DAL::get();
+        // On supprime l'invitation si elle correspond à cet email ET cette famille
+        $sql = "DELETE FROM invitation WHERE email = :email AND famille_id = :fid";
+        try {
+            $dal->prepare($sql)->execute([
+                'email' => $email,
+                'fid' => $familleId
+            ]);
+            return true;
+        } catch (PDOException $e) {
+            return false;
+        }
+    }
 }
 ?>
