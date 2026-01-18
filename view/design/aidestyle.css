@@ -1,7 +1,9 @@
 /* =========================================
    1. RESET & STRUCTURE GLOBALE
    ========================================= */
-* {
+
+/* IMPORTANT : On applique le border-box uniquement au contenu */
+.content-area, .content-area * {
     box-sizing: border-box;
 }
 
@@ -81,7 +83,7 @@ body {
     box-shadow: 0 2px 10px rgba(0,0,0,0.03);
     transition: transform 0.2s, box-shadow 0.2s;
     border: 1px solid #f1f2f6;
-    border-left: 5px solid #ccc; /* Couleur par défaut modifiée via PHP */
+    border-left: 5px solid #ccc; /* Couleur par défaut */
 }
 
 .aide-item:hover {
@@ -109,15 +111,15 @@ body {
     letter-spacing: 0.5px;
 }
 
-/* Couleurs des statuts (Utilisées aussi pour border-left) */
-.purple { background: #f3e5f5; color: #8e44ad; --border: #8e44ad; }
-.orange { background: #fff3e0; color: #e67e22; --border: #e67e22; }
-.red    { background: #ffebee; color: #e74c3c; --border: #e74c3c; }
-.green  { background: #e8f5e9; color: #27ae60; --border: #27ae60; }
-.gray   { background: #eceff1; color: #7f8c8d; --border: #7f8c8d; }
-.blue   { background: #e3f2fd; color: #2980b9; --border: #2980b9; }
+/* Couleurs des statuts (Utilisées aussi pour border-left via style inline PHP) */
+.purple { background: #f3e5f5; color: #8e44ad; }
+.orange { background: #fff3e0; color: #e67e22; }
+.red    { background: #ffebee; color: #e74c3c; }
+.green  { background: #e8f5e9; color: #27ae60; }
+.gray   { background: #eceff1; color: #7f8c8d; }
+.blue   { background: #e3f2fd; color: #2980b9; }
 
-/* Variables CSS pour border-left dynamique */
+/* Variables CSS pour border-left dynamique (si géré via classe) */
 .aide-item[style*="purple"] { border-left-color: #8e44ad !important; }
 .aide-item[style*="orange"] { border-left-color: #e67e22 !important; }
 .aide-item[style*="red"]    { border-left-color: #e74c3c !important; }

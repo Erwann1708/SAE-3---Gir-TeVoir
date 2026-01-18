@@ -1,184 +1,233 @@
-/* --- Base & Fix Footer --- */
+/* =========================================
+   1. RESET & STRUCTURE GLOBALE
+   ========================================= */
+
+/* IMPORTANT : On applique le border-box uniquement au contenu */
+.content-area, .content-area * {
+    box-sizing: border-box;
+}
+
 html, body {
     margin: 0;
     padding: 0;
-    height: 100%; /* Important pour le footer */
-    font-family: 'Segoe UI', sans-serif;
-    background-color: #f0f2f5;
-}
-
-body {
-    display: flex;
-    flex-direction: column;
+    font-family: 'Segoe UI', 'Roboto', Helvetica, Arial, sans-serif;
+    background-color: #f4f6f9; /* Gris bleuté moderne */
+    color: #2d3436;
     min-height: 100vh;
 }
 
-/* --- Header Violet (Standardisé) --- */
-.main-header {
-    background-color: #6c5ce7;
-    height: 60px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between; /* Pousse le logo à gauche et le menu à droite */
-    padding: 0 15px;
-    position: relative;
-    z-index: 3000;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-}
-
-.header-logo {
-    color: white;
-    font-size: 1.2rem;
-    font-weight: bold;
-    margin: 0;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
-.user-badge img {
-    width: 35px;
-    height: 35px;
-    background: white;
-    border-radius: 50%;
-    object-fit: cover;
-}
-
-.menu-burger {
-    background: none;
-    border: none;
+body {
+    padding-top: 70px;
     display: flex;
     flex-direction: column;
-    gap: 4px;
-    cursor: pointer;
-    padding: 0;
 }
 
-.menu-burger span {
-    width: 25px;
-    height: 3px;
-    background: white;
-    border-radius: 2px;
-}
-
-/* --- Zone de Contenu --- */
+/* Conteneur principal */
 .content-area {
-    padding: 15px;
+    padding: 20px 15px;
+    max-width: 800px; /* Plus large pour le questionnaire */
+    margin: 0 auto;
+    width: 100%;
     flex: 1;
-    box-sizing: border-box;
-}
-
-.simulator-box {
-    background-color: #cfd8dc;
-    border-radius: 10px;
-    padding: 20px;
     display: flex;
     flex-direction: column;
-    box-sizing: border-box;
-    height: 100%;
 }
 
-.breadcrumb {
-    font-size: 0.85rem;
-    font-weight: bold;
-    color: #455a64;
-    margin: 0 0 20px 0;
-}
-
-.breadcrumb a {
-    text-decoration: none;
-    color: #6c5ce7;
-}
-
-/* --- Formulaire --- */
-.form-container {
+/* =========================================
+   2. BOÎTE QUESTIONNAIRE (CARTE)
+   ========================================= */
+.simulator-box {
+    background-color: white;
+    border-radius: 16px;
+    padding: 30px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.05);
     flex-grow: 1;
     display: flex;
     flex-direction: column;
-    align-items: center;
+    border: 1px solid #f1f2f6;
+}
+
+/* Fil d'Ariane */
+.breadcrumb {
+    font-size: 0.9rem;
+    color: #95a5a6;
+    margin-bottom: 30px;
+}
+.breadcrumb a { color: #6c5ce7; text-decoration: none; font-weight: 600; }
+.separator { margin: 0 8px; color: #ccc; }
+
+/* =========================================
+   3. FORMULAIRE
+   ========================================= */
+.form-container {
     width: 100%;
     max-width: 600px;
     margin: 0 auto;
 }
 
 .form-title {
-    font-size: 1.5rem;
-    color: #263238;
-    margin-bottom: 25px;
+    font-size: 1.8rem;
+    color: #2d3436;
+    margin-bottom: 40px;
     text-align: center;
+    font-weight: 700;
 }
 
 .question-form { width: 100%; }
 
 .form-group {
-    margin-bottom: 20px;
-    background-color: rgba(255, 255, 255, 0.6);
-    padding: 15px;
+    margin-bottom: 25px;
+    background-color: white;
+    padding: 0;
     border-radius: 8px;
+    transition: background 0.3s;
 }
 
 .form-group label {
     display: block;
-    margin-bottom: 8px;
+    margin-bottom: 12px;
     font-weight: 600;
-    color: #37474f;
-    font-size: 0.95rem;
+    color: #2d3436;
+    font-size: 1rem;
+    line-height: 1.4;
 }
 
-/* Inputs */
+/* Inputs Texte / Nombre / Select */
 input[type="text"], input[type="number"], select {
     width: 100%;
-    padding: 12px;
-    border: 1px solid #b0bec5;
-    border-radius: 6px;
+    padding: 14px;
+    border: 2px solid #f1f2f6;
+    border-radius: 10px;
     font-size: 1rem;
-    box-sizing: border-box;
-    background-color: #fff;
-    transition: border-color 0.2s;
+    background-color: #fcfcfc;
+    transition: all 0.2s;
+    color: #2d3436;
 }
 
 input[type="text"]:focus, input[type="number"]:focus, select:focus {
     border-color: #6c5ce7;
+    background-color: white;
     outline: none;
-    box-shadow: 0 0 0 3px rgba(108, 92, 231, 0.1);
+    box-shadow: 0 0 0 4px rgba(108, 92, 231, 0.1);
 }
 
-/* Radio Buttons */
-.radio-group { display: flex; gap: 15px; }
+/* Radio Buttons (Style Bouton) */
+.radio-group {
+    display: flex;
+    gap: 15px;
+}
 
-.radio-option { flex: 1; cursor: pointer; position: relative; }
+.radio-option {
+    flex: 1;
+    cursor: pointer;
+    position: relative;
+}
+
 .radio-option input[type="radio"] { display: none; }
+
 .radio-option span {
-    display: block; text-align: center; padding: 10px;
-    background: white; border: 1px solid #b0bec5; border-radius: 6px;
-    color: #455a64; transition: all 0.2s;
-}
-.radio-option input[type="radio"]:checked + span {
-    background-color: #6c5ce7; color: white; border-color: #6c5ce7;
-    box-shadow: 0 2px 5px rgba(108, 92, 231, 0.3);
+    display: block;
+    text-align: center;
+    padding: 14px;
+    background: #f8f9fa;
+    border: 2px solid #f1f2f6;
+    border-radius: 10px;
+    color: #636e72;
+    font-weight: 600;
+    transition: all 0.2s;
 }
 
-.form-actions { margin-top: 20px; margin-bottom: 20px; text-align: center; }
+.radio-option input[type="radio"]:checked + span {
+    background-color: #6c5ce7;
+    color: white;
+    border-color: #6c5ce7;
+    box-shadow: 0 4px 15px rgba(108, 92, 231, 0.2);
+    transform: translateY(-2px);
+}
+
+.radio-option:hover span {
+    background-color: #eef2ff;
+    border-color: #dfe6e9;
+}
+
+/* Bouton Valider */
+.form-actions {
+    margin-top: 40px;
+    text-align: center;
+}
 
 .btn-start {
-    background-color: #6c5ce7; color: white; border: none; padding: 14px;
-    border-radius: 25px; font-weight: bold; font-size: 1rem; cursor: pointer;
-    width: 100%; max-width: 300px;
-    box-shadow: 0 4px 10px rgba(108, 92, 231, 0.3); transition: transform 0.2s;
+    background: linear-gradient(135deg, #6c5ce7, #8e44ad);
+    color: white;
+    border: none;
+    padding: 16px 40px;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 1.1rem;
+    cursor: pointer;
+    width: 100%;
+    max-width: 350px;
+    box-shadow: 0 10px 20px rgba(108, 92, 231, 0.2);
+    transition: all 0.3s;
 }
+
+.btn-start:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 30px rgba(108, 92, 231, 0.3);
+}
+
 .btn-start:active { transform: scale(0.98); }
 
-/* --- Utilitaires --- */
+/* --- Questions Conditionnelles (Cachées) --- */
 .hidden-question {
-    display: none; opacity: 0; transition: opacity 0.3s ease-in-out;
-    border-left: 4px solid #6c5ce7; background-color: #f1f2f6; margin-left: 20px;
+    display: none;
+    opacity: 0;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    border-left: 4px solid #6c5ce7;
+    padding-left: 20px;
+    margin-left: 10px;
+    margin-top: -10px; /* Colle un peu plus à la question parente */
 }
-.required-star { color: #e57373; font-weight: bold; margin-left: 4px; }
-.form-note { font-size: 0.9rem; color: #546e7a; margin-bottom: 15px; font-style: italic; }
-.form-group.error { border: 2px solid #e57373; background-color: #ffebee; animation: shake 0.3s ease-in-out; }
+
+/* Utilitaires */
+.required-star { color: #e74c3c; font-weight: bold; margin-left: 4px; }
+
+.form-note {
+    font-size: 0.9rem;
+    color: #95a5a6;
+    margin-top: 30px;
+    font-style: italic;
+    text-align: center;
+}
+
+/* Gestion des Erreurs */
+.form-group.error label { color: #e74c3c; }
+.form-group.error input, .form-group.error select { border-color: #e74c3c; background-color: #fff5f5; }
+.form-group.error .radio-option span { border-color: #e74c3c; background-color: #fff5f5; color: #e74c3c; }
 
 @keyframes shake {
     0%, 100% { transform: translateX(0); }
     25%, 75% { transform: translateX(-5px); }
     50% { transform: translateX(5px); }
+}
+.form-group.error { animation: shake 0.3s ease-in-out; }
+
+/* =========================================
+   4. RESPONSIVE DESKTOP
+   ========================================= */
+@media (min-width: 1024px) {
+    body { padding-top: 80px; }
+
+    .content-area {
+        justify-content: center; /* Centre verticalement */
+    }
+
+    .simulator-box {
+        flex-grow: 0;
+        margin: 20px auto;
+        padding: 50px;
+        min-height: auto;
+    }
+
+    .form-title { font-size: 2.2rem; }
 }
