@@ -6,6 +6,59 @@
     <title>Mon compte - GIR & te voir</title>
     <link rel="stylesheet" href="/view/design/accountstyle.css">
     <link rel="icon" type="image/png" href="../view/img/logo_app.png">
+    <style>
+        .family-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px;
+            border-bottom: 1px solid #eee;
+        }
+        .family-row.active {
+            background-color: #f0f4ff; /* Bleu très clair pour la famille active */
+            border-left: 4px solid #6c5ce7;
+        }
+        .family-info {
+            display: flex;
+            flex-direction: column;
+        }
+        .family-role {
+            font-size: 0.85em;
+            color: #666;
+        }
+        .btn-switch {
+            background-color: #fff;
+            border: 1px solid #6c5ce7;
+            color: #6c5ce7;
+            padding: 5px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.9em;
+        }
+        .btn-switch:hover {
+            background-color: #6c5ce7;
+            color: #fff;
+        }
+        .badge-active {
+            background-color: #6c5ce7;
+            color: white;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 0.8em;
+        }
+        .create-family-form {
+            padding: 15px;
+            background-color: #fafafa;
+            margin-top: 10px;
+            border-top: 1px dashed #ccc;
+        }
+        .input-inline {
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            width: 70%;
+        }
+    </style>
 </head>
 <body>
 
@@ -50,14 +103,66 @@
         <?php endif; ?>
 
         <div class="accordion">
-            <div class="accordion-header purple" onclick="toggleAccordion('family-list')">
+            <div class="accordion-header purple" onclick="toggleAccordion('families-list')">
                 <div class="header-left">
-                    <img src="https://cdn-icons-png.flaticon.com/512/681/681494.png" class="header-icon" alt="famille">
-                    <span class="header-title">Votre famille</span>
+                    <svg class="header-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                        <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                    </svg>
+                    <span class="header-title">Mes Familles</span>
                 </div>
                 <svg class="chevron-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
             </div>
-            <div id="family-list" class="accordion-content open">
+            <div id="families-list" class="accordion-content">
+                
+                <?php if (!empty($familles)): ?>
+                    <?php foreach ($familles as $f): ?>
+                        <?php 
+                            $isActive = (isset($currentFamilleId) && $f['famille_id'] == $currentFamilleId);
+                        ?>
+                        <div class="family-row <?= $isActive ? 'active' : '' ?>">
+                            <div class="family-info">
+                                <strong class="name">
+                                    <?= htmlspecialchars($f['nom']) ?>
+                                    <?php if($isActive): ?>
+                                        <span class="badge-active">Active</span>
+                                    <?php endif; ?>
+                                </strong>
+                                <span class="family-role">Mon rôle : <?= htmlspecialchars($f['role']) ?></span>
+                            </div>
+
+                            <?php if(!$isActive): ?>
+                                <form action="../controler/account.ctrl.php" method="POST">
+                                    <input type="hidden" name="action" value="changer_famille">
+                                    <input type="hidden" name="famille_id" value="<?= $f['famille_id'] ?>">
+                                    <button type="submit" class="btn-switch">Basculer</button>
+                                </form>
+                            <?php endif; ?>
+                        </div>
+                    <?php endforeach; ?>
+                <?php else: ?>
+                    <p style="padding:10px;">Aucune famille trouvée.</p>
+                <?php endif; ?>
+
+                <div class="create-family-form">
+                    <h4>Créer une nouvelle famille</h4>
+                    <form action="../controler/account.ctrl.php" method="POST" style="display:flex; gap:10px;">
+                        <input type="hidden" name="action" value="creer_famille">
+                        <input type="text" name="nom_famille" placeholder="Nom de la nouvelle famille..." required class="input-inline">
+                        <button type="submit" class="btn-add-member" style="margin:0;">Créer</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <div class="accordion">
+            <div class="accordion-header purple-light" onclick="toggleAccordion('members-list')">
+                <div class="header-left">
+                    <img src="https://cdn-icons-png.flaticon.com/512/681/681494.png" class="header-icon" alt="famille">
+                    <span class="header-title">Membres (Famille active)</span>
+                </div>
+                <svg class="chevron-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </div>
+            <div id="members-list" class="accordion-content open">
                 <?php if (empty($membres)): ?>
                     <p style="padding:15px; text-align:center; color:#666;">Votre famille est vide. Ajoutez des membres !</p>
                 <?php else: ?>
@@ -70,7 +175,11 @@
                                 </span>
                                 <span class="role-badge"><?= htmlspecialchars($m['role']) ?></span>
                             </div>
-                            <?php if($m['email'] !== $user->getEmail()): ?>
+                            <?php 
+                                // Protection : Seul l'admin peut supprimer (si nécessaire)
+                                // Ou on laisse ouvert comme dans ton code initial
+                                if($m['email'] !== $user->getEmail()): 
+                            ?>
                                 <button type="button" class="btn-icon-delete" title="Supprimer">
                                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e74c3c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
                                 </button>

@@ -153,5 +153,29 @@ class FamilleDAO {
             return [];
         }
     }
+
+
+    
+    /**
+     * Récupère toutes les familles associées à un utilisateur donné.
+     * @param int $userId L'ID de l'utilisateur.
+     * @return array Un tableau associatif contenant les familles et les rôles de l'utilisateur.
+     */
+    public function getToutesLesFamilles(int $userId): array {
+        $sql = "SELECT f.famille_id, f.nom, mf.role 
+                FROM famille f
+                JOIN membre_famille mf ON f.famille_id = mf.famille_id
+                WHERE mf.utilisateur_id = :uid
+                ORDER BY f.nom ASC";
+        
+        try {
+            $stmt = $this->dal->prepare($sql);
+            $stmt->execute(['uid' => $userId]);
+            return $stmt->fetchAll(PDO::FETCH_ASSOC);
+        } catch (PDOException $e) {
+            error_log("Erreur getToutesLesFamilles : " . $e->getMessage());
+            return [];
+        }
+    }
 }
 ?>
