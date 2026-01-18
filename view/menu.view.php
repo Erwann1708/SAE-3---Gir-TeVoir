@@ -1,3 +1,5 @@
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
 <style>
 .main-header {
     background-color: #6c5ce7;
@@ -89,6 +91,7 @@
     border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
+/* Modification ici : l'icône est maintenant gérée par FontAwesome, on garde le style de base */
 .nav-icon { width: 30px; margin-right: 15px; text-align: center; }
 
 @media (min-width: 1024px) {
@@ -132,7 +135,7 @@
         height: 65px;
         padding: 0 15px;
         font-size: 0.8rem;
-        gap: 2px; /* Réduit pour laisser de la place au trait */
+        gap: 5px; /* Un peu plus d'espace entre icône et texte */
         min-width: 90px;
         position: relative;
         transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
@@ -140,7 +143,7 @@
 
     .nav-icon {
         margin-right: 0;
-        font-size: 1.4rem;
+        font-size: 1.2rem; /* Taille adaptée pour le desktop */
         transition: transform 0.3s ease;
     }
 
@@ -196,42 +199,39 @@ body { padding-top: 60px; }
     <span></span><span></span><span></span>
   </div>
 
-    
-
   <nav id="sideMenu" class="side-nav">
     <div class="side-nav-content">
       <?php $current = basename($_SERVER['PHP_SELF']); ?>
-     <?php $current = basename($_SERVER['PHP_SELF']); ?>
 
-<a href="../controler/home.ctrl.php"
-   class="nav-item <?= ($current === 'home.ctrl.php') ? 'active' : '' ?>">
-   <span class="nav-icon">🏠</span> <span>Accueil</span>
-</a>
+        <a href="../controler/home.ctrl.php"
+           class="nav-item <?= ($current === 'home.ctrl.php') ? 'active' : '' ?>">
+           <i class="fa-solid fa-house nav-icon"></i> <span>Accueil</span>
+        </a>
 
-<a href="../controler/simulator.ctrl.php"
-   class="nav-item <?= ($current === 'simulator.ctrl.php') ? 'active' : '' ?>">
-   <span class="nav-icon">❓</span> <span>Simulateur</span>
-</a>
+        <a href="../controler/simulator.ctrl.php"
+           class="nav-item <?= ($current === 'simulator.ctrl.php') ? 'active' : '' ?>">
+           <i class="fa-solid fa-circle-question nav-icon"></i> <span>Simulateur</span>
+        </a>
 
-<a href="../controler/budget.ctrl.php"
-   class="nav-item <?= ($current === 'budget.ctrl.php') ? 'active' : '' ?>">
-   <span class="nav-icon">💳</span> <span>Budget</span>
-</a>
+        <a href="../controler/budget.ctrl.php"
+           class="nav-item <?= ($current === 'budget.ctrl.php') ? 'active' : '' ?>">
+           <i class="fa-solid fa-credit-card nav-icon"></i> <span>Budget</span>
+        </a>
 
-<a href="../controler/aides.ctrl.php"
-   class="nav-item <?= ($current === 'aides.ctrl.php') ? 'active' : '' ?>">
-   <span class="nav-icon">📋</span> <span>Aides financières</span>
-</a>
+        <a href="../controler/aides.ctrl.php"
+           class="nav-item <?= ($current === 'aides.ctrl.php') ? 'active' : '' ?>">
+           <i class="fa-solid fa-hand-holding-dollar nav-icon"></i> <span>Aides financières</span>
+        </a>
 
-<a href="../controler/document.ctrl.php"
-   class="nav-item <?= ($current === 'document.ctrl.php') ? 'active' : '' ?>">
-   <span class="nav-icon">📁</span> <span>Documents</span>
-</a>
+        <a href="../controler/document.ctrl.php"
+           class="nav-item <?= ($current === 'document.ctrl.php') ? 'active' : '' ?>">
+           <i class="fa-solid fa-folder-open nav-icon"></i> <span>Documents</span>
+        </a>
 
-<a href="../controler/account.ctrl.php"
-   class="nav-item <?= ($current === 'account.ctrl.php') ? 'active' : '' ?>">
-   <span class="nav-icon">👤</span> <span>Mon compte</span>
-</a>
+        <a href="../controler/account.ctrl.php"
+           class="nav-item <?= ($current === 'account.ctrl.php') ? 'active' : '' ?>">
+           <i class="fa-solid fa-user nav-icon"></i> <span>Mon compte</span>
+        </a>
 
     </div>
   </nav>

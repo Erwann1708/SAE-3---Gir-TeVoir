@@ -199,3 +199,52 @@ body {
     transform: translateX(-50%) translateY(-20px);
 }
 
+dialog {
+            position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            margin: 0; width: 90%; max-width: 400px; padding: 25px;
+            border: none; border-radius: 12px; background: white;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3); z-index: 1000;
+        }
+        dialog::backdrop { background: rgba(0, 0, 0, 0.5); backdrop-filter: blur(2px); }
+        .btn-action { background: none; border: none; cursor: pointer; font-size: 1.1rem; transition: 0.2s; color: #555; }
+        .btn-action:hover { transform: scale(1.2); color: #000; }
+        .text-green { color: #2ecc71; font-weight: bold; }
+        .text-red { color: #e74c3c; font-weight: bold; }
+        #displayDate { text-transform: capitalize; font-weight: bold; min-width: 150px; text-align: center; display: inline-block; }
+        
+        /* Ajustement icônes */
+        .icon-box { font-size: 1.2em; margin-right: 5px; }
+
+
+        
+        /* 1. Le texte s'adapte à la taille du cercle */
+        .balance-circle .amount {
+            /* clamp(min, ideal, max) : réduit la police si l'écran ou le texte change */
+            font-size: clamp(1rem, 5vw, 2.5rem); 
+            line-height: 1.2;
+            text-align: center;
+            /* Casse le mot si vraiment trop long (ex: milliards) pour rester dans le cercle */
+            word-wrap: break-word; 
+            max-width: 100%;
+        }
+
+        /* 2. Empêcher les prix de casser les cartes de catégories */
+        .category-card .item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .price {
+            white-space: nowrap;       /* Interdit le retour à la ligne */
+            overflow: hidden;          /* Cache ce qui dépasse */
+            text-overflow: ellipsis;   /* Ajoute "..." si trop long */
+            max-width: 100px;          /* Largeur max avant de couper */
+            font-size: 0.95em;
+        }
+
+        /* 3. Sécurité pour l'historique sur mobile */
+        .history-body li {
+            flex-wrap: nowrap;
+        }
