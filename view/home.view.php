@@ -28,9 +28,10 @@
           <div class="card-header">
              <h3 class="card-title">Simulateur d’aides</h3>
           </div>
-          <div class="card-body">
+          <div class="card-body simulator-body">
             <div class="card-text">
-                <p>Découvrez les aides auxquelles vous avez droit en quelques clics.</p>
+                <h3>Vérifiez vos droits</h3>
+                <p>Découvrez les aides auxquelles vous avez droit en quelques clics grâce à notre simulateur simplifié.</p>
                 <button class="btn-main" onclick="window.location.href='/controler/simulator.ctrl.php'">Lancer la simulation</button>
             </div>
             <img src="https://cdn-icons-png.flaticon.com/512/2454/2454282.png" alt="Aides" class="card-icon">
@@ -45,29 +46,27 @@
             <?php if (isset($mesAlertes) && !empty($mesAlertes)): ?>
                 <?php foreach ($mesAlertes as $alerte): ?>
                     <?php 
-                        // On prend la date de rappel (alerte)
+                        // Calcul Date Limite (Rappel + 7j)
                         $dateRappel = new DateTime($alerte['date_rappel']);
-                        
-                        // On ajoute 7 jours pour afficher la date de "Renouvellement" (Date limite)
                         $dateLimite = clone $dateRappel; 
                         $dateLimite->modify('+7 days');
-
                         $dateFr = $dateLimite->format('d/m/Y');
                         
-                        // Si la date limite est passée, c'est rouge. Sinon vert.
-                        $styleDate = ($dateLimite <= new DateTime()) ? 'color:#e74c3c;' : 'color:#27ae60;';
+                        // Couleur Rouge si dépassé
+                        $now = new DateTime();
+                        $classDate = ($dateLimite < $now) ? 'date-alert style="background:#ffeaa7; color:#d63031;"' : 'date-alert style="background:#e0f7fa; color:#0097a7;"';
                     ?>
                     <li>
                         <div class="alert-info">
                             <span class="alert-name"><?php echo htmlspecialchars($alerte['nom']); ?></span>
-                            <span class="alert-desc">Date limite de renouvellement :</span>
+                            <span class="alert-desc">Renouvellement avant le :</span>
                         </div>
-                        <span class="date-alert" style="<?php echo $styleDate; ?>"><?php echo $dateFr; ?></span>
+                        <span class="<?= $classDate ?>"><?php echo $dateFr; ?></span>
                     </li>
                 <?php endforeach; ?>
             <?php else: ?>
                 <li class="empty-state">
-                    <img src="https://cdn-icons-png.flaticon.com/512/748/748151.png" width="40" style="opacity:0.3; margin-bottom:10px;">
+                    <i class="fa-regular fa-bell-slash"></i>
                     <p>Aucune alerte pour le moment.</p>
                 </li>
             <?php endif; ?>
@@ -78,26 +77,37 @@
           <div class="card-header">
              <h3 class="card-title">Profil aidé</h3>
           </div>
-          <div class="profile-layout">
-            <div class="profile-pic-box">
-               <img src="https://cdn-icons-png.flaticon.com/512/1144/1144760.png" alt="Photo" class="profile-avatar">
-            </div>
-            <div class="profile-details">
-                <p><span class="label">Prénom :</span> Testeur</p>
-                <p><span class="label">Nom :</span> Exemple</p>
-                <p><span class="label">Statut :</span> Aidant familial</p>
-                <p><span class="label">GIR :</span> 2</p>
-            </div>
+          <div class="card-body">
+              <?php if (isset($leAide) && $leAide): ?>
+                  <div class="profile-layout">
+                    <img src="https://cdn-icons-png.flaticon.com/512/1144/1144760.png" alt="Photo" class="profile-avatar">
+                    <div class="profile-details">
+                        <p><span class="label">Prénom :</span> <strong><?= htmlspecialchars($leAide['prenom']) ?></strong></p>
+                        <p><span class="label">Nom :</span> <strong><?= htmlspecialchars($leAide['nom']) ?></strong></p>
+                        <p><span class="label">Email :</span> <?= htmlspecialchars($leAide['email']) ?></p>
+                        <p><span class="label">Rôle :</span> <span style="color:#6c5ce7; font-weight:bold;">Aidé</span></p>
+                    </div>
+                  </div>
+              <?php else: ?>
+                  <div class="empty-state">
+                      <i class="fa-solid fa-user-plus"></i>
+                      <p>Aucun profil "Aidé" défini.</p>
+                      <a href="/controler/account.ctrl.php" style="color:#6c5ce7; font-weight:bold; font-size:0.9em;">Ajouter un membre</a>
+                  </div>
+              <?php endif; ?>
           </div>
         </section>
 
         <section class="card chat-card">
             <div class="card-header purple-header">
-                <h3 class="card-title"><span class="bot-icon">🤖</span> Une question ?</h3>
+                <h3 class="card-title"><span style="font-size:1.2em; margin-right:5px;">🤖</span> Assistant Virtuel</h3>
             </div>
             <div class="chat-area">
+                <div class="chat-messages" style="display:flex; align-items:center; justify-content:center; color:#b2bec3;">
+                    <p>Posez-moi une question sur vos aides...</p>
+                </div>
                 <div class="chat-input-wrapper">
-                    <input type="text" placeholder="Posez votre question ici...">
+                    <input type="text" placeholder="Écrivez votre message...">
                     <button class="btn-send"><i class="fas fa-paper-plane"></i></button>
                 </div>
             </div>

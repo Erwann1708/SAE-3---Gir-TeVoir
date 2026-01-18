@@ -1,265 +1,357 @@
 /* =========================================
-   RESET & GLOBAL
+   1. RESET & STRUCTURE GLOBALE
    ========================================= */
 html, body {
     margin: 0;
     padding: 0;
     font-family: 'Segoe UI', 'Roboto', Helvetica, Arial, sans-serif;
-    background-color: #f0f2f5; 
-    color: #2c3e50;
+    background-color: #f4f6f9; /* Gris bleuté très léger */
+    color: #2d3436;
     min-height: 100vh;
 }
 
 body {
-    padding-top: 80px;
+    padding-top: 70px; /* Espace pour le header */
     display: flex;
     flex-direction: column;
 }
 
-/* =========================================
-   GRID LAYOUT
-   ========================================= */
+/* Conteneur principal */
 .home-container {
-    padding: 20px;
+    padding: 20px 15px;
     max-width: 1200px;
     margin: 0 auto;
     width: 100%;
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
-    gap: 20px;
-    flex: 1; 
-}
-
-/* Version PC (Tablette et +) */
-@media (min-width: 900px) {
-    .home-container {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        grid-template-rows: auto auto;
-        gap: 30px;
-    }
+    gap: 25px;
+    flex: 1;
 }
 
 /* =========================================
-   STYLE DES CARTES (MODERNE)
+   2. STYLE DES CARTES (MODERNE & UNIFIÉ)
    ========================================= */
 .card {
     background: #ffffff;
     border-radius: 16px;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    border: 1px solid #f1f2f6;
     overflow: hidden;
     display: flex;
     flex-direction: column;
-    transition: transform 0.2s ease;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    height: 100%; /* Important pour l'alignement */
 }
 
 .card:hover {
-    transform: translateY(-3px); 
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
 }
 
 /* En-tête de carte */
 .card-header {
-    padding: 15px 20px;
-    border-bottom: 1px solid #f1f1f1;
+    padding: 18px 25px;
+    border-bottom: 1px solid #f8f9fa;
+    background: white;
 }
+
+/* Header Violet (pour Chatbot ou Profil) */
+.purple-header {
+    background: linear-gradient(135deg, #6c5ce7, #a29bfe);
+    border-bottom: none;
+}
+.purple-header .card-title { color: white; }
 
 .card-title {
     margin: 0;
-    font-size: 1.1rem;
+    font-size: 1rem;
     font-weight: 700;
-    color: #34495e;
+    color: #636e72;
     text-transform: uppercase;
     letter-spacing: 0.5px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
 }
 
 /* Corps de carte */
 .card-body {
     padding: 25px;
+    flex: 1; /* Remplit l'espace restant */
+    display: flex; /* Active Flexbox pour gérer le contenu */
+    flex-direction: column;
+}
+
+/* =========================================
+   3. SPÉCIFICITÉS DES CARTES
+   ========================================= */
+
+/* --- A. CARTE SIMULATEUR --- */
+/* Disposée en flex row pour mettre texte à gauche et image à droite */
+.card-body.simulator-body {
     display: flex;
+    flex-direction: row; 
     align-items: center;
     justify-content: space-between;
+    gap: 20px;
 }
 
-/* --- CARTE SIMULATEUR --- */
+.card-text h3 {
+    margin-top: 0;
+    font-size: 1.4rem;
+    color: #2d3436;
+}
+
 .card-text p {
     font-size: 1rem;
-    color: #7f8c8d;
-    margin-bottom: 20px;
-    line-height: 1.5;
+    color: #636e72;
+    margin-bottom: 25px;
+    line-height: 1.6;
 }
 
+/* --- CHANGEMENT 1 : Réduction taille logo --- */
 .card-icon {
-    width: 80px;
-    opacity: 0.9;
+    width: 90px; /* Réduit (était 120px) */
+    opacity: 1;
+    filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1));
 }
 
 .btn-main {
-    background: linear-gradient(135deg, #6c5ce7, #a29bfe);
+    background: #6c5ce7;
     color: white;
+    text-decoration: none;
     border: none;
-    padding: 12px 28px;
+    padding: 12px 30px;
     border-radius: 50px;
     font-weight: 600;
     cursor: pointer;
     box-shadow: 0 4px 15px rgba(108, 92, 231, 0.3);
     transition: all 0.3s;
+    display: inline-block;
 }
 
 .btn-main:hover {
-    background: linear-gradient(135deg, #5b4cc4, #8e44ad);
+    background: #5b4cc4;
     transform: scale(1.05);
+    box-shadow: 0 6px 20px rgba(108, 92, 231, 0.4);
 }
 
-/* --- CARTE ALERTES (LISTE JOLIE) --- */
+/* --- B. CARTE ALERTES --- */
 .alert-list {
     list-style: none;
     padding: 0;
     margin: 0;
+    flex: 1; /* Prend toute la hauteur disponible */
 }
 
 .alert-list li {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 15px 20px;
-    border-bottom: 1px solid #f8f9fa;
+    padding: 15px 0;
+    border-bottom: 1px solid #f1f2f6;
+    margin-left: 30px;
+    margin-right: 30px;
 }
-
 .alert-list li:last-child { border-bottom: none; }
-.alert-list li:hover { background-color: #fbfbfb; }
 
-.alert-info {
-    display: flex;
-    flex-direction: column;
-}
-
-.alert-name {
-    font-weight: bold;
-    color: #2c3e50;
-}
-
-.alert-desc {
-    font-size: 0.85rem;
-    color: #95a5a6;
-}
+.alert-info { display: flex; flex-direction: column; gap: 4px; }
+.alert-name { font-weight: 600; color: #2d3436; font-size: 0.95rem; }
+.alert-desc { font-size: 0.85rem; color: #b2bec3; }
 
 .date-alert {
     font-weight: 700;
-    font-size: 0.95rem;
-    background: #ecf0f1;
-    padding: 5px 10px;
-    border-radius: 8px;
+    font-size: 0.8rem;
+    background: #ffeaa7; /* Jaune pâle */
+    color: #d63031;      /* Rouge */
+    padding: 6px 12px;
+    border-radius: 20px;
+    white-space: nowrap;
 }
+
 
 .empty-state {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 40px;
+    display: flex;           /* Active Flexbox */
+    flex-direction: column;  /* Empile icône et texte */
+    align-items: center;     /* Centre horizontalement */
+    justify-content: center; /* Centre verticalement */
+    text-align: center;
+    padding: 30px;
     color: #bdc3c7;
-    font-style: italic;
+    height: 100%;            /* Remplit la hauteur de la carte */
+    min-height: 150px;       /* Hauteur minimale pour l'esthétique */
 }
 
-/* --- CARTE PROFIL --- */
+.empty-state i { 
+    font-size: 2.5rem; 
+    margin-bottom: 15px; 
+    display: block; 
+}
+
+/* --- C. CARTE PROFIL --- */
 .profile-layout {
     display: flex;
+    flex-direction: column; /* Mobile : Vertical */
     align-items: center;
-    padding: 25px;
-    gap: 30px;
+    justify-content: center;
+    text-align: center;
+    gap: 15px;
+    height: 100%;
 }
 
 .profile-avatar {
-    width: 100px;
-    height: 100px;
+    width: 90px;
+    height: 90px;
     border-radius: 50%;
-    border: 4px solid #f1f3f5;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    border: 3px solid #dfe6e9;
+    padding: 3px;
+    background: white;
 }
 
-.profile-details p {
-    margin: 8px 0;
-    font-size: 0.95rem;
-}
-
+.profile-details p { margin: 8px 0; font-size: 0.95rem; }
 .profile-details .label {
-    color: #95a5a6;
-    font-size: 0.85rem;
+    color: #b2bec3;
+    font-size: 0.75rem;
     text-transform: uppercase;
-    margin-right: 10px;
-    font-weight: bold;
+    font-weight: 700;
+    display: block;
+    margin-bottom: 2px;
 }
 
-/* --- CARTE CHATBOT --- */
-.purple-header {
-    background: #6c5ce7;
-    border-bottom: none;
-}
-
-.purple-header .card-title {
-    color: white;
-}
-
+/* --- D. CARTE CHATBOT --- */
 .chat-area {
     padding: 20px;
     background-color: #fdfdfd;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    height: 100%;
+}
+
+.chat-messages {
+    flex: 1;
+    min-height: 150px;
+    background: #f8f9fa;
+    border-radius: 12px;
+    padding: 15px;
+    font-size: 0.9rem;
+    color: #636e72;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .chat-input-wrapper {
-    background: #f1f3f5;
+    background: white;
+    border: 1px solid #dfe6e9;
     border-radius: 50px;
-    padding: 8px 15px;
+    padding: 5px 5px 5px 20px;
     display: flex;
     align-items: center;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.03);
 }
 
 .chat-input-wrapper input {
     border: none;
     background: transparent;
     flex: 1;
-    padding: 10px;
     outline: none;
+    font-size: 0.95rem;
+    color: #2d3436;
 }
 
 .btn-send {
     background: #6c5ce7;
     color: white;
     border: none;
-    width: 35px;
-    height: 35px;
+    width: 40px;
+    height: 40px;
     border-radius: 50%;
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
+    transition: background 0.2s;
+}
+.btn-send:hover { background: #5a4bcf; }
+
+
+/* =========================================
+   4. RESPONSIVE DESKTOP (PC > 1024px)
+   ========================================= */
+@media (min-width: 1024px) {
+    body { padding-top: 80px; }
+
+    .home-container {
+        display: grid;
+        grid-template-columns: 2fr 1fr; /* 2/3 pour gauche, 1/3 pour droite */
+        grid-template-rows: auto auto;
+        gap: 30px;
+        align-items: stretch; /* Les cartes s'étirent à la même hauteur */
+    }
+
+    /* 1. Simulateur */
+    .card:nth-child(1) {
+        grid-column: 1;
+        grid-row: 1;
+        min-height: 250px;
+    }
+    
+    .card-body.simulator-body {
+        padding: 40px;
+    }
+    
+    .card-text h3 { font-size: 1.8rem; }
+    
+    /* --- CHANGEMENT 3 : Réduction taille logo PC --- */
+    .card-icon { width: 130px; } /* Réduit (était 180px) */
+
+    /* 2. Alertes */
+    .card:nth-child(2) {
+        grid-column: 1;
+        grid-row: 2;
+    }
+
+    /* 3. Profil */
+    .card:nth-child(3) {
+        grid-column: 2;
+        grid-row: 1;
+    }
+    
+    .profile-layout {
+        flex-direction: row; 
+        text-align: left;
+        padding: 20px;
+    }
+    
+    .profile-avatar { width: 70px; height: 70px; }
+
+    /* 4. Chatbot */
+    .card:nth-child(4) {
+        grid-column: 2;
+        grid-row: 2;
+        /* height: 100% est déjà géré par align-items: stretch */
+    }
 }
 
-.btn-send:hover { background: #5b4cc4; }
-
-/******** Message flash pour le feed back *************/
-
-/* Couleurs selon le type */
-.flash.success { background-color: #4caf50; }
-.flash.error { background-color: #f44336; }
-.flash.info { background-color: #505457; }
-
+/* =========================================
+   5. MESSAGES FLASH
+   ========================================= */
 #flash-message {
     position: fixed;
     top: 90px;
     left: 50%;
-    transform: translateX(-50%) translateY(0);
+    transform: translateX(-50%);
     padding: 15px 30px;
-    border-radius: 6px;
-    color: #fff;
+    border-radius: 50px;
+    color: white;
     font-weight: 600;
-    z-index: 99999;
-    opacity: 1;
-    transition: opacity 0.5s ease, transform 0.5s ease;
+    z-index: 9999;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    animation: fadeInDown 0.5s ease;
 }
+.flash.success { background-color: #00b894; }
+.flash.error { background-color: #ff7675; }
 
-/* disparition */
-#flash-message.fade-out {
-    opacity: 0;
-    transform: translateX(-50%) translateY(-20px);
-}
+@keyframes fadeInDown { from { opacity: 0; transform: translate(-50%, -20px); } to { opacity: 1; transform: translate(-50%, 0); } }

@@ -1,423 +1,354 @@
+/* =========================================
+   1. RESET & BASE
+   ========================================= */
 form[name="formAccount"] {
     display: contents;
 }
 
-/* --- Base --- */
 body {
-    background-color: #f0f2f5;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f6f9; /* Gris très léger, plus moderne */
+    font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', sans-serif;
     margin: 0;
     padding-top: 70px;
+    color: #34495e;
 }
 
 /* --- Fil d'Ariane --- */
-.breadcrumb { padding: 10px 20px; font-size: 0.85rem; color: #7f8c8d; }
-.breadcrumb a { color: #6c5ce7; text-decoration: none; font-weight: bold; }
-.breadcrumb .separator { margin: 0 5px; }
+.breadcrumb {
+    padding: 15px 20px;
+    font-size: 0.9rem;
+    color: #95a5a6;
+    background: white;
+    border-bottom: 1px solid #eee;
+    margin-bottom: 20px;
+}
+.breadcrumb a { color: #6c5ce7; text-decoration: none; font-weight: 600; }
+.breadcrumb .separator { margin: 0 8px; color: #ccc; }
+
+/* =========================================
+   2. MOBILE FIRST (Design par défaut)
+   ========================================= */
+
+/* --- Conteneur Principal Mobile --- */
+.content-area {
+    padding: 0 15px 30px;
+}
 
 /* --- Header Profil --- */
 .profile-header {
     text-align: center;
-    margin: 20px 0 30px;
+    margin-bottom: 30px;
+    background: white;
+    padding: 30px;
+    border-radius: 16px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
 }
+
 .avatar-large {
-    width: 110px;
-    height: 110px;
-    background: #dff9fb;
+    width: 100px;
+    height: 100px;
+    background: #eef2ff; /* Bleu très pâle */
     border-radius: 50%;
-    margin: 0 auto 10px;
+    margin: 0 auto 15px;
     display: flex;
     align-items: center;
     justify-content: center;
-    border: 1px solid #6c5ce7;
+    border: 3px solid white;
+    box-shadow: 0 4px 10px rgba(108, 92, 231, 0.2); /* Ombre violette douce */
 }
-.avatar-large img { width: 70px; }
-.user-name { font-size: 1.3rem; font-weight: bold; color: #2c3e50; }
-.edit-icon { font-size: 1rem; cursor: pointer; margin-left: 5px; }
+.avatar-large img { width: 60px; }
 
-/* --- Accordéons --- */
+.user-name {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #2d3436;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.icon-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #b2bec3;
+    transition: color 0.3s;
+    font-size: 1rem;
+}
+.icon-btn:hover { color: #6c5ce7; }
+
+/* --- Accordéons / Cartes --- */
 .accordion {
-    margin: 0 15px 15px;
+    background: white;
+    margin-bottom: 20px;
     border-radius: 12px;
     overflow: hidden;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    border: 1px solid #f1f2f6;
 }
+
 .accordion-header {
-    padding: 15px;
+    padding: 18px 20px;
     color: white;
     display: flex;
     justify-content: space-between;
     align-items: center;
     cursor: pointer;
+    transition: background 0.3s;
 }
-.header-left { display: flex; align-items: center; gap: 10px; }
-.header-icon { width: 24px; filter: brightness(0) invert(1); }
-.header-icon-plus { font-size: 1.4rem; }
-.header-title { font-weight: bold; font-size: 1rem; }
 
-.accordion-header.purple { background: #6c5ce7; }
-.accordion-header.purple-light { background: #8e82ee; }
+.header-left { display: flex; align-items: center; gap: 12px; }
+.header-icon { font-size: 1.1rem; }
+.header-title { font-weight: 600; font-size: 1.05rem; }
 
+.accordion-header.purple { background: linear-gradient(135deg, #6c5ce7, #8e44ad); }
+.accordion-header.purple-light { background: linear-gradient(135deg, #a29bfe, #6c5ce7); }
+
+.accordion-header:hover { opacity: 0.95; }
+
+/* Animation Accordéon */
 .accordion-content {
-    background: white;
-    display: none;
-}
-.accordion-content.open { display: block; }
-
-/* --- Membres Famille --- */
-.member-item {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 12px 15px;
-    border-bottom: 1px solid #f1f2f6;
-}
-.member-info { display: flex; flex-direction: column; }
-.member-info .name { font-weight: bold; font-size: 0.95rem; }
-.member-info small { color: #7f8c8d; font-size: 0.8rem; }
-
-.btn-delete {
-    background: #e74c3c;
-    color: white;
-    border: none;
-    padding: 6px 15px;
-    border-radius: 20px;
-    font-size: 0.85rem;
-    font-weight: bold;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    gap: 5px;
-}
-
-/* --- Ajouter Membre --- */
-.add-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 15px;
-    border-bottom: 1px solid #f1f2f6;
-    font-weight: 500;
-}
-.btn-add-member {
-    background: #6c5ce7;
-    color: white;
-    border: none;
-    padding: 6px 15px;
-    border-radius: 20px;
-    font-weight: bold;
-    cursor: pointer;
-}
-
-
-/* Espacement du conteneur global */
-.logout-container {
-    margin-top: 40px;      /* Espace au dessus (séparer de la liste famille) */
-    margin-bottom: 20px;   /* Espace en bas de page */
-    display: flex;         /* Active le mode Flexbox */
-    flex-direction: column;/* Empile les éléments verticalement */
-    gap: 15px;             /* AJOUT CLÉ : Crée un espace de 15px entre les boutons */
-    margin-left: 20px;
-    margin-right: 20px;
-}
-
-
-
-.btn-logout {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 15px;
-    background-color: #6c5ce7;
-    color: white;
-    text-decoration: none;
-    padding: 15px;
-    border-radius: 10px;
-    font-weight: bold;
-    font-size: 1.1rem;
-    border: none;
-    width: 100%;
-    box-sizing: border-box;
-}
-.logout-svg { width: 24px; height: 24px; }
-
-/* --- Modale --- */
-.modal {
-    position: fixed;
-    top: 0; left: 0; width: 100%; height: 100%;
-    background: rgba(0,0,0,0.5);
-    display: none;
-    align-items: center;
-    justify-content: center;
-    z-index: 2000;
-}
-.modal-card {
-    background: #e8eaf6;
-    padding: 25px;
-    border-radius: 12px;
-    width: 85%;
-    max-width: 350px;
-    border: 2px solid #6c5ce7;
-    text-align: center;
-}
-.modal-card input {
-    width: 100%;
-    padding: 10px;
-    margin: 20px 0;
-    border-radius: 8px;
-    border: 1px solid #ccc;
-    box-sizing: border-box;
-}
-.modal-footer { display: flex; justify-content: space-between; gap: 10px; }
-.btn-cancel { background: #e74c3c; flex: 1; color: white; border: none; padding: 10px; border-radius: 8px; font-weight: bold; cursor: pointer; }
-.btn-send { background: #6c5ce7; flex: 1; color: white; border: none; padding: 10px; border-radius: 8px; font-weight: bold; cursor: pointer; }
-
-/* --- Animation Accordéon Mobile --- */
-
-/* 1. État fermé : on cache le contenu avec max-height */
-.accordion-content {
-    display: block; /* On remplace display: none par block pour permettre l'animation */
+    display: block;
     max-height: 0;
     overflow: hidden;
     transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
     background: white;
 }
-
-/* 2. État ouvert : on donne une hauteur suffisante */
 .accordion-content.open {
-    max-height: 1000px; /* Valeur arbitraire haute pour laisser le contenu se dérouler */
-    border-top: 1px solid #f1f2f6;
+    max-height: 2000px; /* Assez grand pour tout contenu */
 }
 
-/* 3. Animation du chevron (optionnel) */
-.chevron {
-    display: inline-block;
-    transition: transform 0.3s ease;
+/* --- Liste Familles & Membres --- */
+.family-row, .member-item, .add-row {
+    padding: 15px 20px;
+    border-bottom: 1px solid #f8f9fa;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.family-row:last-child, .member-item:last-child { border-bottom: none; }
+
+.family-row.active {
+    background-color: #f9f8ff;
+    border-left: 4px solid #6c5ce7;
 }
 
-/* Ajoute cette classe au header via JS pour faire tourner le chevron */
-.accordion-header.active .chevron {
-    transform: rotate(180deg);
+.family-info, .member-info { display: flex; flex-direction: column; gap: 3px; }
+.name { font-weight: 600; font-size: 1rem; color: #2d3436; }
+.family-role, .role-badge { font-size: 0.85rem; color: #636e72; }
+
+/* Badges & Boutons */
+.badge-active {
+    background-color: #e0f7fa;
+    color: #0097a7;
+    padding: 3px 8px;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: bold;
+    margin-left: 8px;
+    text-transform: uppercase;
 }
 
-.footer{
-    display: none;
+.btn-switch {
+    background-color: white;
+    border: 1px solid #dcdde1;
+    color: #2d3436;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
 }
-
-
-.btn-danger {
-    background-color: #e74c3c !important; /* Rouge */
+.btn-switch:hover {
+    background-color: #6c5ce7;
     color: white;
-    transition: background-color 0.3s;
+    border-color: #6c5ce7;
 }
 
-.btn-danger:hover {
-    background-color: #c0392b !important; /* Rouge plus foncé au survol */
+.btn-icon-action {
+    background: #f1f2f6;
+    border: none;
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: #636e72;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+.btn-icon-action.edit:hover { background: #dff9fb; color: #0984e3; }
+.btn-icon-action.delete:hover { background: #ffeaa7; color: #d63031; }
+
+.family-actions { display: flex; gap: 8px; }
+
+/* Formulaire Ajout / Rejoindre */
+.create-family-form {
+    padding: 20px;
+    background-color: #f8f9fa;
+    border-top: 1px solid #eee;
+}
+.create-family-form h4 { margin: 0 0 10px; font-size: 0.95rem; color: #2d3436; }
+
+.input-inline {
+    padding: 10px;
+    border: 1px solid #dfe6e9;
+    border-radius: 6px;
+    width: 100%;
+    margin-right: 10px;
+}
+
+.btn-add-member {
+    background: #6c5ce7;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.3s;
+}
+.btn-add-member:hover { background: #5a4bcf; }
+
+/* --- Logout Zone --- */
+.logout-container {
+    margin-top: 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.btn-logout {
+    display: flex; align-items: center; justify-content: center;
+    padding: 14px;
+    border-radius: 8px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+}
+
+/* Bouton Déconnexion (Gris/Bleu) */
+.btn-logout:first-child {
+    background: white;
+    color: #2d3436;
+    border: 1px solid #dfe6e9;
+}
+.btn-logout:first-child:hover {
+    background: #f1f2f6;
+    transform: translateY(-2px);
+}
+
+/* Bouton Supprimer (Rouge) */
+.btn-logout.btn-danger {
+    background-color: #ff7675;
+    color: white;
+}
+.btn-logout.btn-danger:hover {
+    background-color: #d63031;
+    box-shadow: 0 4px 10px rgba(214, 48, 49, 0.3);
 }
 
 /* =========================================
-   VERSION PC (Dès 1024px)
+   3. DESKTOP (PC) - LAYOUT GRILLE
    ========================================= */
 @media (min-width: 1024px) {
-    /* 1. Fond et Structure Globale */
-    body {
-        background-color: #f0f2f5; /* Couleur de fond de page */
-        padding-top: 65px; /* Hauteur du header PC */
-    }
+    body { padding-top: 80px; }
 
     .content-area {
-        background-color: #b0bec5; /* Fond gris bleuté de la zone contenu */
-        margin: 20px auto;
-        padding: 40px;
-        border-radius: 8px;
-        max-width: 1800px;
-        min-height: 85vh;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px 50px;
         
-        /* Grille principale calquée sur la maquette */
         display: grid;
-        grid-template-columns: 1fr 1fr; 
-        grid-template-rows: auto auto auto;
-        gap: 30px 60px;
+        grid-template-columns: 350px 1fr; /* Colonne gauche fixe, droite flexible */
+        grid-template-rows: auto 1fr;
+        gap: 30px;
         align-items: start;
     }
 
-    /* 2. Fil d'Ariane */
+    /* Fil d'ariane sur toute la largeur */
     .breadcrumb {
-        grid-column: 1 / span 2; /* Prend toute la largeur en haut */
-        margin-bottom: 20px;
+        grid-column: 1 / -1;
+        background: transparent;
+        border: none;
+        padding: 0;
+        margin-bottom: 10px;
     }
 
-    /* 3. Colonne de GAUCHE (Profil + Famille) */
+    /* --- Colonne GAUCHE (Profil Fixe) --- */
     .profile-header {
         grid-column: 1;
         grid-row: 2;
-        text-align: center;
+        position: sticky;
+        top: 100px; /* Reste visible au scroll */
+        height: fit-content;
     }
 
-    .avatar-large {
-        width: 220px; /* Taille augmentée */
-        height: 220px;
-        background-color: #dff9fb;
-        margin: 0 auto 15px;
-    }
-
-    .accordion:has(#family-list) {
-        grid-column: 1;
-        grid-row: 3;
-        width: 100%;
-        margin: 0;
-    }
-
-    /* 4. Colonne de DROITE (Ajout + Déconnexion) */
-    .accordion:has(#add-member) {
-        grid-column: 2;
-        grid-row: 2;
-        margin: 0;
-    }
-
-    /* Espacement du conteneur global */
+    /* Logout sous le profil sur PC */
     .logout-container {
-        margin-top: 40px;      /* Espace au dessus (séparer de la liste famille) */
-        margin-bottom: 20px;   /* Espace en bas de page */
-        display: flex;         /* Active le mode Flexbox */
-        flex-direction: column;/* Empile les éléments verticalement */
-        gap: 15px;             /* AJOUT CLÉ : Crée un espace de 15px entre les boutons */
+        margin-top: 20px;
     }
 
-    .btn-logout {
-        width: 100%;
-        justify-content: flex-start; /* Icône à gauche */
-        padding-left: 20px;
+    /* --- Colonne DROITE (Contenu) --- */
+    /* On groupe tous les accordéons dans la colonne droite */
+    .accordion {
+        grid-column: 2;
+        margin-bottom: 25px;
     }
 
-    /* 5. Système d'Animation et Correction du bug */
-    .accordion-content {
-        display: block !important; /* On force le block pour l'animation */
-        max-height: 0;
-        overflow: hidden;
-        transition: max-height 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-        background: white;
-    }
-
-    .accordion-content.open {
-        max-height: 1000px; /* Hauteur max pour permettre le déploiement */
-        border-top: 1px solid #eee;
-    }
-
-    /* Rotation du chevron */
-    .chevron {
-        transition: transform 0.1s ease;
-    }
-
-    .accordion-header.active .chevron {
-        transform: rotate(180deg);
-    }
-
-    .footer {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        bottom: 0;
-        width: 100%;
-        height: 60px;
-        background-color: #cbd5e0;
-        color: #4a5568;
-        font-size: 14px;
-        letter-spacing: 2px;
-    }
+    /* Ajustement visuel des accordéons sur PC */
+    .accordion-header { padding: 20px 25px; }
+    .accordion-content.open { border-top: 1px solid #eee; }
+    
+    .create-family-form { display: flex; align-items: center; justify-content: space-between; }
+    .create-family-form form { flex: 1; display: flex; justify-content: flex-end; }
+    .input-inline { width: 300px; }
 }
 
-/******** Message flash pour le feed back *************/
+/* =========================================
+   4. MODALES & MESSAGES
+   ========================================= */
+.modal {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.6); backdrop-filter: blur(3px);
+    display: none;
+    align-items: center; justify-content: center;
+    z-index: 2000;
+}
+.modal-card {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    width: 90%; max-width: 400px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    animation: slideUp 0.3s ease;
+}
+@keyframes slideUp { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
 
-/* Couleurs selon le type */
-.flash.success { background-color: #4caf50; }
-.flash.error { background-color: #f44336; }
-.flash.info { background-color: #505457; }
+.modal-card h3 { margin-top: 0; color: #6c5ce7; }
+.modal-card input, .modal-card select {
+    width: 100%; padding: 12px; margin: 10px 0 20px;
+    border: 1px solid #dfe6e9; border-radius: 8px;
+    box-sizing: border-box;
+    font-size: 1rem;
+}
 
+.modal-footer { display: flex; gap: 15px; }
+.btn-cancel { background: #dfe6e9; color: #636e72; flex: 1; border: none; padding: 12px; border-radius: 8px; font-weight: bold; cursor: pointer; }
+.btn-send { background: #6c5ce7; color: white; flex: 1; border: none; padding: 12px; border-radius: 8px; font-weight: bold; cursor: pointer; }
+
+/* Messages Flash */
 #flash-message {
-    position: fixed;
-    top: 90px;
-    left: 50%;
-    transform: translateX(-50%) translateY(0);
-    padding: 15px 30px;
-    border-radius: 6px;
-    color: #fff;
-    font-weight: 600;
-    z-index: 99999;
-    opacity: 1;
-    transition: opacity 0.5s ease, transform 0.5s ease;
+    position: fixed; top: 20px; right: 20px;
+    padding: 15px 25px; border-radius: 8px;
+    color: white; font-weight: 600;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    z-index: 10000;
+    animation: slideInRight 0.5s ease;
 }
-
-/* disparition */
-#flash-message.fade-out {
-    opacity: 0;
-    transform: translateX(-50%) translateY(-20px);
-}
-
-
-.family-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 10px;
-            border-bottom: 1px solid #eee;
-        }
-        .family-row.active {
-            background-color: #f0f4ff;
-            border-left: 4px solid #6c5ce7;
-        }
-        .family-info {
-            display: flex;
-            flex-direction: column;
-        }
-        .family-role {
-            font-size: 0.85em;
-            color: #666;
-        }
-        .btn-switch {
-            background-color: #fff;
-            border: 1px solid #6c5ce7;
-            color: #6c5ce7;
-            padding: 5px 10px;
-            border-radius: 4px;
-            cursor: pointer;
-            font-size: 0.9em;
-        }
-        .btn-switch:hover { background-color: #6c5ce7; color: #fff; }
-        .badge-active {
-            background-color: #6c5ce7;
-            color: white;
-            padding: 2px 8px;
-            border-radius: 10px;
-            font-size: 0.8em;
-        }
-        .create-family-form {
-            padding: 15px;
-            background-color: #fafafa;
-            margin-top: 10px;
-            border-top: 1px dashed #ccc;
-        }
-        .input-inline {
-            padding: 8px;
-            border: 1px solid #ddd;
-            border-radius: 4px;
-            width: 70%;
-        }
-        /* Nouveaux styles pour les boutons d'action famille */
-        .family-actions {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-        .btn-icon-action {
-            background: none;
-            border: none;
-            cursor: pointer;
-            font-size: 1.1em;
-            padding: 5px;
-            color: #95a5a6;
-            transition: color 0.2s;
-        }
-        .btn-icon-action.edit:hover { color: #3498db; }
-        .btn-icon-action.delete:hover { color: #e74c3c; }
-
+@keyframes slideInRight { from { transform: translateX(100%); } to { transform: translateX(0); } }
