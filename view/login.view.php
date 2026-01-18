@@ -22,7 +22,7 @@
     <form class="form" action="../controler/login.ctrl.php" method="POST">
       <div class="input-group">
         <span class="icon">✉️</span>
-        <input type="email" name="mail" placeholder="Adresse mail" required>
+        <input type="email" name="mail" placeholder="Adresse mail" required value="<?= isset($saisie['mail']) ? htmlspecialchars($saisie['mail']) : '' ?>">
       </div>
 
       <div class="input-group">

@@ -27,22 +27,26 @@
       
       <div class="input-group">
         <span class="icon">👤</span>
-        <input type="text" name="prenom" placeholder="Prénom" required>
+        <input type="text" name="prenom" placeholder="Prénom" required 
+               value="<?= isset($saisie['prenom']) ? htmlspecialchars($saisie['prenom']) : '' ?>">
       </div>
 
       <div class="input-group">
         <span class="icon">👤</span>
-        <input type="text" name="nom" placeholder="Nom" required>
+        <input type="text" name="nom" placeholder="Nom" required 
+               value="<?= isset($saisie['nom']) ? htmlspecialchars($saisie['nom']) : '' ?>">
       </div>
 
       <div class="input-group">
         <span class="icon">📧</span>
-        <input type="email" name="mail" placeholder="Email" required>
+        <input type="email" name="mail" placeholder="Email" required 
+               value="<?= isset($saisie['mail']) ? htmlspecialchars($saisie['mail']) : '' ?>">
       </div>
 
       <div class="input-group">
         <span class="icon">👨‍👩‍👧‍👦</span>
-        <input type="text" name="nom_famille" placeholder="Nom de votre famille" required>
+        <input type="text" name="nom_famille" placeholder="Nom de votre famille" required 
+               value="<?= isset($saisie['nom_famille']) ? htmlspecialchars($saisie['nom_famille']) : '' ?>">
       </div>
 
       <div class="input-group">
@@ -98,8 +102,6 @@
     <p class="footer-text">Vous avez déjà un compte ? <a href="/controler/login.ctrl.php"><strong>Se connecter</strong></a></p>
   </div>
 
-
-
   <script>
       document.addEventListener('DOMContentLoaded', function() {
           const link = document.getElementById('link-cgu');
@@ -108,8 +110,6 @@
 
           link.addEventListener('click', function() {
               checkbox.disabled = false;
-              
-              
               label.classList.remove('cgu-disabled');
               label.style.cursor = 'pointer';
               label.removeAttribute('title');

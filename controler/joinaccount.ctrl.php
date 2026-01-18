@@ -13,36 +13,53 @@ $familleDao = new FamilleDAO();
 $invitationDao = new InvitationDAO();
 $feedback = "";
 
+// 1. Initialisation pour éviter les erreurs "undefined index"
+$saisie = [
+    'code_invitation' => '',
+    'nom' => '',
+    'prenom' => '',
+    'mail' => ''
+];
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $code = $_POST['code_invitation'] ?? '';
     $nom = $_POST['nom'] ?? '';
     $prenom = $_POST['prenom'] ?? '';
-    $mailSaisi = $_POST['mail'] ?? ''; // L'email saisi par l'utilisateur
+    $mailSaisi = $_POST['mail'] ?? ''; 
     $mdp = $_POST['mdp'] ?? '';
 
-    // 1. Vérif du code
+    // 2. Sauvegarde de la saisie (sauf le mot de passe)
+    $saisie = [
+        'code_invitation' => $code,
+        'nom' => $nom,
+        'prenom' => $prenom,
+        'mail' => $mailSaisi
+    ];
+
+    // 3. Vérif du code
     $invit = $invitationDao->getByCode($code);
 
     if ($invit) {
-        // 2. SÉCURITÉ : On vérifie que l'email saisi est bien celui invité
+        // SÉCURITÉ : On vérifie que l'email saisi est bien celui invité
         if (strtolower(trim($invit['email'])) === strtolower(trim($mailSaisi))) {
             
             if ($userDao->getByEmail($mailSaisi) === null) {
-                // 3. Création
+                // Création
                 $newUser = new Utilisateur($nom, $prenom, $mailSaisi, $mdp);
                 $newUser->hacherEtFixerMotDePasse($mdp);
                 
                 if ($userDao->save($newUser, "INVIT")) {
                     $userDao->verifierEtActiver($mailSaisi, "INVIT");
                     
-                    // 4. Ajout Famille
+                    // Ajout Famille
                     $famille = $familleDao->findFamilleById($invit['famille_id']);
                     
-                    // Mapping Rôle
+                    // Mapping Rôle (si nécessaire, sinon gardez votre logique existante)
+                    // Note: Assurez-vous que votre Enum Role est bien inclus ou utilisez des strings
                     $roleStr = $invit['role_prevu'];
                     $roleEnum = match($roleStr) {
                         'AIDANT' => Role::AIDANT,
-                        'PROFESSIONNEL', 'PRO' => Role::PRO,
+                        'PROFESSIONNEL', 'PRO', 'AUTRE' => Role::PRO, // Adaptez selon vos constantes
                         'AIDE' => Role::AIDE,
                         default => Role::MEMBRE
                     };
@@ -70,5 +87,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 $view->assign('feedback', $feedback);
+$view->assign('saisie', $saisie); // Envoi des données saisies à la vue
 $view->display("joinaccount.view.php");
 ?>
