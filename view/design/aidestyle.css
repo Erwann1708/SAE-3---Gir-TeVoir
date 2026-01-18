@@ -1,241 +1,376 @@
-
-html, body {
-    height: 100%;
-    margin: 0;
-    padding: 0;
-}
-
-body {
-    background-color: #f4f7f6;
-    font-family: 'Segoe UI', sans-serif;
-    padding-top: 80px; 
-    color: #2c3e50;
-    display: flex;
-    flex-direction: column;
-    min-height: 100vh; 
+/* =========================================
+   1. RESET & STRUCTURE GLOBALE
+   ========================================= */
+* {
     box-sizing: border-box;
 }
 
+html, body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', 'Roboto', Helvetica, Arial, sans-serif;
+    background-color: #f4f6f9; /* Gris bleuté moderne */
+    color: #2d3436;
+    min-height: 100vh;
+}
+
+body {
+    padding-top: 70px;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Conteneur principal */
 .content-area {
-    flex: 1; 
+    padding: 20px 15px;
+    max-width: 1000px; /* Largeur contenue pour la lecture */
+    margin: 0 auto;
     width: 100%;
-    display: flex;           
-    flex-direction: column;  
+    flex: 1;
 }
 
-/* Breadcrumb "Pill" style */
-.breadcrumb { 
-    margin: 0 20px 20px 20px; 
-    font-size: 0.95rem; 
-    background: white; 
-    display: inline-block; 
-    padding: 8px 20px; 
-    border-radius: 50px; 
-    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+/* Fil d'Ariane */
+.breadcrumb {
+    padding: 0 0 20px 0;
+    font-size: 0.9rem;
+    color: #95a5a6;
 }
-.breadcrumb a { color: #6c5ce7; text-decoration: none; font-weight: bold; }
-.separator { color: #bdc3c7; margin: 0 10px; }
-.current { color: #7f8c8d; }
+.breadcrumb a { color: #6c5ce7; text-decoration: none; font-weight: 600; }
+.breadcrumb .separator { margin: 0 8px; color: #ccc; }
 
-/* Intro Card */
+/* =========================================
+   2. PAGE LISTE : INTRO & AIDES
+   ========================================= */
+
+/* --- Carte d'Introduction --- */
 .intro-card {
     background: linear-gradient(135deg, #6c5ce7, #a29bfe);
     color: white;
-    margin: 0 20px 30px 20px;
     padding: 30px;
-    border-radius: 20px;
-    box-shadow: 0 10px 25px rgba(108, 92, 231, 0.3);
+    border-radius: 16px;
+    box-shadow: 0 10px 25px rgba(108, 92, 231, 0.25);
     display: flex;
     justify-content: space-between;
     align-items: center;
+    margin-bottom: 30px;
+    position: relative;
+    overflow: hidden;
 }
-.intro-content h3 { margin: 0; font-size: 1.5rem; }
-.intro-img { width: 100px; filter: drop-shadow(0 5px 10px rgba(0,0,0,0.2)); }
 
-/* Liste des aides */
-.aides-container { display: flex; flex-direction: column; gap: 15px; margin: 0 20px; }
+.intro-content h3 { margin: 0 0 5px 0; font-size: 1.4rem; }
+.intro-img { 
+    width: 100px; 
+    filter: drop-shadow(0 5px 10px rgba(0,0,0,0.1)); 
+    flex-shrink: 0;
+}
+
+/* --- Liste des Aides --- */
+.aides-container {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
 
 .aide-item {
     background: white;
-    padding: 20px;
+    padding: 20px 25px;
     border-radius: 16px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.03);
     transition: transform 0.2s, box-shadow 0.2s;
-    border-left: 6px solid #ccc;
+    border: 1px solid #f1f2f6;
+    border-left: 5px solid #ccc; /* Couleur par défaut modifiée via PHP */
 }
-.aide-item:hover { transform: translateY(-3px); box-shadow: 0 8px 25px rgba(0,0,0,0.08); }
 
-.aide-title { font-weight: 800; font-size: 1.1rem; color: #2d3436; margin: 0 0 5px 0; }
-.aide-status { font-size: 0.9rem; color: #636e72; }
-
-/* Badges de statut dans la liste */
-.status-badge { 
-    padding: 5px 12px; border-radius: 20px; font-weight: bold; font-size: 0.85rem; letter-spacing: 0.5px; 
+.aide-item:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.06);
 }
-.status-badge.purple { background: #f3e5f5; color: #8e44ad; } /* À demander */
-.status-badge.orange { background: #fff3e0; color: #e67e22; } /* En attente */
-.status-badge.red    { background: #ffebee; color: #e74c3c; } /* Docs manquants */
-.status-badge.green  { background: #e8f5e9; color: #27ae60; } /* Reçu */
-.status-badge.gray   { background: #eceff1; color: #7f8c8d; } /* Archivé */
-.status-badge.blue   { background: #e3f2fd; color: #2980b9; } /* Renouvellement */
 
+.aide-title {
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: #2d3436;
+    margin: 0 0 8px 0;
+}
+
+/* Badges de statut */
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Couleurs des statuts (Utilisées aussi pour border-left) */
+.purple { background: #f3e5f5; color: #8e44ad; --border: #8e44ad; }
+.orange { background: #fff3e0; color: #e67e22; --border: #e67e22; }
+.red    { background: #ffebee; color: #e74c3c; --border: #e74c3c; }
+.green  { background: #e8f5e9; color: #27ae60; --border: #27ae60; }
+.gray   { background: #eceff1; color: #7f8c8d; --border: #7f8c8d; }
+.blue   { background: #e3f2fd; color: #2980b9; --border: #2980b9; }
+
+/* Variables CSS pour border-left dynamique */
+.aide-item[style*="purple"] { border-left-color: #8e44ad !important; }
+.aide-item[style*="orange"] { border-left-color: #e67e22 !important; }
+.aide-item[style*="red"]    { border-left-color: #e74c3c !important; }
+.aide-item[style*="green"]  { border-left-color: #27ae60 !important; }
+.aide-item[style*="gray"]   { border-left-color: #7f8c8d !important; }
+.aide-item[style*="blue"]   { border-left-color: #2980b9 !important; }
+
+.btn-ouvrir {
+    background: #6c5ce7;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 50px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(108, 92, 231, 0.2);
+    transition: all 0.2s;
+}
+.btn-ouvrir:hover { background: #5b4cc4; transform: scale(1.05); }
+
+
+/* =========================================
+   3. PAGE DÉTAIL
+   ========================================= */
+
+/* Bouton Retour */
+.btn-revenir {
+    background: transparent;
+    color: #636e72;
+    border: 1px solid #dfe6e9;
+    padding: 8px 20px;
+    border-radius: 50px;
+    margin-bottom: 20px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.2s;
+    display: inline-flex; align-items: center; gap: 8px;
+}
+.btn-revenir:hover { background: #f1f2f6; color: #2d3436; }
+
+/* En-tête détail */
+.detail-header {
+    background: #2d3436;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    border-radius: 16px 16px 0 0;
+    font-weight: 700;
+    font-size: 1.3rem;
+}
+
+.detail-card {
+    background: white;
+    padding: 30px;
+    border-radius: 0 0 16px 16px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+    margin-bottom: 30px;
+}
+
+/* Statut Actuel */
+.current-status-box {
+    background: #f8f9fa;
+    padding: 15px 20px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1rem;
+    color: #2d3436;
+    border: 1px solid #eee;
+}
+
+/* Infos Bloc */
+.info-block {
+    background: #eef2ff;
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    border-left: 4px solid #6c5ce7;
+}
+.info-block h4 { margin: 0 0 10px 0; color: #6c5ce7; font-size: 1rem; }
+
+/* --- Grille d'actions (Statuts) --- */
 .status-group {
-    display: flex; 
+    display: flex;
     flex-wrap: wrap;
-    gap: 10px; 
-    background: #f1f3f5; 
-    padding: 10px; 
+    gap: 10px;
+    background: #f1f3f5;
+    padding: 15px;
     border-radius: 16px;
+    margin-bottom: 25px;
 }
 
 .btn-statut-opt {
-    flex: 1 1 auto; /* S'adapte à la largeur */
-    min-width: 100px;
-    border: none; background: white; padding: 10px;
-    border-radius: 12px; font-weight: bold; color: #95a5a6; cursor: pointer;
+    flex: 1 1 140px; /* S'adapte, min 140px */
+    border: none;
+    background: white;
+    padding: 12px;
+    border-radius: 8px;
+    font-weight: 600;
+    color: #636e72;
+    cursor: pointer;
     transition: all 0.2s;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.03);
+    text-align: center;
 }
 
 .btn-statut-opt:hover { transform: translateY(-2px); }
 
-/* Couleurs actives pour les boutons */
-.btn-statut-opt.purple:hover, .btn-statut-opt.purple.active { background: #9b59b6; color: white; }
-.btn-statut-opt.orange:hover, .btn-statut-opt.orange.active { background: #e67e22; color: white; }
-.btn-statut-opt.red:hover,    .btn-statut-opt.red.active    { background: #e74c3c; color: white; }
-.btn-statut-opt.green:hover,  .btn-statut-opt.green.active  { background: #27ae60; color: white; }
-.btn-statut-opt.gray:hover,   .btn-statut-opt.gray.active   { background: #7f8c8d; color: white; }
-.status-badge { 
-    padding: 5px 12px; border-radius: 20px; font-weight: bold; font-size: 0.85rem; letter-spacing: 0.5px; 
-}
-.status-badge.orange { background: #fff3e0; color: #e67e22; }
-.status-badge.green  { background: #e8f5e9; color: #27ae60; }
-.status-badge.red    { background: #ffebee; color: #e74c3c; }
-.status-badge.blue   { background: #e3f2fd; color: #2980b9; }
+/* Couleurs au survol/active */
+.btn-statut-opt.purple:hover { background: #9b59b6; color: white; }
+.btn-statut-opt.orange:hover { background: #e67e22; color: white; }
+.btn-statut-opt.red:hover    { background: #e74c3c; color: white; }
+.btn-statut-opt.green:hover  { background: #27ae60; color: white; }
+.btn-statut-opt.gray:hover   { background: #95a5a6; color: white; }
 
-/* Bouton Ouvrir */
-.btn-ouvrir {
-    background: #6c5ce7; color: white; border: none; padding: 10px 24px;
-    border-radius: 50px; cursor: pointer; font-weight: bold;
-    box-shadow: 0 4px 10px rgba(108, 92, 231, 0.3); transition: all 0.2s;
-}
-.btn-ouvrir:hover { background: #5b4cc4; transform: scale(1.05); }
-
-/* --- DETAIL SECTION --- */
-#section-detail { margin: 0 20px; animation: slideIn 0.3s ease-out; }
-@keyframes slideIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
-
-.btn-revenir {
-    background: white; color: #6c5ce7; border: 2px solid #6c5ce7;
-    padding: 10px 25px; border-radius: 50px; margin-bottom: 20px; cursor: pointer;
-    font-weight: bold; transition: all 0.2s;
-}
-.btn-revenir:hover { background: #6c5ce7; color: white; }
-
-.detail-header {
-    background: #34495e; color: white; text-align: center; padding: 20px;
-    border-radius: 16px 16px 0 0; font-weight: 800; font-size: 1.3rem; letter-spacing: 1px;
-}
-
-.detail-card {
-    background: white; padding: 30px; border-radius: 0 0 16px 16px;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
-}
-
-.current-status-box {
-    background: #f8f9fa; padding: 15px; border-radius: 12px; margin-bottom: 25px;
-    display: flex; align-items: center; gap: 10px; font-size: 1.1rem;
-}
-.current-status-box i { font-size: 1.2rem; }
-.text-orange { color: #e67e22; } .text-green { color: #27ae60; } .text-red { color: #e74c3c; } .text-blue { color: #2980b9; }
-
-/* --- BOUTONS GOAT --- */
-.action-grid { display: flex; flex-direction: column; gap: 20px; }
-
-/* Gros boutons d'action (Ajouter doc, Supprimer) */
-.btn-goat {
-    width: 100%; border: none; padding: 15px; border-radius: 12px;
-    font-weight: 800; font-size: 1rem; cursor: pointer; display: flex;
-    align-items: center; justify-content: center; gap: 10px;
-    transition: all 0.2s; color: white;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-}
-.btn-goat:hover { transform: translateY(-2px); filter: brightness(1.1); }
-
-.bg-purple { background: linear-gradient(135deg, #a29bfe, #6c5ce7); }
-.bg-red    { background: linear-gradient(135deg, #ff7675, #d63031); }
-.bg-blue   { background: linear-gradient(135deg, #74b9ff, #0984e3); }
-
-/* Groupe de boutons statut (Radio style) */
-.status-group {
-    display: flex; gap: 10px; background: #f1f3f5; padding: 10px; border-radius: 50px;
-}
-
-.btn-statut-opt {
-    flex: 1; border: none; background: transparent; padding: 12px;
-    border-radius: 40px; font-weight: bold; color: #95a5a6; cursor: pointer;
-    transition: all 0.3s;
-}
-
-.btn-statut-opt:hover { background: rgba(255,255,255,0.5); }
-
-/* Couleurs actives pour les statuts - CORRIGÉ */
-.btn-statut-opt.orange:hover, .btn-statut-opt.orange.active { 
-    background: #e67e22; color: white; box-shadow: 0 4px 10px rgba(230, 126, 34, 0.3); 
-}
-.btn-statut-opt.green:hover,  .btn-statut-opt.green.active  { 
-    background: #27ae60; color: white; box-shadow: 0 4px 10px rgba(39, 174, 96, 0.3); 
-}
-.btn-statut-opt.red:hover,    .btn-statut-opt.red.active    { 
-    background: #e74c3c; color: white; box-shadow: 0 4px 10px rgba(231, 76, 60, 0.3); 
-}
-
-/* Formulaire Rappel */
+/* --- Zone Documents & Actions --- */
 .rappel-box {
-    background: #f8f9fa; padding: 20px; border-radius: 16px; border: 2px dashed #bdc3c7;
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    border: 2px dashed #dfe6e9;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.rappel-title { 
+    font-weight: 700; color: #2d3436; display: block; margin-bottom: 15px; 
+}
+
+/* Gros boutons (Upload / Site / Delete) */
+.btn-goat {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 12px 25px;
+    border-radius: 8px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    border: none;
+    transition: all 0.2s;
+    font-size: 0.95rem;
+    color: white;
+    width: 100%;
     margin-top: 10px;
 }
-.rappel-title { font-weight: bold; margin-bottom: 15px; color: #555; display: block;}
+.btn-goat:hover { opacity: 0.9; transform: translateY(-2px); }
+
+.bg-purple { background-color: #6c5ce7; }
+.bg-teal   { background-color: #00b894; }
+.bg-red    { background-color: #ff7675; }
+
+/* =========================================
+   4. MODALES (Dialog)
+   ========================================= */
+dialog {
+    border: none;
+    border-radius: 16px;
+    padding: 30px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+    width: 90%;
+    max-width: 500px;
+    background: white;
+    animation: fadeIn 0.3s ease;
+}
+dialog::backdrop { background: rgba(0,0,0,0.6); backdrop-filter: blur(2px); }
+
+@keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+/* Contenu Modale */
+.toggle-section {
+    margin-bottom: 15px;
+    padding: 15px;
+    background: #f8f9fa;
+    border-radius: 10px;
+    border: 1px solid #eee;
+    transition: background 0.3s;
+}
+.toggle-section.active {
+    background: #e8f5e9;
+    border-color: #27ae60;
+}
+
+.row-check {
+    display: flex; align-items: center; gap: 10px;
+    cursor: pointer; font-weight: 600; color: #2d3436;
+}
+
+.hidden-fields {
+    display: none;
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px dashed #ccc;
+}
+
 .input-goat {
-    padding: 10px 15px; border-radius: 8px; border: 1px solid #dfe6e9;
-    margin-right: 10px; outline: none; transition: border 0.3s;
-}
-.input-goat:focus { border-color: #6c5ce7; }
-.btn-create-rappel {
-    background: #0984e3; color: white; border: none; padding: 10px 20px;
-    border-radius: 8px; font-weight: bold; cursor: pointer; transition: background 0.2s;
-}
-.btn-create-rappel:hover { background: #74b9ff; }
-
-.bg-teal { background: linear-gradient(135deg, #1abc9c, #16a085); }
-
-/******** Message flash pour le feed back *************/
-
-/* Couleurs selon le type */
-.flash.success { background-color: #4caf50; }
-.flash.error { background-color: #f44336; }
-.flash.info { background-color: #505457; }
-
-#flash-message {
-    position: fixed;
-    top: 90px;
-    left: 50%;
-    transform: translateX(-50%) translateY(0);
-    padding: 15px 30px;
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #dfe6e9;
     border-radius: 6px;
-    color: #fff;
-    font-weight: 600;
-    z-index: 99999;
-    opacity: 1;
-    transition: opacity 0.5s ease, transform 0.5s ease;
+    margin-top: 5px;
+    margin-bottom: 10px;
 }
 
-/* disparition */
-#flash-message.fade-out {
-    opacity: 0;
-    transform: translateX(-50%) translateY(-20px);
+.btn-create-rappel {
+    background: #27ae60;
+    color: white;
+    border: none;
+    padding: 10px 25px;
+    border-radius: 6px;
+    font-weight: 700;
+    cursor: pointer;
 }
 
+/* =========================================
+   5. MESSAGES FLASH
+   ========================================= */
+#flash-message {
+    position: fixed; top: 90px; left: 50%; transform: translateX(-50%);
+    padding: 12px 24px; border-radius: 50px; color: white; font-weight: 600;
+    z-index: 9999; box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    animation: slideDown 0.5s ease;
+}
+@keyframes slideDown { from { opacity: 0; transform: translate(-50%, -20px); } to { opacity: 1; transform: translate(-50%, 0); } }
+
+.flash.success { background-color: #00b894; }
+.flash.error { background-color: #ff7675; }
+.flash.info { background-color: #636e72; }
+
+/* =========================================
+   6. RESPONSIVE DESKTOP
+   ========================================= */
+@media (min-width: 1024px) {
+    body { padding-top: 80px; }
+    
+    .intro-content h3 { font-size: 1.8rem; }
+    .intro-img { width: 140px; }
+    
+    /* Layout boutons détail */
+    .action-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+    }
+    
+    /* Le bloc de statut prend toute la largeur */
+    .status-group { grid-column: 1 / -1; }
+    .info-block { grid-column: 1 / -1; }
+    
+    /* Documents et Suppression côte à côte */
+    .rappel-box { margin-bottom: 0; }
+    .bg-red { height: fit-content; } /* Aligné avec box document */
+}
