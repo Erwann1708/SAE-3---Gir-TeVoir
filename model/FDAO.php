@@ -42,11 +42,48 @@ class FamilleDAO {
     }
     
     public function delete(int $familleId): bool {
-        $sql = "DELETE FROM famille WHERE famille_id = :id";
         try {
+            $this->dal->beginTransaction();
+
+            // 1. Supprimer les membres
+            $sqlMembres = "DELETE FROM membre_famille WHERE famille_id = :id";
+            $this->dal->prepare($sqlMembres)->execute(['id' => $familleId]);
+
+            // 2. Supprimer les invitations
+            $sqlInvit = "DELETE FROM invitation WHERE famille_id = :id";
+            $this->dal->prepare($sqlInvit)->execute(['id' => $familleId]);
+
+            // 3. Gérer le Budget (plus complexe car il a des dépenses, projets, aides...)
+            // On récupère d'abord l'ID du budget
+            $stmtB = $this->dal->prepare("SELECT budget_id FROM budget WHERE famille_id = :id");
+            $stmtB->execute(['id' => $familleId]);
+            $budget = $stmtB->fetch();
+
+            if ($budget) {
+                $bid = $budget['budget_id'];
+                // Supprimer dépendances du budget (Dépenses, Projets, Aides...)
+                $this->dal->prepare("DELETE FROM depense WHERE budget_id = :bid")->execute(['bid' => $bid]);
+                $this->dal->prepare("DELETE FROM projet WHERE budget_id = :bid")->execute(['bid' => $bid]);
+                
+                // Pour les aides, c'est encore plus profond (fichiers, alertes...), 
+                // le CASCADE SQL est vraiment recommandé ici !
+                $this->dal->prepare("DELETE FROM aide WHERE budget_id = :bid")->execute(['bid' => $bid]);
+                
+                // Enfin le budget
+                $this->dal->prepare("DELETE FROM budget WHERE budget_id = :bid")->execute(['bid' => $bid]);
+            }
+
+            // 4. Enfin, supprimer la famille
+            $sql = "DELETE FROM famille WHERE famille_id = :id";
             $stmt = $this->dal->prepare($sql);
-            return $stmt->execute(['id' => $familleId]);
+            $stmt->execute(['id' => $familleId]);
+
+            $this->dal->commit();
+            return true;
+
         } catch (PDOException $e) {
+            $this->dal->rollBack();
+            error_log("Erreur suppression famille: " . $e->getMessage());
             return false;
         }
     }

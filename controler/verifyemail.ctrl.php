@@ -53,7 +53,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if ($user) {
             $_SESSION['user_id'] = $user->getId();
             $_SESSION['user_nom'] = $user->getNom();
-            header("Location: home.ctrl.php");
+            header("Location: choixFamille.ctrl.php");
             exit();
         }
     } else {

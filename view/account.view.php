@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mon compte - GIR & te voir</title>
     <link rel="stylesheet" href="/view/design/accountstyle.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="icon" type="image/png" href="../view/img/logo_app.png">
     <style>
         .family-row {
@@ -15,7 +16,7 @@
             border-bottom: 1px solid #eee;
         }
         .family-row.active {
-            background-color: #f0f4ff; /* Bleu très clair pour la famille active */
+            background-color: #f0f4ff;
             border-left: 4px solid #6c5ce7;
         }
         .family-info {
@@ -35,10 +36,7 @@
             cursor: pointer;
             font-size: 0.9em;
         }
-        .btn-switch:hover {
-            background-color: #6c5ce7;
-            color: #fff;
-        }
+        .btn-switch:hover { background-color: #6c5ce7; color: #fff; }
         .badge-active {
             background-color: #6c5ce7;
             color: white;
@@ -58,6 +56,23 @@
             border-radius: 4px;
             width: 70%;
         }
+        /* Nouveaux styles pour les boutons d'action famille */
+        .family-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .btn-icon-action {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1.1em;
+            padding: 5px;
+            color: #95a5a6;
+            transition: color 0.2s;
+        }
+        .btn-icon-action.edit:hover { color: #3498db; }
+        .btn-icon-action.delete:hover { color: #e74c3c; }
     </style>
 </head>
 <body>
@@ -67,20 +82,10 @@
       include_once(__DIR__ . '/menu.view.php'); 
     ?>
 
-    <?php /****Pour les feedback****/
-    if(isset($_SESSION['feedback'])): ?>
-        <div id="flash-message" class="flash <?= $_SESSION['feedback'][1] ?>">
-            <?= htmlspecialchars($_SESSION['feedback'][0]) ?>
-        </div>
-        <?php unset($_SESSION['feedback']);?>
-    <?php endif; ?>
-
     <main class="content-area">
         <nav class="breadcrumb">
             <a href="/controler/home.ctrl.php">Accueil</a> 
-            <span class="separator">
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
-            </span> 
+            <span class="separator"><i class="fa-solid fa-chevron-right" style="font-size: 0.8em;"></i></span> 
             <span class="current">Mon compte</span>
         </nav>
         
@@ -91,7 +96,7 @@
             <h2 class="user-name">
                 <?php echo htmlspecialchars($user->getPrenom() . ' ' . $user->getNom()); ?>
                 <button type="button" onclick="openEditModal()" class="icon-btn" title="Modifier">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6c5ce7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+                    <i class="fa-solid fa-pen-to-square"></i>
                 </button>
             </h2>
         </section>
@@ -105,13 +110,10 @@
         <div class="accordion">
             <div class="accordion-header purple" onclick="toggleAccordion('families-list')">
                 <div class="header-left">
-                    <svg class="header-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
-                        <polyline points="9 22 9 12 15 12 15 22"></polyline>
-                    </svg>
+                    <i class="fa-solid fa-users header-icon"></i>
                     <span class="header-title">Mes Familles</span>
                 </div>
-                <svg class="chevron-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                <i class="fa-solid fa-chevron-down chevron-icon"></i>
             </div>
             <div id="families-list" class="accordion-content">
                 
@@ -119,6 +121,7 @@
                     <?php foreach ($familles as $f): ?>
                         <?php 
                             $isActive = (isset($currentFamilleId) && $f['famille_id'] == $currentFamilleId);
+                            $isAdminOfThis = ($f['role'] === 'ADMIN');
                         ?>
                         <div class="family-row <?= $isActive ? 'active' : '' ?>">
                             <div class="family-info">
@@ -131,21 +134,37 @@
                                 <span class="family-role">Mon rôle : <?= htmlspecialchars($f['role']) ?></span>
                             </div>
 
-                            <?php if(!$isActive): ?>
-                                <form action="../controler/account.ctrl.php" method="POST">
-                                    <input type="hidden" name="action" value="changer_famille">
-                                    <input type="hidden" name="famille_id" value="<?= $f['famille_id'] ?>">
-                                    <button type="submit" class="btn-switch">Basculer</button>
-                                </form>
-                            <?php endif; ?>
+                            <div class="family-actions">
+                                <?php if(!$isActive): ?>
+                                    <form action="../controler/account.ctrl.php" method="POST" style="margin:0;">
+                                        <input type="hidden" name="action" value="changer_famille">
+                                        <input type="hidden" name="famille_id" value="<?= $f['famille_id'] ?>">
+                                        <button type="submit" class="btn-switch">Basculer</button>
+                                    </form>
+                                <?php endif; ?>
+
+                                <?php if($isAdminOfThis): ?>
+                                    <button type="button" class="btn-icon-action edit" title="Renommer" 
+                                            onclick="openRenameModal('<?= $f['famille_id'] ?>', '<?= htmlspecialchars($f['nom'], ENT_QUOTES) ?>')">
+                                        <i class="fa-solid fa-pen"></i>
+                                    </button>
+
+                                    <form action="../controler/account.ctrl.php" method="POST" style="margin:0;" onsubmit="return confirm('Attention ! Supprimer cette famille effacera toutes les données associées (budget, documents, membres...). Continuer ?');">
+                                        <input type="hidden" name="action" value="supprimer_famille">
+                                        <input type="hidden" name="famille_id" value="<?= $f['famille_id'] ?>">
+                                        <button type="submit" class="btn-icon-action delete" title="Supprimer la famille">
+                                            <i class="fa-solid fa-trash-can"></i>
+                                        </button>
+                                    </form>
+                                <?php endif; ?>
+                            </div>
                         </div>
                     <?php endforeach; ?>
                 <?php else: ?>
                     <p style="padding:10px;">Aucune famille trouvée.</p>
                 <?php endif; ?>
                 
-                <?php if (isset($_SESSION['role_famille']) && $_SESSION['role_famille'] === 'ADMIN'): ?>
-                    
+                <?php if ((isset($_SESSION['role_famille']) && $_SESSION['role_famille'] === 'ADMIN') || empty($familles)): ?>
                     <div class="create-family-form">
                         <h4>Créer une nouvelle famille</h4>
                         <form action="../controler/account.ctrl.php" method="POST" style="display:flex; gap:10px;">
@@ -154,21 +173,21 @@
                             <button type="submit" class="btn-add-member" style="margin:0;">Créer</button>
                         </form>
                     </div>
-
                 <?php endif; ?>
             </div>
         </div>
+
         <div class="accordion">
             <div class="accordion-header purple-light" onclick="toggleAccordion('members-list')">
                 <div class="header-left">
-                    <img src="https://cdn-icons-png.flaticon.com/512/681/681494.png" class="header-icon" alt="famille">
+                    <i class="fa-solid fa-user-group header-icon"></i>
                     <span class="header-title">Membres (Famille active)</span>
                 </div>
-                <svg class="chevron-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                <i class="fa-solid fa-chevron-down chevron-icon"></i>
             </div>
             <div id="members-list" class="accordion-content open">
                 <?php if (empty($membres)): ?>
-                    <p style="padding:15px; text-align:center; color:#666;">Votre famille est vide. Ajoutez des membres !</p>
+                    <p style="padding:15px; text-align:center; color:#666;">Votre famille est vide ou aucune famille sélectionnée.</p>
                 <?php else: ?>
                     <?php foreach ($membres as $m): ?>
                         <div class="member-item">
@@ -179,15 +198,6 @@
                                 </span>
                                 <span class="role-badge"><?= htmlspecialchars($m['role']) ?></span>
                             </div>
-                            <?php 
-                                // Protection : Seul l'admin peut supprimer (si nécessaire)
-                                // Ou on laisse ouvert comme dans ton code initial
-                                if($m['email'] !== $user->getEmail()): 
-                            ?>
-                                <button type="button" class="btn-icon-delete" title="Supprimer">
-                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e74c3c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-                                </button>
-                            <?php endif; ?>
                         </div>
                     <?php endforeach; ?>
                 <?php endif; ?>
@@ -197,47 +207,36 @@
         <div class="accordion">
             <div class="accordion-header purple-light" onclick="toggleAccordion('add-member')">
                 <div class="header-left">
-                    <svg class="header-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#6c5ce7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                    <i class="fa-solid fa-user-plus header-icon"></i>
                     <span class="header-title">Ajouter un membre</span>
                 </div>
-                <svg class="chevron-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                <i class="fa-solid fa-chevron-down chevron-icon"></i>
             </div>
             <div id="add-member" class="accordion-content">
                 <div class="add-row">
                     <span>Ajouter un aidant</span>
-                    <button type="button" class="btn-add-member" onclick="openInviteModal('AIDANT')">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:5px;"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
-                        Ajouter
-                    </button>
+                    <button type="button" class="btn-add-member" onclick="openInviteModal('AIDANT')">Ajouter</button>
                 </div>
                 <div class="add-row">
                     <span>Ajouter un professionnel</span>
-                    <button type="button" class="btn-add-member" onclick="openInviteModal('AUTRE')">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:5px;"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
-                        Ajouter
-                    </button>
+                    <button type="button" class="btn-add-member" onclick="openInviteModal('AUTRE')">Ajouter</button>
                 </div>
                 <div class="add-row">
                     <span>Ajouter un aidé</span>
-                    <button type="button" class="btn-add-member" onclick="openInviteModal('AIDE')">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:5px;"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
-                        Ajouter
-                    </button>
+                    <button type="button" class="btn-add-member" onclick="openInviteModal('AIDE')">Ajouter</button>
                 </div>
             </div>
         </div>
 
         <div class="logout-container">
             <a href="../controler/logout.ctrl.php" class="btn-logout">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:8px;"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
-                Déconnexion
+                <i class="fa-solid fa-right-from-bracket" style="margin-right:8px;"></i> Déconnexion
             </a>
             
             <form action="../controler/account.ctrl.php" method="POST" onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer définitivement votre compte ?');" style="width:100%;">
                 <input type="hidden" name="action" value="supprimer_compte">
                 <button type="submit" class="btn-logout btn-danger">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:8px;"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg>
-                    Supprimer le compte
+                    <i class="fa-solid fa-user-xmark" style="margin-right:8px;"></i> Supprimer le compte
                 </button>
             </form>
         </div>
@@ -257,7 +256,7 @@
                     <option value="AIDE">Aidé</option>
                 </select>
                 <div class="modal-footer">
-                    <button type="button" class="btn-cancel" onclick="closeInviteModal()">Annuler</button>
+                    <button type="button" class="btn-cancel" onclick="document.getElementById('inviteModal').style.display='none'">Annuler</button>
                     <button type="submit" class="btn-send">Envoyer</button>
                 </div>
             </form>
@@ -274,8 +273,26 @@
                 <label>Prénom :</label>
                 <input type="text" name="new_prenom" value="<?php echo htmlspecialchars($user->getPrenom()); ?>" required style="width:100%; padding:8px; margin-bottom:20px;">
                 <div class="modal-footer">
-                    <button type="button" class="btn-cancel" onclick="closeEditModal()">Annuler</button>
+                    <button type="button" class="btn-cancel" onclick="document.getElementById('editProfileModal').style.display='none'">Annuler</button>
                     <button type="submit" class="btn-send">Enregistrer</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="renameFamilyModal" class="modal">
+        <div class="modal-card">
+            <h3>Renommer la famille</h3>
+            <form action="../controler/account.ctrl.php" method="POST">
+                <input type="hidden" name="action" value="renommer_famille">
+                <input type="hidden" name="famille_id" id="rename_famille_id">
+                
+                <label>Nouveau nom :</label>
+                <input type="text" name="nouveau_nom" id="rename_famille_nom" required style="width:100%; padding:8px; margin-bottom:20px;">
+                
+                <div class="modal-footer">
+                    <button type="button" class="btn-cancel" onclick="document.getElementById('renameFamilyModal').style.display='none'">Annuler</button>
+                    <button type="submit" class="btn-send">Sauvegarder</button>
                 </div>
             </form>
         </div>
@@ -286,7 +303,6 @@
             const el = document.getElementById(id);
             const header = el.previousElementSibling;
             el.classList.toggle('open');
-            // Animation de rotation du chevron
             const chevron = header.querySelector('.chevron-icon');
             if(el.classList.contains('open')) {
                 chevron.style.transform = 'rotate(180deg)';
@@ -295,19 +311,27 @@
             }
         }
 
-        // Modals
+        // Modals Helpers
         function openInviteModal(role) {
             document.getElementById('inviteModal').style.display = 'flex';
             if(role) document.getElementById('roleSelect').value = role;
         }
-        function closeInviteModal() { document.getElementById('inviteModal').style.display = 'none'; }
         
-        function openEditModal() { document.getElementById('editProfileModal').style.display = 'flex'; }
-        function closeEditModal() { document.getElementById('editProfileModal').style.display = 'none'; }
+        function openEditModal() { 
+            document.getElementById('editProfileModal').style.display = 'flex'; 
+        }
 
+        function openRenameModal(id, nom) {
+            document.getElementById('rename_famille_id').value = id;
+            document.getElementById('rename_famille_nom').value = nom;
+            document.getElementById('renameFamilyModal').style.display = 'flex';
+        }
+
+        // Fermer si clic dehors
         window.onclick = function(event) {
-            if (event.target == document.getElementById('inviteModal')) closeInviteModal();
-            if (event.target == document.getElementById('editProfileModal')) closeEditModal();
+            if (event.target.classList.contains('modal')) {
+                event.target.style.display = 'none';
+            }
         }
     </script>
 <script src="../js/feedback.js"></script>

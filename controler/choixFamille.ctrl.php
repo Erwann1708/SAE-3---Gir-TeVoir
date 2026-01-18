@@ -12,11 +12,16 @@ if (!isset($_SESSION['user_id'])) {
 }
 
 $familleDao = new FamilleDAO();
+$userDao = new UtilisateurDAO(); // Ajout du DAO Utilisateur
 $userId = $_SESSION['user_id'];
 $view = new View();
 
 // Récupérer toutes les familles de l'utilisateur
 $mesFamilles = $familleDao->getToutesLesFamilles($userId);
+
+// Récupérer les infos de l'utilisateur connecté (pour le "Bonjour Prénom")
+$currentUser = $userDao->getById($userId);
+$prenomAffichage = $currentUser ? $currentUser->getPrenom() : "Utilisateur";
 
 // ========================================================================
 // CAS 1 : TRAITEMENT DU CHOIX (POST)
@@ -24,7 +29,6 @@ $mesFamilles = $familleDao->getToutesLesFamilles($userId);
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['famille_id'])) {
     $choixId = (int)$_POST['famille_id'];
     
-    // Vérification de sécurité : L'user appartient-il à cette famille ?
     $selectedFamille = null;
     foreach($mesFamilles as $fam) {
         if ($fam['famille_id'] == $choixId) {
@@ -34,12 +38,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['famille_id'])) {
     }
 
     if ($selectedFamille) {
-        // Enregistrement en session (Le cœur du système)
         $_SESSION['famille_id'] = $selectedFamille['famille_id'];
         $_SESSION['famille_nom'] = $selectedFamille['nom'];
         $_SESSION['role_famille'] = $selectedFamille['role'];
 
-        // Redirection vers l'accueil
         header("Location: home.ctrl.php"); 
         exit();
     } else {
@@ -50,7 +52,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['famille_id'])) {
 // ========================================================================
 // CAS 2 : AUTOMATISATION (Si une seule famille)
 // ========================================================================
-// Si l'utilisateur n'a qu'une seule famille, on le connecte direct !
 if (count($mesFamilles) === 1) {
     $uniqueFamille = $mesFamilles[0];
     $_SESSION['famille_id'] = $uniqueFamille['famille_id'];
@@ -62,9 +63,9 @@ if (count($mesFamilles) === 1) {
 }
 
 // ========================================================================
-// CAS 3 : AFFICHAGE DE LA VUE (Plusieurs familles)
+// CAS 3 : AFFICHAGE
 // ========================================================================
 $view->assign("familles", $mesFamilles);
-$view->assign("user_prenom", $_SESSION['user_prenom'] ?? "Utilisateur");
+$view->assign("user_prenom", $prenomAffichage); // On passe le vrai prénom
 $view->display("choixFamille.view.php");
 ?>

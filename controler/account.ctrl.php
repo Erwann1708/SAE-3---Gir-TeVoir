@@ -22,17 +22,17 @@ $budgetDao = new BudgetDAO();
 $userId = $_SESSION['user_id'];
 $message = "";
 
-// Helper pour vérifier le rôle admin dans la session actuelle
-$isAdmin = (isset($_SESSION['role_famille']) && $_SESSION['role_famille'] === 'ADMIN');
+// Helper pour vérifier le rôle admin dans la SESSION ACTUELLE
+$isAdminSession = (isset($_SESSION['role_famille']) && $_SESSION['role_famille'] === 'ADMIN');
 
 // --- TRAITEMENT DES ACTIONS (POST) ---
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
 
     // ----------------------------------------------------------------
-    // ACTION 1 : INVITATION (Sécurisée : Réservée aux ADMINS)
+    // ACTION 1 : INVITATION
     // ----------------------------------------------------------------
     if ($_POST['action'] === 'invite') {
-        if (!$isAdmin) {
+        if (!$isAdminSession) {
              $message = "Refusé : Vous devez être administrateur pour inviter des membres.";
         } else {
             $emailInvite = $_POST['email_invite'] ?? '';
@@ -40,14 +40,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
             $familleIdActive = $_SESSION['famille_id'] ?? null;
 
             if ($familleIdActive) {
-                // Etape 1 : On nettoie d'abord toute invitation précédente pour cet email dans cette famille
-                // Cela évite l'erreur "Invitation déjà en cours"
                 $invitationDao->deleteByEmailAndFamille($emailInvite, $familleIdActive);
-
-                // Génération code unique
                 $codeInvit = "INV-" . strtoupper(substr(uniqid(), -5));
 
-                // Etape 2 : On crée la nouvelle invitation
                 if ($invitationDao->create($emailInvite, $familleIdActive, $roleInvite, $codeInvit)) {
                     if (Mailer::envoyerInvitation($emailInvite, $codeInvit, $roleInvite)) {
                         $message = "Invitation envoyée avec succès à $emailInvite !";
@@ -55,7 +50,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
                         $message = "Invitation créée, mais l'envoi de l'email a échoué.";
                     }
                 } else {
-                    // Si ça échoue encore ici, c'est probablement un problème technique SQL grave
                     $message = "Erreur technique : Impossible de créer l'invitation.";
                 }
             } else {
@@ -65,10 +59,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
     }
 
     // ----------------------------------------------------------------
-    // ACTION 2 : SUPPRESSION COMPTE (Tous utilisateurs)
+    // ACTION 2 : SUPPRESSION COMPTE
     // ----------------------------------------------------------------
     elseif ($_POST['action'] === 'supprimer_compte') {
-        // Attention : Idéalement, il faut aussi vérifier s'il est le seul admin d'une famille...
         if ($userDao->delete($userId)) {
             session_destroy();
             header("Location: ../index.php"); 
@@ -79,7 +72,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
     }
 
     // ----------------------------------------------------------------
-    // ACTION 3 : MODIFICATION PROFIL (Tous utilisateurs)
+    // ACTION 3 : MODIFICATION PROFIL
     // ----------------------------------------------------------------
     elseif ($_POST['action'] === 'modifier_infos') {
         $nouveauNom = $_POST['new_nom'] ?? '';
@@ -88,7 +81,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
         if (!empty($nouveauNom) && !empty($nouveauPrenom)) {
             if ($userDao->updateInfo($userId, $nouveauNom, $nouveauPrenom)) {
                 $message = "Vos informations ont été mises à jour.";
-                $_SESSION['user_nom'] = $nouveauNom; // Mise à jour session
+                $_SESSION['user_nom'] = $nouveauNom; 
             } else {
                 $message = "Erreur lors de la mise à jour des informations.";
             }
@@ -98,41 +91,61 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
     }
 
     // ----------------------------------------------------------------
-    // ACTION 4 : CRÉATION NOUVELLE FAMILLE (Sécurisée : Réservée aux ADMINS)
+    // ACTION 4 : CRÉATION NOUVELLE FAMILLE (AVEC VERIFICATION NOM)
     // ----------------------------------------------------------------
     elseif ($_POST['action'] === 'creer_famille') {
-        // Seul un utilisateur ayant déjà un rôle ADMIN (dans sa famille actuelle) peut en créer une nouvelle
-        if (!$isAdmin) {
+        // En théorie n'importe qui peut créer une famille s'il le souhaite, 
+        // ou vous pouvez restreindre aux admins d'une famille existante.
+        // Ici je garde votre restriction Admin.
+        if (!$isAdminSession) {
              $message = "Refusé : Action réservée aux administrateurs.";
         } else {
             $nomNouvelleFamille = trim($_POST['nom_famille'] ?? '');
 
             if (!empty($nomNouvelleFamille)) {
-                try {
-                    $currentUserObj = $userDao->getById($userId); 
-                    $nouvelleFamille = new Famille($currentUserObj, $nomNouvelleFamille);
-                    
-                    // 1. Sauvegarde Famille
-                    if ($familleDao->save($nouvelleFamille)) {
-                        // 2. Ajout de l'utilisateur comme ADMIN
-                        $familleDao->addMember($currentUserObj, 'ADMIN', $nouvelleFamille);
-
-                        // 3. Création Budget Initial (0€)
-                        $nouveauBudget = new Budget(0);
-                        $nouveauBudget->setFamilleId($nouvelleFamille->getId());
-                        $budgetDao->save($nouveauBudget);
-
-                        $message = "La famille '$nomNouvelleFamille' a été créée avec succès !";
-                        
-                        // Optionnel : Basculer directement sur la nouvelle famille
-                        // $_SESSION['famille_id'] = $nouvelleFamille->getId();
-                        // $_SESSION['role_famille'] = 'ADMIN';
-                        // $_SESSION['famille_nom'] = $nouvelleFamille->getNom();
-                    } else {
-                        $message = "Erreur lors de l'enregistrement de la famille.";
+                
+                // --- VERIFICATION DOUBLON DE NOM ---
+                $mesFamilles = $familleDao->getToutesLesFamilles($userId);
+                $existeDeja = false;
+                foreach($mesFamilles as $f) {
+                    if (strcasecmp($f['nom'], $nomNouvelleFamille) === 0) { // Insensible à la casse
+                        $existeDeja = true;
+                        break;
                     }
-                } catch (Exception $e) {
-                    $message = "Erreur technique : " . $e->getMessage();
+                }
+
+                if ($existeDeja) {
+                    $message = "Erreur : Vous appartenez déjà à une famille nommée '$nomNouvelleFamille'.";
+                } else {
+                    // Création autorisée
+                    try {
+                        $currentUserObj = $userDao->getById($userId); 
+                        $nouvelleFamille = new Famille($currentUserObj, $nomNouvelleFamille);
+                        
+                        if ($familleDao->save($nouvelleFamille)) {
+                            $familleDao->addMember($currentUserObj, 'ADMIN', $nouvelleFamille);
+                            
+                            $newId = $nouvelleFamille->getId();
+                            
+                            // Création budget
+                            $nouveauBudget = new Budget(0);
+                            $nouveauBudget->setFamilleId($newId);
+                            $budgetDao->save($nouveauBudget);
+
+                            // Bascule automatique
+                            $_SESSION['famille_id'] = $newId;
+                            $_SESSION['role_famille'] = 'ADMIN';
+                            $_SESSION['famille_nom'] = $nomNouvelleFamille;
+                            
+                            session_write_close();
+                            header("Location: account.ctrl.php?msg=created");
+                            exit();
+                        } else {
+                            $message = "Erreur lors de l'enregistrement.";
+                        }
+                    } catch (Exception $e) {
+                        $message = "Erreur technique : " . $e->getMessage();
+                    }
                 }
             } else {
                 $message = "Le nom de la famille ne peut pas être vide.";
@@ -141,66 +154,159 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
     }
 
     // ----------------------------------------------------------------
-    // ACTION 5 : CHANGER DE FAMILLE (Sécurisée : Vérification appartenance)
+    // ACTION 5 : CHANGER DE FAMILLE
     // ----------------------------------------------------------------
     elseif ($_POST['action'] === 'changer_famille') {
         $targetFamilleId = (int)($_POST['famille_id'] ?? 0);
-        
-        // SÉCURITÉ : On vérifie que l'utilisateur appartient bien à la famille demandée
         $mesFamilles = $familleDao->getToutesLesFamilles($userId);
         $found = false;
         
         foreach($mesFamilles as $f) {
             if ($f['famille_id'] == $targetFamilleId) {
-                // Mise à jour de la SESSION avec le nouveau contexte
                 $_SESSION['famille_id'] = $f['famille_id'];
                 $_SESSION['famille_nom'] = $f['nom'];
-                $_SESSION['role_famille'] = $f['role']; // Le rôle change en fonction de la famille !
+                $_SESSION['role_famille'] = $f['role']; 
                 $found = true;
                 break;
             }
         }
 
         if ($found) {
-            // Rechargement propre pour afficher les données de la nouvelle famille
+            session_write_close();
             header("Location: account.ctrl.php");
             exit();
         } else {
-            // Tentative d'accès interdit
-            $message = "Erreur de sécurité : Vous ne faites pas partie de cette famille.";
+            $message = "Erreur : Vous ne faites pas partie de cette famille.";
+        }
+    }
+
+    // ----------------------------------------------------------------
+    // ACTION 6 : RENOMMER UNE FAMILLE
+    // ----------------------------------------------------------------
+    elseif ($_POST['action'] === 'renommer_famille') {
+        $targetId = (int)$_POST['famille_id'];
+        $newName = trim($_POST['nouveau_nom']);
+
+        // Vérification de sécurité : Est-on Admin DE CETTE FAMILLE ?
+        $mesFamilles = $familleDao->getToutesLesFamilles($userId);
+        $isAuthorized = false;
+        foreach($mesFamilles as $f) {
+            if ($f['famille_id'] == $targetId && $f['role'] === 'ADMIN') {
+                $isAuthorized = true;
+                break;
+            }
+        }
+
+        if ($isAuthorized && !empty($newName)) {
+            // Mise à jour en base
+            // On crée un objet temporaire juste pour l'update
+            // (Note: FDao::update attend un objet Famille)
+            $dummyUser = new Utilisateur("", "", "", ""); // user bidon car non utilisé par update
+            $familleToUpdate = new Famille($dummyUser, $newName);
+            $familleToUpdate->setId($targetId);
+
+            if ($familleDao->update($familleToUpdate)) {
+                $message = "Famille renommée avec succès.";
+                // Si c'était la famille active, on met à jour la session
+                if (isset($_SESSION['famille_id']) && $_SESSION['famille_id'] == $targetId) {
+                    $_SESSION['famille_nom'] = $newName;
+                }
+            } else {
+                $message = "Erreur lors du renommage.";
+            }
+        } else {
+            $message = "Modification refusée (Droits insuffisants ou nom vide).";
+        }
+    }
+
+    // ----------------------------------------------------------------
+    // ACTION 7 : SUPPRIMER UNE FAMILLE
+    // ----------------------------------------------------------------
+    elseif ($_POST['action'] === 'supprimer_famille') {
+        $targetId = (int)$_POST['famille_id'];
+
+        // Vérification Admin spécifique à la famille visée
+        $mesFamilles = $familleDao->getToutesLesFamilles($userId);
+        $isAuthorized = false;
+        foreach($mesFamilles as $f) {
+            if ($f['famille_id'] == $targetId && $f['role'] === 'ADMIN') {
+                $isAuthorized = true;
+                break;
+            }
+        }
+
+        if ($isAuthorized) {
+            // Suppression en base
+            if ($familleDao->delete($targetId)) {
+                $message = "Famille supprimée définitivement.";
+                
+                // Si on a supprimé la famille active, il faut basculer sur une autre ou vider la session
+                if (isset($_SESSION['famille_id']) && $_SESSION['famille_id'] == $targetId) {
+                    // On cherche une autre famille
+                    $mesFamillesRestantes = $familleDao->getToutesLesFamilles($userId);
+                    
+                    if (count($mesFamillesRestantes) > 0) {
+                        // On prend la première dispo
+                        $next = $mesFamillesRestantes[0];
+                        $_SESSION['famille_id'] = $next['famille_id'];
+                        $_SESSION['famille_nom'] = $next['nom'];
+                        $_SESSION['role_famille'] = $next['role'];
+                    } else {
+                        // Plus aucune famille
+                        unset($_SESSION['famille_id']);
+                        unset($_SESSION['famille_nom']);
+                        unset($_SESSION['role_famille']);
+                    }
+                    session_write_close();
+                    header("Location: account.ctrl.php?msg=deleted");
+                    exit();
+                }
+            } else {
+                $message = "Impossible de supprimer la famille (peut-être contient-elle encore des données liées ?).";
+            }
+        } else {
+            $message = "Suppression refusée : Vous n'êtes pas administrateur de cette famille.";
         }
     }
 }
 
-// --- PRÉPARATION DE L'AFFICHAGE (GET) ---
+// --- PRÉPARATION AFFICHAGE ---
 
 $user = $userDao->getById($userId);
-
-// 1. Récupérer toutes les familles de l'utilisateur (pour la liste "Mes Familles")
 $toutesLesFamilles = $familleDao->getToutesLesFamilles($userId);
 
-// 2. Initialisation de la famille active si pas encore en session
-if (!isset($_SESSION['famille_id']) && count($toutesLesFamilles) > 0) {
-    // Par défaut, la première trouvée
-    $_SESSION['famille_id'] = $toutesLesFamilles[0]['famille_id'];
-    $_SESSION['famille_nom'] = $toutesLesFamilles[0]['nom'];
-    $_SESSION['role_famille'] = $toutesLesFamilles[0]['role'];
+// Initialisation par défaut si nécessaire
+$sessionFamilleId = $_SESSION['famille_id'] ?? 0;
+$familleExiste = false;
+foreach($toutesLesFamilles as $f) {
+    if ($f['famille_id'] == $sessionFamilleId) {
+        $familleExiste = true;
+        break;
+    }
+}
+
+if ((!isset($_SESSION['famille_id']) || !$familleExiste) && count($toutesLesFamilles) > 0) {
+    // Par défaut la plus récente
+    $lastId = 0; $lastFam = null;
+    foreach($toutesLesFamilles as $f) {
+        if ($f['famille_id'] > $lastId) { $lastId = $f['famille_id']; $lastFam = $f; }
+    }
+    $_SESSION['famille_id'] = $lastFam['famille_id'];
+    $_SESSION['famille_nom'] = $lastFam['nom'];
+    $_SESSION['role_famille'] = $lastFam['role'];
 }
 
 $currentFamilleId = $_SESSION['famille_id'] ?? null;
-
-// 3. Récupérer les membres de la famille ACTIVE
 $listeMembres = [];
 if ($currentFamilleId) {
     $listeMembres = $familleDao->getMembres($currentFamilleId);
 }
 
-// 4. Envoi à la vue
 $view = new View();
 $view->assign('user', $user);
-$view->assign('familles', $toutesLesFamilles);     // Liste des familles
-$view->assign('currentFamilleId', $currentFamilleId); // ID actif
-$view->assign('membres', $listeMembres);           // Membres de la famille active
+$view->assign('familles', $toutesLesFamilles);
+$view->assign('currentFamilleId', $currentFamilleId);
+$view->assign('membres', $listeMembres);
 $view->assign('message', $message);
 $view->display('account.view.php');
 ?>
