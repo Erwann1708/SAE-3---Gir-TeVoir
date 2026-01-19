@@ -35,25 +35,52 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
         if (!$isAdminSession) {
              $message = "Refusé : Vous devez être administrateur pour inviter des membres.";
         } else {
-            $emailInvite = $_POST['email_invite'] ?? '';
+            $emailInvite = trim($_POST['email_invite'] ?? ''); // On nettoie les espaces
             $roleInvite = $_POST['role_invite'] ?? 'AIDANT';
             $familleIdActive = $_SESSION['famille_id'] ?? null;
 
-            if ($familleIdActive) {
-                $invitationDao->deleteByEmailAndFamille($emailInvite, $familleIdActive);
-                $codeInvit = "INV-" . strtoupper(substr(uniqid(), -5));
+            if ($familleIdActive && !empty($emailInvite)) {
+                
+                // 1. Récupérer l'email de celui qui invite (l'utilisateur connecté)
+                $currentUserObj = $userDao->getById($userId);
+                $myEmail = $currentUserObj ? $currentUserObj->getEmail() : '';
 
-                if ($invitationDao->create($emailInvite, $familleIdActive, $roleInvite, $codeInvit)) {
-                    if (Mailer::envoyerInvitation($emailInvite, $codeInvit, $roleInvite)) {
-                        $message = "Invitation envoyée avec succès à $emailInvite !";
-                    } else {
-                        $message = "Invitation créée, mais l'envoi de l'email a échoué.";
+                // 2. Récupérer les membres actuels de la famille pour vérifier les doublons
+                $membresActuels = $familleDao->getMembres($familleIdActive);
+                $estDejaMembre = false;
+                foreach ($membresActuels as $membre) {
+                    if (strtolower($membre['email']) === strtolower($emailInvite)) {
+                        $estDejaMembre = true;
+                        break;
                     }
+                }
+
+                // --- VÉRIFICATIONS ---
+                if (strtolower($emailInvite) === strtolower($myEmail)) {
+                    // Cas : On essaie de s'inviter soi-même
+                    $message = "Erreur : Vous ne pouvez pas vous inviter vous-même.";
+                } elseif ($estDejaMembre) {
+                    // Cas : L'email est déjà dans CETTE famille
+                    $message = "Erreur : Cet utilisateur est déjà membre de cette famille.";
                 } else {
-                    $message = "Erreur technique : Impossible de créer l'invitation.";
+                    // --- TRAITEMENT NORMAL ---
+                    // On supprime une éventuelle ancienne invitation en attente pour éviter les doublons d'invitation
+                    $invitationDao->deleteByEmailAndFamille($emailInvite, $familleIdActive);
+                    
+                    $codeInvit = "INV-" . strtoupper(substr(uniqid(), -5));
+
+                    if ($invitationDao->create($emailInvite, $familleIdActive, $roleInvite, $codeInvit)) {
+                        if (Mailer::envoyerInvitation($emailInvite, $codeInvit, $roleInvite)) {
+                            $message = "Invitation envoyée avec succès à $emailInvite !";
+                        } else {
+                            $message = "Invitation créée, mais l'envoi de l'email a échoué.";
+                        }
+                    } else {
+                        $message = "Erreur technique : Impossible de créer l'invitation.";
+                    }
                 }
             } else {
-                $message = "Erreur : Aucune famille active sélectionnée.";
+                $message = "Erreur : Email invalide ou aucune famille active.";
             }
         }
     }

@@ -64,7 +64,7 @@
                                         <span class="badge-active">Active</span>
                                     <?php endif; ?>
                                 </strong>
-                                <span class="family-role">Mon rôle : <?= htmlspecialchars($f['role']) ?></span>
+                                <span class="family-role">Mon rôle : <?= ($f['role'] === 'AUTRE') ? 'PROFESSIONNEL' : htmlspecialchars($f['role']) ?></span>
                             </div>
 
                             <div class="family-actions">
@@ -129,7 +129,7 @@
                                     <?= htmlspecialchars($m['prenom'] . ' ' . $m['nom']) ?>
                                     <?php if($m['email'] === $user->getEmail()) echo " (Moi)"; ?>
                                 </span>
-                                <span class="role-badge"><?= htmlspecialchars($m['role']) ?></span>
+                                <span class="role-badge"><?= ($m['role'] === 'AUTRE') ? 'PROFESSIONNEL' : htmlspecialchars($m['role']) ?></span>
                             </div>
                         </div>
                     <?php endforeach; ?>
