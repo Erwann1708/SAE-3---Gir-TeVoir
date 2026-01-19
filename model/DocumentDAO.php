@@ -55,71 +55,28 @@ class DocumentDAO {
 
 
     public function saveFichierInDossier(string $nom, int $dossierId, int $familleId, int $utilisateurId): bool {
+    $dal = DAL::get();
 
-        $dal = DAL::get();
+    try {
+        // Si dossierId est 0, on met NULL pour que le fichier apparaisse à la racine
+        $realDossierId = ($dossierId === 0) ? null : $dossierId;
 
-        try {
+        // On insère TOUT dans la table fichier directement
+        $sql = "INSERT INTO fichier (famille_id, utilisateur_id, nom, date_creation, dossier_id)
+                VALUES (:fam, :uid, :nom, CURRENT_DATE, :did)";
+        
+        $stmt = $dal->prepare($sql);
+        return $stmt->execute([
+            ':fam' => $familleId,
+            ':uid' => $utilisateurId,
+            ':nom' => $nom,
+            ':did' => $realDossierId
+        ]);
 
-            // Étape 1 : Créer le fichier
-
-            $sqlFichier = "INSERT INTO fichier (famille_id, utilisateur_id, nom, date_creation)
-
-                           VALUES (:fam, :uid, :nom, CURRENT_DATE) RETURNING fichier_id";
-
-           
-
-            $stmt = $dal->prepare($sqlFichier);
-
-            $stmt->execute([
-
-                ':fam' => $familleId,
-
-                ':uid' => $utilisateurId,
-
-                ':nom' => $nom
-
-            ]);
-
-           
-
-            $row = $stmt->fetch(PDO::FETCH_ASSOC);
-
-            if (!$row) return false;
-
-            $fichierId = $row['fichier_id'];
-
-
-            // Étape 2 : Créer le lien dans Dossier_fichier
-
-            $sqlLien = "INSERT INTO Dossier_fichier (dossier_id, fichier_id)
-
-                        VALUES (:did, :fid)";
-
-           
-
-            return $dal->prepare($sqlLien)->execute([
-
-                ':did' => $dossierId,
-
-                ':fid' => $fichierId
-
-            ]);
-
-
-        } catch (PDOException $e) {
-
-            // TRÈS IMPORTANT : Cela va afficher l'erreur réelle dans ton terminal Docker
-
-            echo "\n--- ERREUR SQL DETECTEE ---\n";
-
-            echo $e->getMessage() . "\n";
-
-            echo "---------------------------\n";
-
-            return false;
-
-        }
-
+    } catch (PDOException $e) {
+        echo "Erreur SQL : " . $e->getMessage();
+        return false;
     }
+}
 
 } 
