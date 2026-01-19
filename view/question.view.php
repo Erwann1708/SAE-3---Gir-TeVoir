@@ -24,7 +24,7 @@
             </nav>
 
             <div class="form-container">
-                <h2 class="form-title">Vos informations</h2>
+                <h2 class="form-title">Vos informations d'aidants</h2>
                 
                 <form id="simulatorForm" action="../controler/result.ctrl.php" method="POST" class="question-form">
                     
@@ -90,7 +90,7 @@
                     </div>
 
                     <div class="form-group">
-                        <label>Pays de résidence <span class="required-star">*</span></label>
+                        <label>Pays de résidence de la personne aidée <span class="required-star">*</span></label>
                         <div class="radio-group">
                             <label class="radio-option">
                                 <input type="radio" name="pays" value="France">
@@ -104,7 +104,7 @@
                     </div>
 
                     <div class="form-group">
-                        <label>Nationalité <span class="required-star">*</span></label>
+                        <label>Nationalité de la personne aidée <span class="required-star">*</span></label>
                         <div class="radio-group">
                             <label class="radio-option">
                                 <input type="radio" name="nationalite" value="France" class="trigger-q3">
@@ -118,7 +118,7 @@
                     </div>
 
                     <div class="form-group hidden-question" id="sub-q3">
-                        <label>❯ Avez-vous un titre de séjour valable? <span class="required-star">*</span></label>
+                        <label>❯ Avez-vous un titre de séjour valable pour la personne aidée ? <span class="required-star">*</span></label>
                         <div class="radio-group">
                             <label class="radio-option">
                                 <input type="radio" name="rep-q3" value="oui">
@@ -132,7 +132,7 @@
                     </div>
 
                     <div class="form-group">
-                        <label for="situation">Type de logement <span class="required-star">*</span></label>
+                        <label for="situation">Type de logement de la personne aidée <span class="required-star">*</span></label>
                         <select id="situation" name="user_logement">
                             <option value="" disabled selected>Choisir...</option>
                             <option value="domPerso">Domicile personnel</option>
@@ -144,7 +144,7 @@
                     </div>
 
                     <div class="form-group">
-                        <label>Revenus inférieur aux frais d'hébergement ? <span class="required-star">*</span></label>
+                        <label>Revenus inférieur aux frais d'hébergement pour le logement de la personne aidée ? <span class="required-star">*</span></label>
                         <div class="radio-group">
                             <label class="radio-option">
                                 <input type="radio" name="frais" value="oui">
@@ -158,16 +158,20 @@
                     </div>
 
                     <div class="form-group">
-                        <label for="situation">Quel est le niveau de GIR <span class="required-star">*</span></label>
+                        <label for="situation">
+                            Quel est le niveau de 
+                            <span class="gir-tooltip" data-title="Le GIR (groupe iso-ressources) correspond au niveau de perte d’autonomie d’une personne âgée. Il existe six GIR : le GIR 1 est le niveau de perte d’autonomie le plus fort et le GIR 6 le plus faible. ">GIR</span> 
+                            de la personne aidée <span class="required-star">*</span>
+                        </label>
                         <select id="situation" name="user_Gir">
                             <option value="" disabled selected>Choisir...</option>
-                            <option value="1">1</option>
-                            <option value="2">2</option>
-                            <option value="3">3</option>
-                            <option value="4">4</option>
-                            <option value="5">5</option>
-                            <option value="6">6</option>
-                            <option value="0">aucun</option>
+                            <option value="1">GIR 1 (Alité / Très dépendant)</option>
+                            <option value="2">GIR 2</option>
+                            <option value="3">GIR 3</option>
+                            <option value="4">GIR 4 (Aide pour lever/repas)</option>
+                            <option value="5">GIR 5 (Aide ponctuelle)</option>
+                            <option value="6">GIR 6 (Autonome)</option>
+                            <option value="0">Je ne sais pas / Aucun</option>
                         </select>
                     </div>
 

@@ -341,38 +341,67 @@ dialog::backdrop { background: rgba(0,0,0,0.6); backdrop-filter: blur(2px); }
    5. MESSAGES FLASH
    ========================================= */
 #flash-message {
-    position: fixed; top: 90px; left: 50%; transform: translateX(-50%);
-    padding: 12px 24px; border-radius: 50px; color: white; font-weight: 600;
-    z-index: 9999; box-shadow: 0 5px 15px rgba(0,0,0,0.2);
-    animation: slideDown 0.5s ease;
+    position: fixed;
+    top: 90px;
+    left: 50%;
+    transform: translateX(-50%) translateY(0);
+    padding: 15px 30px;
+    border-radius: 6px;
+    color: #fff;
+    font-weight: 600;
+    z-index: 99999;
+    opacity: 1;
+    transition: opacity 0.5s ease, transform 0.5s ease;
 }
-@keyframes slideDown { from { opacity: 0; transform: translate(-50%, -20px); } to { opacity: 1; transform: translate(-50%, 0); } }
 
-.flash.success { background-color: #00b894; }
-.flash.error { background-color: #ff7675; }
-.flash.info { background-color: #636e72; }
-
-/* =========================================
-   6. RESPONSIVE DESKTOP
-   ========================================= */
-@media (min-width: 1024px) {
-    body { padding-top: 80px; }
-    
-    .intro-content h3 { font-size: 1.8rem; }
-    .intro-img { width: 140px; }
-    
-    /* Layout boutons détail */
-    .action-grid {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 20px;
-    }
-    
-    /* Le bloc de statut prend toute la largeur */
-    .status-group { grid-column: 1 / -1; }
-    .info-block { grid-column: 1 / -1; }
-    
-    /* Documents et Suppression côte à côte */
-    .rappel-box { margin-bottom: 0; }
-    .bg-red { height: fit-content; } /* Aligné avec box document */
+/* disparition */
+#flash-message.fade-out {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-20px);
 }
+
+/* Style pour la pop-up (Modale) */
+dialog {
+    border: none; border-radius: 16px; padding: 25px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.2); width: 90%; max-width: 500px;
+}
+dialog::backdrop { background: rgba(0,0,0,0.5); backdrop-filter: blur(3px); }
+
+/* Styles pour le formulaire personnalisé */
+.custom-form label { display: block; font-weight: bold; margin-bottom: 5px; color: #2c3e50; }
+.custom-form input, .custom-form textarea {
+    width: 100%; padding: 10px; border: 1px solid #dfe6e9; border-radius: 8px;
+    margin-bottom: 15px; font-family: inherit; box-sizing: border-box;
+}
+.custom-form textarea { resize: vertical; min-height: 80px; }
+
+/* Bouton Création Personnalisée */
+.btn-create-custom {
+    background: linear-gradient(135deg, #6c5ce7, #a29bfe); color: white;
+    border: none; padding: 12px 25px; border-radius: 50px;
+    font-weight: bold; cursor: pointer; box-shadow: 0 4px 15px rgba(108, 92, 231, 0.3);
+    transition: transform 0.2s; display: inline-flex; align-items: center; gap: 8px;
+}
+.btn-create-custom:hover { transform: translateY(-2px); }
+
+/* Checklist styles */
+.checklist-container {
+    background: #fff; border: 1px solid #dfe6e9; border-radius: 10px;
+    padding: 15px; margin-bottom: 20px;
+}
+.checklist-title {
+    font-size: 0.9rem; font-weight: bold; color: #6c5ce7; margin-bottom: 10px;
+    display: block; text-transform: uppercase; letter-spacing: 0.5px;
+}
+.checklist-item {
+    display: flex; align-items: center; gap: 10px; margin-bottom: 8px;
+    font-size: 0.95rem; color: #555; cursor: pointer;
+}
+.checklist-item input[type="checkbox"] { accent-color: #6c5ce7; width: 18px; height: 18px; cursor: pointer; }
+.checklist-item.checked { text-decoration: line-through; color: #b2bec3; }
+
+/* Sections pliables (Toggle) */
+.toggle-section { margin-bottom: 15px; padding: 15px; background: #f8f9fa; border-radius: 10px; border-left: 4px solid #ddd; }
+.toggle-section.active { border-left-color: #27ae60; background: #e8f5e9; }
+.row-check { display: flex; align-items: center; gap: 10px; cursor: pointer; font-weight: bold; margin-bottom: 10px; }
+.hidden-fields { display: none; margin-top: 10px; padding-left: 25px; }
