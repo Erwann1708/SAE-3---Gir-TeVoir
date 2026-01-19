@@ -26,8 +26,8 @@
     <div class="container">
         
         <div class="intro-section">
-            <h1>Ici, pour accéder à votre compte GIR & te voir</h1>
-            <p>Suivez vos démarches administratives, vos dépenses et simulez votre position face aux aides disponibles.</p>
+            <h1>L'application qui soutien les aidants familiaux</h1>
+            <p>Centralisez vos démarches administratives, budgétaires et simulez votre situation autour de l’accompagnement d’un proche agé en perte d’autonomie.</p>
         </div>
 
         <div class="button-container">
