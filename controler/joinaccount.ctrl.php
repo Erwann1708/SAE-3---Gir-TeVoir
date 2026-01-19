@@ -59,9 +59,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     $roleStr = $invit['role_prevu'];
                     $roleEnum = match($roleStr) {
                         'AIDANT' => Role::AIDANT,
-                        'PROFESSIONNEL', 'PRO', 'AUTRE' => Role::PRO, // Adaptez selon vos constantes
-                        'AIDE' => Role::AIDE,
-                        default => Role::MEMBRE
+                        'AIDE'   => Role::AIDE,
+                        'ADMIN'  => Role::ADMIN,
+                        default  => Role::AUTRE 
                     };
 
                     $familleDao->addMember($newUser, $roleEnum, $famille);
