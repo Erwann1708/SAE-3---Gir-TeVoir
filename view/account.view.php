@@ -137,29 +137,31 @@
             </div>
         </div>
 
-        <div class="accordion">
-            <div class="accordion-header purple-light" onclick="toggleAccordion('add-member')">
-                <div class="header-left">
-                    <i class="fa-solid fa-user-plus header-icon"></i>
-                    <span class="header-title">Ajouter un membre</span>
+        <?php if (isset($_SESSION['role_famille']) && $_SESSION['role_famille'] !== 'AIDE'): ?>
+            <div class="accordion">
+                <div class="accordion-header purple-light" onclick="toggleAccordion('add-member')">
+                    <div class="header-left">
+                        <i class="fa-solid fa-user-plus header-icon"></i>
+                        <span class="header-title">Ajouter un membre</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-down chevron-icon"></i>
                 </div>
-                <i class="fa-solid fa-chevron-down chevron-icon"></i>
+                <div id="add-member" class="accordion-content">
+                    <div class="add-row">
+                        <span>Ajouter un aidant</span>
+                        <button type="button" class="btn-add-member" onclick="openInviteModal('AIDANT')">Ajouter</button>
+                    </div>
+                    <div class="add-row">
+                        <span>Ajouter un professionnel</span>
+                        <button type="button" class="btn-add-member" onclick="openInviteModal('AUTRE')">Ajouter</button>
+                    </div>
+                    <div class="add-row">
+                        <span>Ajouter un aidé</span>
+                        <button type="button" class="btn-add-member" onclick="openInviteModal('AIDE')">Ajouter</button>
+                    </div>
+                </div>
             </div>
-            <div id="add-member" class="accordion-content">
-                <div class="add-row">
-                    <span>Ajouter un aidant</span>
-                    <button type="button" class="btn-add-member" onclick="openInviteModal('AIDANT')">Ajouter</button>
-                </div>
-                <div class="add-row">
-                    <span>Ajouter un professionnel</span>
-                    <button type="button" class="btn-add-member" onclick="openInviteModal('AUTRE')">Ajouter</button>
-                </div>
-                <div class="add-row">
-                    <span>Ajouter un aidé</span>
-                    <button type="button" class="btn-add-member" onclick="openInviteModal('AIDE')">Ajouter</button>
-                </div>
-            </div>
-        </div>
+        <?php endif; ?>
 
         <div class="logout-container">
             <a href="../controler/logout.ctrl.php" class="btn-logout">

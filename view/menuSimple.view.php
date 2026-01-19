@@ -61,7 +61,7 @@ body {
 </style>
 
 <header class="simple-header">
-    <a href="../controler/main.ctrl.php" class="brand">
+    <a href="#" class="brand">
         <img src="../view/img/logo_app.png" alt="Logo GIR & te voir">
         <h1 class="header-title">
             <?php echo $pageTitle ?? 'GIR & te voir'; ?>

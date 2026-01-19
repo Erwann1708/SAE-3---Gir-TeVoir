@@ -29,7 +29,7 @@ $isAdminSession = (isset($_SESSION['role_famille']) && $_SESSION['role_famille']
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
 
     // ----------------------------------------------------------------
-    // ACTION 1 : INVITATION
+    // ACTION 1 : INVITATION (SECURISÉE)
     // ----------------------------------------------------------------
     if ($_POST['action'] === 'invite') {
         if (!$isAdminSession) {
@@ -45,13 +45,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
                 $currentUserObj = $userDao->getById($userId);
                 $myEmail = $currentUserObj ? $currentUserObj->getEmail() : '';
 
-                // 2. Récupérer les membres actuels de la famille pour vérifier les doublons
+                // 2. Récupérer les membres actuels de la famille
                 $membresActuels = $familleDao->getMembres($familleIdActive);
+                
                 $estDejaMembre = false;
+                $ilYADejaUnAide = false; // Variable pour vérifier l'unicité de l'aidé
+
                 foreach ($membresActuels as $membre) {
+                    // Vérification doublon email
                     if (strtolower($membre['email']) === strtolower($emailInvite)) {
                         $estDejaMembre = true;
-                        break;
+                    }
+                    // Vérification présence d'un aidé existant
+                    if ($membre['role'] === 'AIDE') {
+                        $ilYADejaUnAide = true;
                     }
                 }
 
@@ -59,9 +66,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
                 if (strtolower($emailInvite) === strtolower($myEmail)) {
                     // Cas : On essaie de s'inviter soi-même
                     $message = "Erreur : Vous ne pouvez pas vous inviter vous-même.";
+
                 } elseif ($estDejaMembre) {
                     // Cas : L'email est déjà dans CETTE famille
                     $message = "Erreur : Cet utilisateur est déjà membre de cette famille.";
+
+                } elseif ($roleInvite === 'AIDE' && $ilYADejaUnAide) {
+                    // NOUVEAU CAS : Il y a déjà un aidé et on essaie d'en inviter un autre
+                    $message = "Erreur : Cette famille a déjà un membre 'Aidé'. Une seule personne aidée est autorisée par famille.";
+
                 } else {
                     // --- TRAITEMENT NORMAL ---
                     // On supprime une éventuelle ancienne invitation en attente pour éviter les doublons d'invitation
