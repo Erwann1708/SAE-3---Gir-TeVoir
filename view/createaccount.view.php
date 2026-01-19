@@ -6,7 +6,6 @@
   <title>Inscription - GIR & te voir</title>
   <link rel="stylesheet" href="/view/design/createaccountstyle.css">
   <link rel="icon" type="image/png" href="../view/img/logo_app.png">
-
 </head>
 
 <?php 

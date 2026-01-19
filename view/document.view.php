@@ -21,13 +21,18 @@
             <span class="current" id="breadcrumb-doc">Vos documents</span>
         </nav>
 
-        <div id="doc-list-main">
-            <section class="intro-card-doc">
-                <div class="intro-flex">
-                    <h3>Vos documents protégés et centralisés !</h3>
-                    <img src="https://cdn-icons-png.flaticon.com/512/3767/3767084.png" alt="Box" class="intro-icon">
+        <div id="section-liste">
+            <section class="intro-card">
+                <div class="intro-content">
+                    <img src="https://cdn-icons-png.flaticon.com/512/3767/3767084.png" alt="Box" class="intro-img">
+                    <div>
+                        <h3>Vos documents protégés et centralisés !</h3>
+                        <p style="opacity:0.9; font-size:0.9rem;">
+                        Déposez vos documents sur ce coffre-fort sécurisé et partagé.
+                        </p>
+                    </div>   
                 </div>
-            </section>
+            </section> 
 
             <div class="doc-card">
                 <span class="doc-label">Dossier XXX</span>

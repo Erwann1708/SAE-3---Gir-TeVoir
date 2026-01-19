@@ -20,7 +20,6 @@ $invitationDao = new InvitationDAO();
 $budgetDao = new BudgetDAO();
 
 $userId = $_SESSION['user_id'];
-$message = "";
 
 // Helper pour vérifier le rôle admin dans la SESSION ACTUELLE
 $isAdminSession = (isset($_SESSION['role_famille']) && $_SESSION['role_famille'] === 'ADMIN');
@@ -33,7 +32,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
     // ----------------------------------------------------------------
     if ($_POST['action'] === 'invite') {
         if (!$isAdminSession) {
-             $message = "Refusé : Vous devez être administrateur pour inviter des membres.";
+            $_SESSION['feedback'] = ["Erreur : Vous devez être administrateur pour inviter des membres.", "error"];
         } else {
             $emailInvite = trim($_POST['email_invite'] ?? ''); // On nettoie les espaces
             $roleInvite = $_POST['role_invite'] ?? 'AIDANT';
@@ -65,16 +64,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
                 // --- VÉRIFICATIONS ---
                 if (strtolower($emailInvite) === strtolower($myEmail)) {
                     // Cas : On essaie de s'inviter soi-même
-                    $message = "Erreur : Vous ne pouvez pas vous inviter vous-même.";
-
+                    $_SESSION['feedback'] = ["Erreur : Vous ne pouvez pas vous inviter vous-même.", "error"];
                 } elseif ($estDejaMembre) {
                     // Cas : L'email est déjà dans CETTE famille
-                    $message = "Erreur : Cet utilisateur est déjà membre de cette famille.";
-
-                } elseif ($roleInvite === 'AIDE' && $ilYADejaUnAide) {
-                    // NOUVEAU CAS : Il y a déjà un aidé et on essaie d'en inviter un autre
-                    $message = "Erreur : Cette famille a déjà un membre 'Aidé'. Une seule personne aidée est autorisée par famille.";
-
+                    $_SESSION['feedback'] = ["Erreur : Cet utilisateur est déjà membre de cette famille.", "error"];
                 } else {
                     // --- TRAITEMENT NORMAL ---
                     // On supprime une éventuelle ancienne invitation en attente pour éviter les doublons d'invitation
@@ -84,16 +77,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
 
                     if ($invitationDao->create($emailInvite, $familleIdActive, $roleInvite, $codeInvit)) {
                         if (Mailer::envoyerInvitation($emailInvite, $codeInvit, $roleInvite)) {
-                            $message = "Invitation envoyée avec succès à $emailInvite !";
+                            $_SESSION['feedback'] = ["Invitation envoyée avec succès à $emailInvite !", "success"];
+                            
                         } else {
-                            $message = "Invitation créée, mais l'envoi de l'email a échoué.";
+                            $_SESSION['feedback'] = ["Erreur : Invitation créée, mais l'envoi de l'email a échoué.", "error"];
                         }
                     } else {
-                        $message = "Erreur technique : Impossible de créer l'invitation.";
+                        $_SESSION['feedback'] = ["Erreur technique : Impossible de créer l'invitation.", "error"];
                     }
                 }
             } else {
-                $message = "Erreur : Email invalide ou aucune famille active.";
+                $_SESSION['feedback'] = ["Erreur : Email invalide ou aucune famille active.", "error"];
             }
         }
     }
@@ -107,7 +101,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
             header("Location: ../index.php"); 
             exit();
         } else {
-            $message = "Erreur technique lors de la suppression du compte.";
+            $_SESSION['feedback'] = ["Erreur technique lors de la suppression du compte.", "error"];
         }
     }
 
@@ -120,13 +114,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
 
         if (!empty($nouveauNom) && !empty($nouveauPrenom)) {
             if ($userDao->updateInfo($userId, $nouveauNom, $nouveauPrenom)) {
-                $message = "Vos informations ont été mises à jour.";
+                $_SESSION['feedback'] = ["Vos informations ont été mises à jour.", "success"];
                 $_SESSION['user_nom'] = $nouveauNom; 
             } else {
-                $message = "Erreur lors de la mise à jour des informations.";
+                $_SESSION['feedback'] = ["Erreur lors de la mise à jour des informations.", "error"];
             }
         } else {
-            $message = "Veuillez remplir tous les champs.";
+            $_SESSION['feedback'] = ["Veuillez remplir tous les champs.", "error"];
         }
     }
 
@@ -135,7 +129,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
     // ----------------------------------------------------------------
     elseif ($_POST['action'] === 'creer_famille') {
         if (!$isAdminSession) {
-             $message = "Refusé : Action réservée aux administrateurs.";
+            $_SESSION['feedback'] = ["Erreur : Action réservée aux administrateurs.", "error"];
         } else {
             $nomNouvelleFamille = trim($_POST['nom_famille'] ?? '');
 
@@ -152,7 +146,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
                 }
 
                 if ($existeDeja) {
-                    $message = "Erreur : Vous appartenez déjà à une famille nommée '$nomNouvelleFamille'.";
+                    $_SESSION['feedback'] = ["Erreur : Vous appartenez déjà à une famille nommée '$nomNouvelleFamille'.", "error"];
                 } else {
                     // Création autorisée
                     try {
@@ -178,14 +172,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
                             header("Location: account.ctrl.php?msg=created");
                             exit();
                         } else {
-                            $message = "Erreur lors de l'enregistrement.";
+                            $_SESSION['feedback'] = ["Erreur lors de l'enregistrement.", "error"];
                         }
                     } catch (Exception $e) {
-                        $message = "Erreur technique : " . $e->getMessage();
+                        $_SESSION['feedback'] = ["Erreur technique : " . $e->getMessage(), "error"];
                     }
                 }
             } else {
-                $message = "Le nom de la famille ne peut pas être vide.";
+                $_SESSION['feedback'] = ["Erreur : Le nom de la famille ne peut pas être vide.", "error"];
             }
         }
     }
@@ -213,7 +207,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
             header("Location: account.ctrl.php");
             exit();
         } else {
-            $message = "Erreur : Vous ne faites pas partie de cette famille.";
+            $_SESSION['feedback'] = ["Erreur : Vous ne faites pas partie de cette famille.", "error"];
         }
     }
 
@@ -241,16 +235,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
             $familleToUpdate->setId($targetId);
 
             if ($familleDao->update($familleToUpdate)) {
-                $message = "Famille renommée avec succès.";
+                $_SESSION['feedback'] = ["Famille renommée avec succès.", "success"];
                 // Si c'était la famille active, on met à jour la session
                 if (isset($_SESSION['famille_id']) && $_SESSION['famille_id'] == $targetId) {
                     $_SESSION['famille_nom'] = $newName;
                 }
             } else {
-                $message = "Erreur lors du renommage.";
+                $_SESSION['feedback'] = ["Erreur lors du renommage.", "error"];
             }
         } else {
-            $message = "Modification refusée (Droits insuffisants ou nom vide).";
+            $_SESSION['feedback'] = ["Erreur : Modification refusée (Droits insuffisants ou nom vide).", "error"];
         }
     }
 
@@ -273,7 +267,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
         if ($isAuthorized) {
             // Suppression en base
             if ($familleDao->delete($targetId)) {
-                $message = "Famille supprimée définitivement.";
+                $_SESSION['feedback'] = ["Famille supprimée définitivement avec succès !", "success"];
                 
                 // Si on a supprimé la famille active, il faut basculer sur une autre ou vider la session
                 if (isset($_SESSION['famille_id']) && $_SESSION['famille_id'] == $targetId) {
@@ -297,10 +291,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
                     exit();
                 }
             } else {
-                $message = "Impossible de supprimer la famille (peut-être contient-elle encore des données liées ?).";
+                $_SESSION['feedback'] = ["Erreur : Impossible de supprimer la famille (peut-être contient-elle encore des données liées ?).", "error"];
             }
         } else {
-            $message = "Suppression refusée : Vous n'êtes pas administrateur de cette famille.";
+            $_SESSION['feedback'] = ["Erreur : Vous n'êtes pas administrateur de cette famille.", "error"];
         }
     }
 }
@@ -341,6 +335,5 @@ $view->assign('user', $user);
 $view->assign('familles', $toutesLesFamilles);
 $view->assign('currentFamilleId', $currentFamilleId);
 $view->assign('membres', $listeMembres);
-$view->assign('message', $message);
 $view->display('account.view.php');
 ?>

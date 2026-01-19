@@ -7,6 +7,7 @@
 
     <link rel="stylesheet" href="../view/design/faqstyle.css?v=<?php echo time(); ?>">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" type="image/png" href="../view/img/logo_app.png">
 </head>
 
 <body>
@@ -123,7 +124,7 @@
         n’hésitez pas à contacter notre support.
     </p>
 
-    <a href="../controler/contact.ctrl.php" class="btn-support">
+    <a  target="_blank" href="../controler/contact.ctrl.php" class="btn-support">
         Contacter le support
     </a>
 </article>

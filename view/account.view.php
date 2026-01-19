@@ -15,6 +15,13 @@
       include_once(__DIR__ . '/menu.view.php'); 
     ?>
 
+    <?php if(isset($_SESSION['feedback'])): ?>
+        <div id="flash-message" class="flash <?= $_SESSION['feedback'][1] ?>">
+            <?= htmlspecialchars($_SESSION['feedback'][0]) ?>
+        </div>
+        <?php unset($_SESSION['feedback']);?>
+    <?php endif; ?>
+
     <main class="content-area">
         <nav class="breadcrumb">
             <a href="/controler/home.ctrl.php">Accueil</a> 
@@ -33,12 +40,6 @@
                 </button>
             </h2>
         </section>
-
-        <?php if (!empty($message)): ?>
-            <div style="background-color:#d4edda; color:#155724; padding:10px; margin:10px 0; border-radius:5px; text-align:center;">
-                <?= htmlspecialchars($message) ?>
-            </div>
-        <?php endif; ?>
 
         <div class="accordion">
             <div class="accordion-header purple" onclick="toggleAccordion('families-list')">

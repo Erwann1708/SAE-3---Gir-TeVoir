@@ -61,36 +61,33 @@ body {
 /* =========================================
    3. CARTE D'INTRODUCTION (Style "Vos Aides")
    ========================================= */
-.intro-card-doc {
-    background: linear-gradient(135deg, #a29bfe, #6c5ce7);
+.intro-card {
+    background: linear-gradient(135deg, #6c5ce7, #a29bfe);
     color: white;
     padding: 30px;
-    border-radius: 20px;
+    border-radius: 16px;
     box-shadow: 0 10px 25px rgba(108, 92, 231, 0.25);
-    border: none; 
-    margin-bottom: 20px;
+    margin-bottom: 30px;
 }
 
-.intro-flex { 
-    display: flex; 
-    align-items: center; 
-    justify-content: space-between; 
+.intro-content {
+    display: flex;
+    align-items: center; /* aligne verticalement texte et image */
+    gap: 20px; /* espace entre image et texte */
 }
 
-.intro-flex h3 {
-    margin: 0 0 10px 0;
-    font-size: 1.5rem;
+.intro-img {
+    width: 100px;
+    flex-shrink: 0;
 }
 
-.intro-flex p {
+.intro-text h3 {
+    margin: 0 0 5px 0;
+    font-size: 1.4rem;
+}
+
+.intro-text p {
     margin: 0;
-    opacity: 0.9;
-    font-size: 1rem;
-}
-
-.intro-icon { 
-    width: 80px; 
-    filter: drop-shadow(0 4px 6px rgba(0,0,0,0.2)); 
 }
 
 /* =========================================
