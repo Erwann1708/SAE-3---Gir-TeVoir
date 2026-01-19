@@ -44,7 +44,7 @@
             </div>
         </div>
     </main>
-
+<?php include_once(__DIR__ . '/waves.view.php'); ?>
     <?php 
       include_once(__DIR__ . '/footer.view.php'); 
     ?>

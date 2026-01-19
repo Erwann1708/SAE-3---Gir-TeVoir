@@ -53,7 +53,7 @@
         <a href="login.ctrl.php" style="color:#666; text-decoration:none; font-size:0.9em;">Se déconnecter</a>
     </div>
   </div>
-
+<?php include_once(__DIR__ . '/waves.view.php'); ?>
 <?php include_once(__DIR__ . '/footer.view.php'); ?>
 </body>
 </html>

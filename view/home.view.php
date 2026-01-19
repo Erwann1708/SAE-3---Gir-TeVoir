@@ -73,34 +73,60 @@
           </ul>
         </section>
 
-        <section class="card profile-card">
-          <div class="card-header">
-             <h3 class="card-title">Profil aidé</h3>
-          </div>
-          <div class="card-body">
-              <?php if (isset($leAide) && $leAide): ?>
-                  <div class="profile-layout">
-                    <img src="https://cdn-icons-png.flaticon.com/512/1144/1144760.png" alt="Photo" class="profile-avatar">
-                    <div class="profile-details">
-                        <p><span class="label">Prénom :</span> <strong><?= htmlspecialchars($leAide['prenom']) ?></strong></p>
-                        <p><span class="label">Nom :</span> <strong><?= htmlspecialchars($leAide['nom']) ?></strong></p>
-                        <p><span class="label">Email :</span> <?= htmlspecialchars($leAide['email']) ?></p>
-                        <p><span class="label">Rôle :</span> <span style="color:#6c5ce7; font-weight:bold;">Aidé</span></p>
-                    </div>
-                  </div>
-              <?php else: ?>
-                  <div class="empty-state">
-                      <i class="fa-solid fa-user-plus"></i>
-                      <p>Aucun profil "Aidé" défini.</p>
-                      <a href="/controler/account.ctrl.php" style="color:#6c5ce7; font-weight:bold; font-size:0.9em;">Ajouter un membre</a>
-                  </div>
-              <?php endif; ?>
-          </div>
+        <?php if (isset($role_famille) && $role_famille !== 'AIDE'): ?>
+        
+            <section class="card profile-card">
+              <div class="card-header">
+                 <h3 class="card-title">Profil aidé</h3>
+              </div>
+              <div class="card-body">
+                  
+                  <?php if (isset($leAide) && $leAide): ?>
+                      <div class="profile-layout">
+                        <img src="https://cdn-icons-png.flaticon.com/512/1144/1144760.png" alt="Photo" class="profile-avatar">
+                        <div class="profile-details">
+                            <p><span class="label">Prénom :</span> <strong><?= htmlspecialchars($leAide['prenom']) ?></strong></p>
+                            <p><span class="label">Nom :</span> <strong><?= htmlspecialchars($leAide['nom']) ?></strong></p>
+                            <p><span class="label">Email :</span> <?= htmlspecialchars($leAide['email']) ?></p>
+                            <div class="role-tag">Aidé</div>
+                        </div>
+                      </div>
+
+                  <?php else: ?>
+                      <div class="empty-state">
+                          <div class="avatar-placeholder">?</div>
+                          <p>Aucun profil "Aidé" associé.</p>
+                          <p style="font-size:0.85em; color:#666;">Les informations apparaîtront ici une fois le compte créé.</p>
+                          
+                          <a href="/controler/account.ctrl.php" class="btn-text">
+                              <i class="fa-solid fa-user-plus"></i> Inviter l'aidé
+                          </a>
+                      </div>
+                  <?php endif; ?>
+
+              </div>
+            </section>
+
+        <?php endif; ?>
+
+        <section class="card chat-card">
+            <div class="card-header purple-header">
+                <h3 class="card-title"><span style="font-size:1.2em; margin-right:5px;">🤖</span> Assistant Virtuel</h3>
+            </div>
+            <div class="chat-area">
+                <div class="chat-messages" style="display:flex; align-items:center; justify-content:center; color:#b2bec3;">
+                    <p>Posez-moi une question sur vos aides...</p>
+                </div>
+                <div class="chat-input-wrapper">
+                    <input type="text" placeholder="Écrivez votre message...">
+                    <button class="btn-send"><i class="fas fa-paper-plane"></i></button>
+                </div>
+            </div>
         </section>
     </main>
     
 <script src="../js/feedback.js"></script>
-
+<?php include_once(__DIR__ . '/waves.view.php'); ?>
    <?php include_once(__DIR__ . '/footer.view.php'); ?>
 
 </body>

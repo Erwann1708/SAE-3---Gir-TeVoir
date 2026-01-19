@@ -1,8 +1,6 @@
 /* =========================================
    1. RESET & STRUCTURE GLOBALE
    ========================================= */
-
-/* IMPORTANT : On applique le border-box uniquement au contenu */
 .content-area, .content-area * {
     box-sizing: border-box;
 }
@@ -11,7 +9,7 @@ html, body {
     margin: 0;
     padding: 0;
     font-family: 'Segoe UI', 'Roboto', Helvetica, Arial, sans-serif;
-    background-color: #f4f6f9; /* Gris bleuté moderne */
+    background-color: transparent; 
     color: #2d3436;
     min-height: 100vh;
 }
