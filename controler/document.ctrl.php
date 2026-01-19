@@ -16,7 +16,7 @@ try {
 
     $parent_id = isset($_GET['dossier_id']) ? intval($_GET['dossier_id']) : 0;
 
-    // --- 1. ACTION : RENOMMER ---
+    // bouton "renommer"
     if (isset($_GET['renommer_id']) && isset($_GET['nouveau_nom'])) {
         $id = intval($_GET['renommer_id']);
         $nouveauNom = htmlspecialchars($_GET['nouveau_nom']);
@@ -26,7 +26,7 @@ try {
         header("Location: document.ctrl.php?dossier_id=$parent_id"); exit();
     }
 
-    // --- 2. ACTION : VOIR ---
+    // bouton "voir"
     if (isset($_GET['voir_fichier'])) {
         $id = intval($_GET['voir_fichier']);
         $stmt = $dal->prepare("SELECT nom FROM fichier WHERE fichier_id = ?");
@@ -43,7 +43,7 @@ try {
         }
     }
 
-    // --- 3. ACTION : SUPPRIMER ---
+    // bouton "supprimer"
     if (isset($_GET['supprimer_dossier'])) {
         $id = intval($_GET['supprimer_dossier']);
         $dal->prepare("DELETE FROM dossier_fichier WHERE dossier_id = ?")->execute([$id]);
@@ -65,7 +65,7 @@ try {
         header("Location: document.ctrl.php?dossier_id=$parent_id"); exit();
     }
 
-    // --- 4. ACTION : CRÉER / UPLOAD ---
+    // bouton "créer" et "téléverser"
     if (isset($_POST['nouveau_dossier'])) {
         $nom = htmlspecialchars($_POST['nouveau_dossier']);
         $sql = "INSERT INTO dossier (famille_id, utilisateur_id, nom, parent_id) VALUES (?, ?, ?, ?)";
@@ -80,7 +80,7 @@ try {
         header("Location: document.ctrl.php?dossier_id=$parent_id"); exit();
     }
 
-    // --- 5. FIL D'ARIANE ---
+    // fil d'ariane
     $ariane = [];
     $curr = $parent_id;
     while ($curr != 0) {
@@ -90,7 +90,7 @@ try {
         if ($d) { array_unshift($ariane, $d); $curr = $d['parent_id'] ?? 0; } else { $curr = 0; }
     }
 
-    // --- 6. CHARGEMENT ---
+    // chargement
     $proprio = new Utilisateur("Hamici", "Sarah", "Aidé", "GIR 4");
     $root = new Repertoire("Contenu", $proprio);
 

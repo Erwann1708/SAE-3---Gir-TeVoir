@@ -5,7 +5,7 @@
     <title>Vos documents - GIR & te voir</title>
     <link rel="stylesheet" href="../view/design/docstyle.css">
     <style>
-        /* Styles pour la navigation et les boutons */
+        /* nav et boutons */
         .doc-btns a { text-decoration: none !important; color: inherit; display: inline-block; }
         .doc-actions { 
             display: flex; justify-content: flex-start; gap: 20px; 
@@ -13,7 +13,7 @@
             border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); align-items: center;
         }
         
-        /* Style Fil d'Ariane */
+        /* style du fil d'ariane */
         .breadcrumb { margin: 10px 0; font-size: 1.1em; color: #666; padding-left: 5px; }
         .breadcrumb a { color: #6a1b9a; text-decoration: none; font-weight: bold; }
         .breadcrumb span { margin: 0 8px; color: #999; }
@@ -23,7 +23,7 @@
         .btn-doc { display: inline-flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer; border: none; font-weight: bold; transition: 0.2s; }
         .btn-doc:hover { opacity: 0.8; }
         
-        /* Dossier vide message */
+        /* message quand le dossier et vide */
         .empty-msg { text-align: center; padding: 40px; color: #888; font-style: italic; background: white; border-radius: 10px; }
     </style>
 </head>
@@ -88,7 +88,7 @@
     </main>
 
     <script>
-        // Fonction pour gérer le renommage via une fenêtre prompt
+        // fenetre qui s'ouvre pour renommer
         function renommer(id, ancien, type) {
             let n = prompt("Entrez le nouveau nom :", ancien);
             if (n && n !== ancien) { 
