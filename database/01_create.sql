@@ -105,12 +105,14 @@ CREATE TABLE suivi_aide (
 
 /* --- 4. DOSSIERS (ORGANISATION) --- */
 
-CREATE TABLE dossier (
+create table dossier(
     dossier_id SERIAL PRIMARY KEY,
     famille_id INTEGER NOT NULL REFERENCES famille(famille_id), 
     utilisateur_id INTEGER NOT NULL REFERENCES utilisateur(utilisateur_id), 
-    nom VARCHAR(100)
+    nom VARCHAR(100),
+    parent_id INTEGER REFERENCES dossier(dossier_id) ON DELETE CASCADE -- Ajouté ici
 );
+
 
 CREATE TABLE dossier_fichier (
     dossier_id INTEGER REFERENCES dossier (dossier_id),
@@ -118,13 +120,15 @@ CREATE TABLE dossier_fichier (
     PRIMARY KEY (dossier_id, fichier_id)
 );
 
+
 create table fichier(
     fichier_id SERIAL PRIMARY KEY,
     famille_id INTEGER NOT NULL REFERENCES famille(famille_id), 
     utilisateur_id INTEGER NOT NULL REFERENCES utilisateur(utilisateur_id),
     nom VARCHAR(100),
     date_creation DATE,
-    contenu TEXT
+    contenu TEXT,
+    dossier_id INTEGER REFERENCES dossier(dossier_id) ON DELETE CASCADE -- Ajouté ici
 );
 
 
