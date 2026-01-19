@@ -182,3 +182,57 @@ input[type="text"]:focus, input[type="number"]:focus, select:focus {
     25%, 75% { transform: translateX(-5px); }
     50% { transform: translateX(5px); }
 }
+/* --- STYLE POUR L'INFOBULLE GIR --- */
+        .gir-tooltip {
+            border-bottom: 1px dotted #6c5ce7; /* Souligné en pointillé violet */
+            color: #6c5ce7;
+            cursor: help;
+            position: relative;
+            font-weight: bold;
+        }
+
+        /* L'infobulle (cachée par défaut) */
+        .gir-tooltip::after {
+            content: attr(data-title); /* On récupère le texte */
+            position: absolute;
+            bottom: 125%; /* Juste au-dessus */
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #2d3436;
+            color: #fff;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            white-space: normal;
+            width: 220px; /* Largeur de la bulle */
+            text-align: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s;
+            z-index: 100;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            font-weight: normal;
+            pointer-events: none;
+        }
+
+        /* Petite flèche en bas de la bulle */
+        .gir-tooltip::before {
+            content: "";
+            position: absolute;
+            bottom: 115%;
+            left: 50%;
+            margin-left: -5px;
+            border-width: 5px;
+            border-style: solid;
+            border-color: #2d3436 transparent transparent transparent;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s;
+        }
+
+        /* Affichage au survol */
+        .gir-tooltip:hover::after,
+        .gir-tooltip:hover::before {
+            opacity: 1;
+            visibility: visible;
+        }

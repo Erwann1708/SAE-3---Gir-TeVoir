@@ -36,7 +36,8 @@
                         </div>
                         <div class="aid-body">
                             <?php if ($isAidant): ?>
-                                <p class="aid-description"><strong>Statut Validé.</strong> Vous remplissez les 3 critères : lien familial, aide régulière et non professionnelle.</p>
+                                <p class="aid-description"><strong>Statut Validé.</strong> Vous remplissez les 3 critères : lien Proche, aide régulière et non professionnelle.</p>
+                                <p class="aid-description">Pour les aidants</p>
                                 <div class="aid-tags"><span class="tag tag-success">Validé</span></div>
                                 
                                 <div class="choix-suivi">
@@ -61,6 +62,7 @@
                         <div class="aid-body">
                             <?php if ($isAjpaEligible): ?>
                                 <p class="aid-description">Indemnisation journalière pour compenser une perte de salaire lors de congés de proche aidant (GIR 1-4).</p>
+                                <p class="aid-description">Pour les aidants</p>
                                 <div class="aid-tags"><span class="tag tag-success">Eligible</span></div>
                                 <div class="choix-suivi">
                                     <span class="choix-label">Suivre cette aide ?</span>
@@ -69,7 +71,7 @@
                                     <span class="feedback"></span>
                                 </div>
                             <?php else: ?>
-                                <p class="aid-description">Conditions non remplies : Vous devez être salarié/chômeur et aider un proche en GIR 1 à 4.</p>
+                                <p class="aid-description">Conditions non remplies : Vous devez être salarié/fonctionnaire et aider un proche en GIR 1 à 4.</p>
                                 <div class="aid-tags"><span class="tag tag-error">Non éligible</span></div>
                             <?php endif; ?>
                         </div>
@@ -83,6 +85,7 @@
                         <div class="aid-body">
                             <?php if ($isAplEligible): ?>
                                 <p class="aid-description">Aide financière pour réduire le montant de votre loyer ou celui de votre proche.</p>
+                                <p class="aid-description">Pour les aidants et les aidés</p>
                                 <div class="aid-tags"><span class="tag tag-success">Eligible</span></div>
                                 <div class="choix-suivi">
                                     <span class="choix-label">Suivre cette aide ?</span>
@@ -105,6 +108,7 @@
                         <div class="aid-body">
                             <?php if ($isPrimeAdaptEligible): ?>
                                 <p class="aid-description">Financement de travaux (douche, monte-escalier) pour les +70 ans ou GIR 1-6.</p>
+                                <p class="aid-description">Pour les aidés</p>
                                 <div class="aid-tags"><span class="tag tag-success">Eligible</span></div>
                                 <div class="choix-suivi">
                                     <span class="choix-label">Suivre cette aide ?</span>
@@ -127,6 +131,7 @@
                         <div class="aid-body">
                             <?php if ($isVacancesEligible): ?>
                                 <p class="aid-description">Solutions pour souffler : accueil de jour, hébergement temporaire ou aide financière vacances.</p>
+                                <p class="aid-description">Pour les aidants</p>
                                 <div class="aid-tags"><span class="tag tag-success">Eligible</span></div>
                                 <div class="choix-suivi">
                                     <span class="choix-label">Suivre cette aide ?</span>
@@ -149,6 +154,7 @@
                         <div class="aid-body">
                             <?php if ($isApaEligible): ?>
                                 <p class="aid-description">L'aide principale pour le maintien à domicile des +60 ans en perte d'autonomie (GIR 1-4).</p>
+                                <p class="aid-description">Pour les aidés</p>
                                 <div class="aid-tags"><span class="tag tag-success">Eligible</span></div>
                                 <div class="choix-suivi">
                                     <span class="choix-label">Suivre cette aide ?</span>
@@ -171,6 +177,7 @@
                         <div class="aid-body">
                             <?php if ($isAshEligible): ?>
                                 <p class="aid-description">Prise en charge des frais d'EHPAD si les ressources du résident sont insuffisantes.</p>
+                                <p class="aid-description">Pour les aidés</p>
                                 <div class="aid-tags"><span class="tag tag-success">Eligible</span></div>
                                 <div class="choix-suivi">
                                     <span class="choix-label">Suivre cette aide ?</span>
@@ -200,7 +207,7 @@
             const container = radioElement.closest('.choix-suivi');
             const feedback = container.querySelector('.feedback');
             
-            feedback.style.color = '#e67e22';
+            feedback.style.color = '#e67e22'; 
             feedback.innerText = "Enregistrement...";
 
             const formData = new FormData();
@@ -214,10 +221,16 @@
             })
             .then(response => response.text())
             .then(text => {
+                
                 if(text.includes('success')) {
                     feedback.style.color = '#27ae60';
                     feedback.innerHTML = '<i class="fas fa-check"></i> Enregistré';
-                } else {
+                } 
+                else if(text.includes('duplicate')) {
+                    feedback.style.color = '#e67e22'; // Orange
+                    feedback.innerHTML = '<i class="fas fa-info-circle"></i> Déjà suivie';
+                } 
+                else {
                     feedback.style.color = 'red';
                     feedback.innerText = "Erreur";
                 }
