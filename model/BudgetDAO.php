@@ -104,6 +104,24 @@ public function save(Budget $budget): bool {
             return false;
         }
     }
+    
+    /**
+     * Met à jour le montant d'un budget existant
+     */
+    public function update(Budget $budget): bool {
+        $sql = "UPDATE budget SET montant = :montant WHERE budget_id = :id";
+        try {
+            $dal = DAL::get();
+            $stmt = $dal->prepare($sql);
+            return $stmt->execute([
+                'montant' => $budget->getMontant(),
+                'id' => $budget->getId()
+            ]);
+        } catch (PDOException $e) {
+            error_log("Erreur BudgetDAO::update : " . $e->getMessage());
+            return false;
+        }
+    }
 
     
 

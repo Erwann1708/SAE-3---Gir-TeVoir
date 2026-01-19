@@ -4,6 +4,7 @@ require_once(__DIR__ . '/Depense.class.php');
 
 class DepenseDAO {
 
+    
     // --- CREATE (Avec la vraie date) ---
     public function save(int $budgetId, int $userId, Depense $depense): bool {
         $dal = DAL::get();
@@ -99,5 +100,33 @@ class DepenseDAO {
     public function getByBudget(int $budgetId): array {
         return $this->getByBudgetAndPeriod($budgetId, '1900-01-01', '2100-12-31');
     }
+
+    // Récupère toutes les dépenses d'un utilisateur spécifique
+   public function getDepensesByUtilisateur(int $userId): array {
+    $dal = DAL::get();
+    // On filtre UNIQUEMENT sur l'utilisateur_id de la table depense
+    $sql = "SELECT * FROM depense 
+            WHERE utilisateur_id = :userId
+            ORDER BY date_dep DESC";
+    
+    try {
+        $stmt = $dal->prepare($sql);
+        $stmt->execute(['userId' => $userId]);
+        
+        $depenses = [];
+        while ($row = $stmt->fetch()) {
+            $depenses[] = new Depense(
+                $row['nom'],
+                (float)$row['montant'],
+                $row['categorie'],
+                (int)$row['depense_id'],
+                $row['date_dep']
+            );
+        }
+        return $depenses;
+    } catch (PDOException $e) {
+        return [];
+    }
+}
 }
 ?>
