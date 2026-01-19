@@ -80,4 +80,5 @@
     </p>
 
 </body>
+<?php include_once(__DIR__ . '/waves.view.php'); ?>
 </html>

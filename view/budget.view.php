@@ -409,6 +409,7 @@
     </script>
 
     <script src="../js/feedback.js"></script>
+    <?php include_once(__DIR__ . '/waves.view.php'); ?>
     <?php include_once(__DIR__ . '/footer.view.php'); ?>
 </body>
 </html>

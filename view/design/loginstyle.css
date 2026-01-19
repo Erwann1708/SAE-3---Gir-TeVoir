@@ -7,7 +7,7 @@ body {
     margin: 0;
     padding: 0;
     font-family: 'Segoe UI', sans-serif;
-    background-color: #ffffff;
+    background-color: transparent;
     
     /* Flexbox pour coller le footer en bas */
     display: flex;

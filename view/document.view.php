@@ -86,6 +86,7 @@
             document.getElementById('breadcrumb-doc').innerText = 'Vos documents';
         }
     </script>
+    <?php include_once(__DIR__ . '/waves.view.php'); ?>
 </body>
 <?php include_once(__DIR__ . '/footer.view.php'); ?>
 </html>
