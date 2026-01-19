@@ -6,25 +6,113 @@
     <title>Budget - GIR & te voir</title>
     
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
     <link rel="stylesheet" href="/view/design/budgetstyle.css?v=<?php echo time(); ?>">
+    
     <style>
-        /* Modales centrées */
+        /* --- STYLES DES MODALES (CORRIGÉS) --- */
         dialog {
-            position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
-            margin: 0; width: 90%; max-width: 400px; padding: 25px;
-            border: none; border-radius: 12px; background: white;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.3); z-index: 1000;
+            /* Positionnement fixe impératif pour éviter le saut */
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            /* On centre par défaut pour éviter le rendu à gauche avant l'anim */
+            transform: translate(-50%, -50%);
+            margin: 0; 
+            
+            width: 90%;
+            max-width: 400px;
+            padding: 30px;
+            border: none;
+            border-radius: 20px;
+            background: #ffffff;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.3);
+            z-index: 10000;
+            
+            /* Par défaut invisible */
+            opacity: 0;
+            pointer-events: none; /* Empêche les clics fantômes quand fermé */
         }
-        dialog::backdrop { background: rgba(0, 0, 0, 0.5); backdrop-filter: blur(2px); }
-        .btn-action { background: none; border: none; cursor: pointer; font-size: 1.1rem; transition: 0.2s; color: #555; }
-        .btn-action:hover { transform: scale(1.2); color: #000; }
+
+        /* L'animation ne se lance que quand la modale est OUVERTE [open] */
+        dialog[open] {
+            opacity: 1;
+            pointer-events: auto;
+            animation: zoomIn 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        @keyframes zoomIn {
+            0% { opacity: 0; transform: translate(-50%, -50%) scale(0.9); }
+            100% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+        }
+
+        dialog::backdrop {
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(3px);
+        }
+
+        /* Styles du formulaire interne */
+        dialog form { display: flex; flex-direction: column; gap: 18px; }
+        
+        dialog h3 { 
+            margin: 0 0 10px 0; 
+            font-size: 1.5rem; 
+            text-align: center; 
+            font-family: sans-serif;
+        }
+
+        dialog input, dialog select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #eee;
+            border-radius: 12px;
+            font-size: 1rem;
+            background: #f9f9f9;
+            box-sizing: border-box;
+            transition: 0.3s;
+        }
+        dialog input:focus, dialog select:focus {
+            outline: none;
+            border-color: #6c5ce7;
+            background: #fff;
+        }
+        dialog label { font-weight: 600; color: #555; font-size: 0.9em; margin-bottom: -10px; margin-left: 5px;}
+
+        /* Boutons de la modale */
+        .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 10px; }
+        
+        .btn-cancel {
+            background: #f1f2f6; color: #57606f; border: none; padding: 12px 20px;
+            border-radius: 12px; font-weight: 600; cursor: pointer;
+        }
+        .btn-confirm {
+            background: #6c5ce7; color: white; border: none; padding: 12px 24px;
+            border-radius: 12px; font-weight: 600; cursor: pointer;
+            box-shadow: 0 4px 15px rgba(108, 92, 231, 0.3);
+        }
+
+        /* --- AUTRES STYLES --- */
+        .btn-action { background: none; border: none; cursor: pointer; font-size: 1.1rem; color: #999; transition: 0.2s; }
+        .btn-action:hover { transform: scale(1.2); color: #333; }
         .text-green { color: #2ecc71; font-weight: bold; }
         .text-red { color: #e74c3c; font-weight: bold; }
-        #displayDate { text-transform: capitalize; font-weight: bold; min-width: 150px; text-align: center; display: inline-block; }
         
-        /* Ajustement icônes */
-        .icon-box { font-size: 1.2em; margin-right: 5px; }
+        #displayDate { text-transform: capitalize; font-weight: bold; min-width: 150px; text-align: center; display: inline-block; cursor: pointer; }
+        
+        /* Centrage des boutons principaux */
+        .budget-actions { display: flex; justify-content: center; gap: 15px; margin: 20px 0; }
+        
+        /* Select propre sans emoji système */
+        select option { padding: 10px; }
+
+        /* Animation Filtres & Liste */
+        .category-card .item { cursor: pointer; transition: 0.3s; border-left: 4px solid transparent; }
+        .category-card .item:hover { transform: translateX(-5px); background: #f8f9fa; }
+        .category-card .item.active-filter { background: #e0e7ff; border-left-color: #6c5ce7; padding-left: 10px; }
+        
+        .transaction-row { transition: all 0.4s ease; overflow: hidden; max-height: 100px; opacity: 1; }
+        .transaction-row.hidden { max-height: 0; opacity: 0; margin: 0; border: 0; }
+        
+        #resetFilterBtn { display: none; margin: 0 auto 15px auto; padding: 6px 14px; background: #6c5ce7; color: white; border: none; border-radius: 20px; cursor: pointer; }
     </style>
     <link rel="stylesheet" href="/view/design/budgetstyle.css">
     <link rel="icon" type="image/png" href="../view/img/logo_app.png">
@@ -34,7 +122,7 @@
         <div id="flash-message" class="flash <?= $_SESSION['feedback'][1] ?>">
             <?= htmlspecialchars($_SESSION['feedback'][0]) ?>
         </div>
-        <?php unset($_SESSION['feedback']); // on supprime le feedback après affichage ?>
+        <?php unset($_SESSION['feedback']); ?>
     <?php endif; ?>
 
     <?php 
@@ -43,30 +131,12 @@
         include_once(__DIR__ . '/menu.view.php'); 
       }  
       
-      $nomsAffiches = [
-          'COURSES' => 'Courses', 'LOYER' => 'Loyer', 'MEDICAMENTS' => 'Santé', 
-          'MATERIEL_MEDICAL' => 'Matériel Médical', 'DIVERS' => 'Divers / Transport / Loisirs', 'AIDE' => 'Aides'
-      ];
-      
-      // Mapping des catégories vers des icônes FontAwesome
-      $iconsCat = [
-          'COURSES' => 'fa-cart-shopping',
-          'LOYER' => 'fa-house',
-          'MEDICAMENTS' => 'fa-heart-pulse',
-          'MATERIEL_MEDICAL' => 'fa-crutch',
-          'DIVERS' => 'fa-layer-group',
-          'AIDE' => 'fa-hand-holding-heart'
-      ];
+      $nomsAffiches = [ 'COURSES' => 'Courses', 'LOYER' => 'Loyer', 'MEDICAMENTS' => 'Santé', 'MATERIEL_MEDICAL' => 'Matériel Médical', 'DIVERS' => 'Divers', 'AIDE' => 'Aides' ];
       
       $moisFr = ['', 'Janvier', 'Février', 'Mars', 'Avril', 'Mai', 'Juin', 'Juillet', 'Août', 'Septembre', 'Octobre', 'Novembre', 'Décembre'];
       $ts = strtotime($currentDate);
-      $jour = date('d', $ts);
-      $moisNum = (int)date('m', $ts);
-      $annee = date('Y', $ts);
-      
-      if ($currentMode == 'day') $dateTexte = "$jour " . $moisFr[$moisNum] . " $annee";
-      elseif ($currentMode == 'month') $dateTexte = $moisFr[$moisNum] . " $annee";
-      else $dateTexte = $annee;
+      $dateTexte = ($currentMode == 'day') ? date('d', $ts)." ".$moisFr[(int)date('m', $ts)]." ".date('Y', $ts) : 
+                   (($currentMode == 'month') ? $moisFr[(int)date('m', $ts)]." ".date('Y', $ts) : date('Y', $ts));
     ?>
 
     <main class="content-area">
@@ -75,9 +145,7 @@
         </nav>
 
         <div class="dashboard-grid">
-            
             <div class="col-left">
-                
                 <section class="period-selector">
                     <div class="filter-tabs">
                         <button class="tab-btn <?= ($currentMode == 'year') ? 'active' : '' ?>" onclick="changeMode('year')">Année</button>
@@ -87,11 +155,8 @@
                     <div class="nav-bar">
                         <button class="arrow" onclick="changeDate(-1)"><i class="fa-solid fa-chevron-left"></i></button>
                         <div style="position: relative; display: inline-block; text-align: center;">
-                            <span id="displayDate" style="cursor: pointer; border-bottom: 1px dashed #333;" title="Cliquez pour changer la date">
-                                <?= $dateTexte ?> <i class="fa-regular fa-calendar-days"></i>
-                            </span>
-                            <input type="date" value="<?= $currentDate ?>" onchange="goToDate(this.value)"
-                                style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer;">
+                            <span id="displayDate"><?= $dateTexte ?> <i class="fa-regular fa-calendar-days"></i></span>
+                            <input type="date" value="<?= $currentDate ?>" onchange="goToDate(this.value)" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer;">
                         </div>
                         <button class="arrow" onclick="changeDate(1)"><i class="fa-solid fa-chevron-right"></i></button>
                     </div>
@@ -107,10 +172,10 @@
                 </section>
 
                 <div class="budget-actions">
-                    <button class="btn-budget" id="btnIncome" onclick="document.getElementById('modalRevenu').showModal()">
+                    <button type="button" class="btn-budget" id="btnIncome" onclick="document.getElementById('modalRevenu').showModal()">
                         <span class="icon-circle"><i class="fa-solid fa-plus"></i></span> Revenu
                     </button>
-                    <button class="btn-budget" id="btnExpense" onclick="document.getElementById('modalDepense').showModal()">
+                    <button type="button" class="btn-budget" id="btnExpense" onclick="document.getElementById('modalDepense').showModal()">
                         <span class="icon-circle"><i class="fa-solid fa-minus"></i></span> Dépense
                     </button>
                 </div>
@@ -127,35 +192,39 @@
                                         $signe = $isRevenu ? '+' : '-';
                                         $montantAbs = abs($ligne->getMontant());
                                         $catBD = $ligne->getCategorie();
-                                        $nomAff = isset($nomsAffiches[$catBD]) ? $nomsAffiches[$catBD] : $catBD;
                                         $titre = $ligne->getTitre();
-                                        // Gestion icône
-                                        $iconClass = isset($iconsCat[$catBD]) ? $iconsCat[$catBD] : 'fa-circle-question';
-                                        if($isRevenu) $iconClass = 'fa-money-bill-wave';
+                                        $iconClass = 'fa-circle-question'; 
+
+                                        if ($isRevenu) {
+                                            if ($catBD === 'DIVERS' && stripos($titre, 'salaire') !== false) { $iconClass = 'fa-sack-dollar'; $nomAff = "Salaire"; } 
+                                            elseif ($catBD === 'AIDE') { $iconClass = 'fa-hand-holding-heart'; $nomAff = "Aide"; }
+                                            elseif ($catBD === 'MEDICAMENTS') { $iconClass = 'fa-file-medical'; $nomAff = "Remboursement"; }
+                                            else { $iconClass = 'fa-money-bill-wave'; $nomAff = ($catBD === 'DIVERS') ? "Revenu Divers" : (isset($nomsAffiches[$catBD]) ? $nomsAffiches[$catBD] : "Revenu"); }
+                                        } else {
+                                            $iconClass = match($catBD) {
+                                                'COURSES' => 'fa-cart-shopping', 'LOYER' => 'fa-house', 'MEDICAMENTS' => 'fa-heart-pulse',
+                                                'MATERIEL_MEDICAL' => 'fa-crutch', 'DIVERS' => 'fa-layer-group', 'AIDE' => 'fa-hand-holding-heart', default => 'fa-bag-shopping'
+                                            };
+                                            $nomAff = isset($nomsAffiches[$catBD]) ? $nomsAffiches[$catBD] : $catBD;
+                                        }
                                     ?>
-                                    <li style="display: flex; justify-content: space-between; align-items: center; padding: 12px 10px; border-bottom: 1px solid #f0f0f0;">
+                                    <li class="transaction-row" data-category="<?= $catBD ?>" style="display: flex; justify-content: space-between; align-items: center; padding: 12px 10px; border-bottom: 1px solid #f0f0f0;">
                                         <div style="display: flex; align-items: center; gap: 10px;">
-                                            <div style="width: 30px; text-align: center; color: #666;">
+                                            <div style="width: 35px; height:35px; border-radius:50%; background: #f8f9fa; display:flex; align-items:center; justify-content:center; color: #555;">
                                                 <i class="fa-solid <?= $iconClass ?>"></i>
                                             </div>
                                             <div style="display: flex; flex-direction: column;">
-                                                <span style="font-weight: bold; color: #333;"><?= htmlspecialchars($isRevenu ? "Revenu" : $nomAff) ?></span>
+                                                <span style="font-weight: bold; color: #333;"><?= htmlspecialchars($nomAff) ?></span>
                                                 <span style="font-size: 0.9em; color: #666;"><?= htmlspecialchars($titre) ?></span>
                                             </div>
                                         </div>
                                         <div style="display:flex; align-items:center; gap: 10px;">
                                             <span class="<?= $classColor ?>"><?= $signe ?> <?= number_format($montantAbs, 2, ',', ' ') ?> €</span>
-                                            
-                                            <button class="btn-action" title="Modifier" onclick="openEditModal('<?= $ligne->getId() ?>', '<?= htmlspecialchars($titre, ENT_QUOTES) ?>', '<?= $montantAbs ?>', '<?= $catBD ?>', '<?= $isRevenu ? 1 : 0 ?>', '<?= $ligne->getDate() ?>')">
-                                                <i class="fa-solid fa-pen-to-square"></i>
-                                            </button>
-                                            
+                                            <button class="btn-action" onclick="openEditModal('<?= $ligne->getId() ?>', '<?= htmlspecialchars($titre, ENT_QUOTES) ?>', '<?= $montantAbs ?>', '<?= $catBD ?>', '<?= $isRevenu ? 1 : 0 ?>', '<?= $ligne->getDate() ?>')"><i class="fa-solid fa-pen-to-square"></i></button>
                                             <form method="POST" action="budget.ctrl.php" onsubmit="return confirm('Supprimer ?');" style="margin:0;">
                                                 <input type="hidden" name="action" value="supprimer_depense">
                                                 <input type="hidden" name="id_depense" value="<?= $ligne->getId() ?>">
-                                                <button type="submit" class="btn-action" title="Supprimer" style="color:red;">
-                                                    <i class="fa-solid fa-trash-can"></i>
-                                                </button>
+                                                <button type="submit" class="btn-action" style="color:#e74c3c;"><i class="fa-solid fa-trash-can"></i></button>
                                             </form>
                                         </div>
                                     </li>
@@ -167,14 +236,18 @@
                     </div>
                 </section>
             </div> 
+            
             <div class="col-right">
                 <section class="category-section">
                     <div class="category-card">
-                        <div class="item"><span class="icon-box yellow"><i class="fa-solid fa-house"></i></span> <span class="item-name">Loyer</span> <span class="price"><?php echo number_format($stats['LOYER'] ?? 0, 2, ',', ' '); ?>€</span></div>
-                        <div class="item"><span class="icon-box blue"><i class="fa-solid fa-cart-shopping"></i></span> <span class="item-name">Courses</span> <span class="price"><?php echo number_format($stats['COURSES'] ?? 0, 2, ',', ' '); ?>€</span></div>
-                        <div class="item"><span class="icon-box green"><i class="fa-solid fa-heart-pulse"></i></span> <span class="item-name">Santé</span> <span class="price"><?php echo number_format($stats['MEDICAMENTS'] ?? 0, 2, ',', ' '); ?>€</span></div>
-                        <div class="item"><span class="icon-box orange"><i class="fa-solid fa-car"></i></span> <span class="item-name">Transport</span> <span class="price"><?php echo number_format($stats['DIVERS'] ?? 0, 2, ',', ' '); ?>€</span></div>
-                        <div class="item"><span class="icon-box grey"><i class="fa-solid fa-masks-theater"></i></span> <span class="item-name">Loisirs</span> <span class="price"><?php echo number_format($stats['DIVERS'] ?? 0, 2, ',', ' '); ?>€</span></div>
+                        <div style="text-align:center;">
+                            <button id="resetFilterBtn" onclick="filterTransactions('ALL')"><i class="fa-solid fa-layer-group"></i> Tout voir</button>
+                        </div>
+                        <div class="item" onclick="filterTransactions('LOYER')"><span class="icon-box yellow"><i class="fa-solid fa-house"></i></span> <span class="item-name">Loyer</span> <span class="price"><?php echo number_format($stats['LOYER'] ?? 0, 2, ',', ' '); ?>€</span></div>
+                        <div class="item" onclick="filterTransactions('COURSES')"><span class="icon-box blue"><i class="fa-solid fa-cart-shopping"></i></span> <span class="item-name">Courses</span> <span class="price"><?php echo number_format($stats['COURSES'] ?? 0, 2, ',', ' '); ?>€</span></div>
+                        <div class="item" onclick="filterTransactions('MEDICAMENTS')"><span class="icon-box green"><i class="fa-solid fa-heart-pulse"></i></span> <span class="item-name">Santé</span> <span class="price"><?php echo number_format($stats['MEDICAMENTS'] ?? 0, 2, ',', ' '); ?>€</span></div>
+                        <div class="item" onclick="filterTransactions('MATERIEL_MEDICAL')"><span class="icon-box green"><i class="fa-solid fa-crutch"></i></span> <span class="item-name">Matériel</span> <span class="price"><?php echo number_format($stats['MATERIEL_MEDICAL'] ?? 0, 2, ',', ' '); ?>€</span></div>
+                        <div class="item" onclick="filterTransactions('DIVERS')"><span class="icon-box orange"><i class="fa-solid fa-car"></i></span> <span class="item-name">Transport / Divers</span> <span class="price"><?php echo number_format($stats['DIVERS'] ?? 0, 2, ',', ' '); ?>€</span></div>
                     </div>
                 </section>
 
@@ -190,28 +263,20 @@
                                     $cible = $projet->getMontantCible();
                                     $actuel = max(0, $soldeGlobal); 
                                     $pourcentage = ($cible > 0) ? min(100, round(($actuel / $cible) * 100)) : 0;
-                                    $hue = $pourcentage * 1.2; 
-                                    $color = "hsl($hue, 70%, 45%)";
+                                    $hue = $pourcentage * 1.2; $color = "hsl($hue, 70%, 45%)";
                                 ?>
                                 <div class="project-card">
                                     <div class="project-info">
                                         <span class="project-name"><?= htmlspecialchars($projet->getNom()) ?></span>
                                         <div style="display:flex; gap:5px;">
-                                            <button class="btn-trash-mini" title="Modifier" onclick="openEditProjetModal('<?= $projet->getId() ?>', '<?= htmlspecialchars($projet->getNom(), ENT_QUOTES) ?>', '<?= $projet->getMontantCible() ?>')">
-                                                <i class="fa-solid fa-pen"></i>
-                                            </button>
-                                            <form method="POST" action="budget.ctrl.php" onsubmit="return confirm('Supprimer ce projet ?');" style="margin:0;">
+                                            <form method="POST" action="budget.ctrl.php" onsubmit="return confirm('Supprimer ?');" style="margin:0;">
                                                 <input type="hidden" name="action" value="supprimer_projet">
                                                 <input type="hidden" name="id_projet" value="<?= $projet->getId() ?>">
-                                                <button type="submit" class="btn-trash-mini" title="Supprimer">
-                                                    <i class="fa-solid fa-trash-can"></i>
-                                                </button>
+                                                <button type="submit" class="btn-trash-mini"><i class="fa-solid fa-trash-can"></i></button>
                                             </form>
                                         </div>
                                     </div>
-                                    <div class="progress-container">
-                                        <div class="progress-bar" style="width: <?= $pourcentage ?>%; background-color: <?= $color ?>;"></div>
-                                    </div>
+                                    <div class="progress-container"><div class="progress-bar" style="width: <?= $pourcentage ?>%; background-color: <?= $color ?>;"></div></div>
                                     <div class="project-stats">
                                         <span style="font-weight:bold; color:<?= $color ?>"><?= number_format($actuel, 2, ',', ' ') ?>€</span>
                                         <span style="color:#7f8c8d; font-size:0.8em;">sur <?= number_format($cible, 0, ',', ' ') ?>€</span>
@@ -228,106 +293,70 @@
         </div> 
         
         <dialog id="modalDepense">
-            <form method="POST" action="budget.ctrl.php" style="display: flex; flex-direction: column; gap: 15px;">
-                <h3 style="text-align: center; color: #e74c3c; margin:0;">Nouvelle Dépense</h3>
+            <form method="POST" action="budget.ctrl.php">
+                <h3 style="color:#e74c3c">Nouvelle Dépense</h3>
                 <input type="hidden" name="action" value="ajouter_depense">
-                <input type="text" name="titre" required placeholder="Titre" style="padding: 10px; border: 1px solid #ddd; border-radius: 6px;">
-                <div style="display:flex; flex-direction:column;">
-                    <label style="font-size:0.9em; font-weight:bold;">Date</label>
-                    <input type="date" name="date" required value="<?= date('Y-m-d') ?>" style="padding: 10px; border: 1px solid #ddd; border-radius: 6px;">
-                </div>
-                <input type="number" step="0.01" name="montant" required placeholder="Montant (€)" style="padding: 10px; border: 1px solid #ddd; border-radius: 6px;">
-                <select name="categorie" style="padding: 10px; border: 1px solid #ddd; border-radius: 6px;">
-                    <option value="COURSES">Courses</option>
-                    <option value="LOYER">Loyer</option>
-                    <option value="MEDICAMENTS">Santé</option>
-                    <option value="DIVERS">Transport</option>
-                    <option value="DIVERS">Loisirs</option>
+                <label>Titre</label> <input type="text" name="titre" required placeholder="Ex: Courses Leclerc">
+                <label>Date</label> <input type="date" name="date" required value="<?= date('Y-m-d') ?>">
+                <label>Montant (€)</label> <input type="number" step="0.01" name="montant" required placeholder="0.00">
+                <label>Catégorie</label>
+                <select name="categorie">
+                    <option value="COURSES">Courses</option> <option value="LOYER">Loyer</option> <option value="MEDICAMENTS">Santé</option>
+                    <option value="MATERIEL_MEDICAL">Matériel Médical</option> <option value="DIVERS">Transport</option> <option value="DIVERS">Loisirs / Divers</option>
                 </select>
-                <div style="display:flex; justify-content:space-between;">
-                    <button type="button" onclick="document.getElementById('modalDepense').close()">Annuler</button>
-                    <button type="submit" style="background:#e74c3c; color:white; border:none; padding:10px 20px; border-radius:6px;">Valider</button>
+                <div class="modal-actions">
+                    <button type="button" class="btn-cancel" onclick="document.getElementById('modalDepense').close()">Annuler</button>
+                    <button type="submit" class="btn-confirm" style="background:#e74c3c">Valider</button>
                 </div>
             </form>
         </dialog>
 
         <dialog id="modalRevenu">
-            <form method="POST" action="budget.ctrl.php" style="display: flex; flex-direction: column; gap: 15px;">
-                <h3 style="text-align: center; color: #2ecc71; margin:0;">Nouveau Revenu</h3>
+            <form method="POST" action="budget.ctrl.php">
+                <h3 style="color:#2ecc71">Nouveau Revenu</h3>
                 <input type="hidden" name="action" value="ajouter_revenu">
-                <input type="text" name="titre" required placeholder="Source" style="padding: 10px; border: 1px solid #ddd; border-radius: 6px;">
-                <div style="display:flex; flex-direction:column;">
-                    <label style="font-size:0.9em; font-weight:bold;">Date</label>
-                    <input type="date" name="date" required value="<?= date('Y-m-d') ?>" style="padding: 10px; border: 1px solid #ddd; border-radius: 6px;">
-                </div>
-                <input type="number" step="0.01" name="montant" required placeholder="Montant (€)" style="padding: 10px; border: 1px solid #ddd; border-radius: 6px;">
-                <select name="categorie" style="padding: 10px; border: 1px solid #ddd; border-radius: 6px;">
-                    <option value="DIVERS">Salaire</option>
-                    <option value="DIVERS">Divers</option>
-                    <option value="AIDE">Aide</option>
-                    <option value="MEDICAMENTS">Remboursement</option>
+                <label>Titre</label> <input type="text" id="titreRevenu" name="titre" required placeholder="Ex: Salaire Janvier">
+                <label>Date</label> <input type="date" name="date" required value="<?= date('Y-m-d') ?>">
+                <label>Montant (€)</label> <input type="number" step="0.01" name="montant" required placeholder="0.00">
+                <label>Catégorie</label>
+                <select id="catRevenu" name="categorie" onchange="autoFillTitle(this.value)">
+                    <option value="DIVERS">Salaire</option> <option value="DIVERS">Divers</option>
+                    <option value="AIDE">Aide</option> <option value="MEDICAMENTS">Remboursement</option>
                 </select>
-                <div style="display:flex; justify-content:space-between;">
-                    <button type="button" onclick="document.getElementById('modalRevenu').close()">Annuler</button>
-                    <button type="submit" style="background:#2ecc71; color:white; border:none; padding:10px 20px; border-radius:6px;">Ajouter</button>
+                <div class="modal-actions">
+                    <button type="button" class="btn-cancel" onclick="document.getElementById('modalRevenu').close()">Annuler</button>
+                    <button type="submit" class="btn-confirm" style="background:#2ecc71">Ajouter</button>
                 </div>
             </form>
         </dialog>
 
         <dialog id="modalModif">
-            <form method="POST" action="budget.ctrl.php" style="display: flex; flex-direction: column; gap: 15px;">
-                <h3 style="text-align: center; color: #3498db; margin:0;">Modifier</h3>
+            <form method="POST" action="budget.ctrl.php">
+                <h3 id="modalModifTitle">Modifier</h3>
                 <input type="hidden" name="action" value="modifier_depense">
                 <input type="hidden" id="modif_id" name="id_depense">
                 <input type="hidden" id="modif_is_revenu" name="is_revenu">
-                
-                <input type="text" id="modif_titre" name="titre" required style="padding: 10px; border: 1px solid #ddd; border-radius: 6px;">
-                
-                <div style="display:flex; flex-direction:column;">
-                    <label style="font-size:0.9em; font-weight:bold;">Date</label>
-                    <input type="date" id="modif_date" name="date" required style="padding: 10px; border: 1px solid #ddd; border-radius: 6px;">
-                </div>
-
-                <input type="number" id="modif_montant" step="0.01" name="montant" required style="padding: 10px; border: 1px solid #ddd; border-radius: 6px;">
-                
-                <select id="modif_categorie" name="categorie" style="padding: 10px; border: 1px solid #ddd; border-radius: 6px;">
-                    </select>
-                
-                <div style="display:flex; justify-content:space-between;">
-                    <button type="button" onclick="document.getElementById('modalModif').close()">Annuler</button>
-                    <button type="submit" style="background:#3498db; color:white; border:none; padding:10px 20px; border-radius:6px;">Enregistrer</button>
+                <label>Titre</label> <input type="text" id="modif_titre" name="titre" required>
+                <label>Date</label> <input type="date" id="modif_date" name="date" required>
+                <label>Montant (€)</label> <input type="number" id="modif_montant" step="0.01" name="montant" required>
+                <label>Catégorie</label> <select id="modif_categorie" name="categorie"></select>
+                <div class="modal-actions">
+                    <button type="button" class="btn-cancel" onclick="document.getElementById('modalModif').close()">Annuler</button>
+                    <button type="submit" id="btnModifConfirm" class="btn-confirm">Enregistrer</button>
                 </div>
             </form>
         </dialog>
 
         <dialog id="modalProjet">
-            <form method="POST" action="budget.ctrl.php" style="display: flex; flex-direction: column; gap: 15px;">
-                <h3 style="text-align: center; color: #8e44ad; margin:0;">Nouveau Projet</h3>
+            <form method="POST" action="budget.ctrl.php">
+                <h3 style="color:#8e44ad">Nouveau Projet</h3>
                 <input type="hidden" name="action" value="ajouter_projet">
                 <input type="hidden" name="date" value="<?= $currentDate ?>">
-                <input type="text" name="nom_projet" required placeholder="Nom (ex: Fauteuil roulant)" style="padding: 10px; border: 1px solid #ddd; border-radius: 6px;">
-                <label style="font-size:0.9em; font-weight:bold;">Coût total (€)</label>
-                <input type="number" step="1" name="montant_cible" required placeholder="Ex: 300" style="padding: 10px; border: 1px solid #ddd; border-radius: 6px;">
-                <div style="display:flex; justify-content:space-between;">
-                    <button type="button" onclick="document.getElementById('modalProjet').close()">Annuler</button>
-                    <button type="submit" style="background:#8e44ad; color:white; border:none; padding:10px 20px; border-radius:6px;">Créer</button>
-                </div>
-            </form>
-        </dialog>
-
-        <dialog id="modalModifProjet">
-            <form method="POST" action="budget.ctrl.php" style="display: flex; flex-direction: column; gap: 15px;">
-                <h3 style="text-align: center; color: #3498db; margin:0;">Modifier le Projet</h3>
-                <input type="hidden" name="action" value="modifier_projet">
-                <input type="hidden" id="modif_projet_id" name="id_projet">
-                <input type="hidden" name="date" value="<?= $currentDate ?>">
-                <label style="font-size:0.9em; font-weight:bold;">Nom du projet</label>
-                <input type="text" id="modif_projet_nom" name="nom_projet" required style="padding: 10px; border: 1px solid #ddd; border-radius: 6px;">
-                <label style="font-size:0.9em; font-weight:bold;">Nouvel Objectif (€)</label>
-                <input type="number" step="1" id="modif_projet_cible" name="montant_cible" required style="padding: 10px; border: 1px solid #ddd; border-radius: 6px;">
-                <div style="display:flex; justify-content:space-between;">
-                    <button type="button" onclick="document.getElementById('modalModifProjet').close()">Annuler</button>
-                    <button type="submit" style="background:#3498db; color:white; border:none; padding:10px 20px; border-radius:6px;">Enregistrer</button>
+                <label>Nom</label> <input type="text" name="nom_projet" required placeholder="Ex: Fauteuil roulant">
+                <label>Coût total (€)</label> <input type="number" step="1" name="montant_cible" required placeholder="Ex: 300">
+                <div class="modal-actions">
+                    <button type="button" class="btn-cancel" onclick="document.getElementById('modalProjet').close()">Annuler</button>
+                    <button type="submit" class="btn-confirm" style="background:#8e44ad">Créer</button>
                 </div>
             </form>
         </dialog>
@@ -335,81 +364,62 @@
     </main>
 
     <script>
-        let currentMode = "<?= $currentMode ?>";
-        let currentDateStr = "<?= $currentDate ?>";
-
-        function changeMode(newMode) {
-            window.location.href = `budget.ctrl.php?mode=${newMode}&date=${currentDateStr}`;
-        }
-        function changeDate(direction) {
+        let currentMode = "<?= $currentMode ?>"; let currentDateStr = "<?= $currentDate ?>";
+        function changeMode(m) { window.location.href = `budget.ctrl.php?mode=${m}&date=${currentDateStr}`; }
+        function changeDate(d) {
             let date = new Date(currentDateStr);
-            if (currentMode === 'day') date.setDate(date.getDate() + direction);
-            else if (currentMode === 'month') date.setMonth(date.getMonth() + direction);
-            else if (currentMode === 'year') date.setFullYear(date.getFullYear() + direction);
-
-            let m = String(date.getMonth()+1).padStart(2,'0');
-            let d = String(date.getDate()).padStart(2,'0');
-            window.location.href = `budget.ctrl.php?mode=${currentMode}&date=${date.getFullYear()}-${m}-${d}`;
+            if(currentMode==='day') date.setDate(date.getDate()+d);
+            else if(currentMode==='month') date.setMonth(date.getMonth()+d);
+            else date.setFullYear(date.getFullYear()+d);
+            let m=String(date.getMonth()+1).padStart(2,'0'), dy=String(date.getDate()).padStart(2,'0');
+            window.location.href = `budget.ctrl.php?mode=${currentMode}&date=${date.getFullYear()}-${m}-${dy}`;
         }
-        function goToDate(selectedDate) {
-            if (!selectedDate) return;
-            window.location.href = `budget.ctrl.php?mode=day&date=${selectedDate}`;
-        }
+        function goToDate(d) { if(d) window.location.href = `budget.ctrl.php?mode=day&date=${d}`; }
         
-        // --- MISE À JOUR IMPORTANTE ---
+        let currentFilter = 'ALL';
+        function filterTransactions(cat) {
+            if(currentFilter===cat) cat='ALL'; currentFilter=cat;
+            document.querySelectorAll('.category-card .item').forEach(i => {
+                i.classList.toggle('active-filter', cat!=='ALL' && i.getAttribute('onclick').includes(cat));
+            });
+            document.getElementById('resetFilterBtn').style.display = (cat==='ALL'?'none':'inline-block');
+            document.querySelectorAll('.transaction-row').forEach((r, idx) => {
+                let show = (cat==='ALL' || r.getAttribute('data-category')===cat);
+                if(show) { r.classList.remove('hidden'); r.style.transitionDelay = (idx*0.05)+'s'; }
+                else { r.classList.add('hidden'); r.style.transitionDelay = '0s'; }
+            });
+        }
+
+        function autoFillTitle(val) {
+            const t = document.getElementById('titreRevenu'), s = document.getElementById('catRevenu');
+            if(s.options[s.selectedIndex].text.includes("Salaire") && t.value==="") t.value="Salaire";
+        }
+
         function openEditModal(id, titre, montant, categorie, isRevenu, date) {
             document.getElementById('modif_id').value = id;
             document.getElementById('modif_titre').value = titre;
             document.getElementById('modif_montant').value = montant;
             document.getElementById('modif_is_revenu').value = isRevenu;
             document.getElementById('modif_date').value = date;
-
-            const select = document.getElementById('modif_categorie');
+            const s = document.getElementById('modif_categorie'); s.innerHTML="";
             
-            // On vide les options actuelles pour insérer les bonnes
-            select.innerHTML = "";
-
-            if (isRevenu == '1') {
-                // Options pour REVENU (Mise à jour : Sans émojis, nouvelles catégories)
-                select.innerHTML = `
-                    <option value="DIVERS">Salaire</option>
-                    <option value="DIVERS">Divers</option>
-                    <option value="AIDE">Aide</option>
-                    <option value="MEDICAMENTS">Remboursement</option>
-                `;
+            if(isRevenu=='1') {
+                s.innerHTML = `<option value="DIVERS">Salaire</option><option value="DIVERS">Divers</option><option value="AIDE">Aide</option><option value="MEDICAMENTS">Remboursement</option>`;
+                if(categorie==='DIVERS') s.selectedIndex = titre.toLowerCase().includes('salaire') ? 0 : 1;
+                else s.value = categorie;
+                document.getElementById('modalModifTitle').textContent="Modifier Revenu";
+                document.getElementById('modalModifTitle').style.color="#2ecc71";
+                document.getElementById('btnModifConfirm').style.background="#2ecc71";
             } else {
-                // Options pour DÉPENSE (Mise à jour : Sans émojis)
-                select.innerHTML = `
-                    <option value="COURSES">Courses</option>
-                    <option value="LOYER">Loyer</option>
-                    <option value="MEDICAMENTS">Santé</option>
-                    <option value="DIVERS">Transport</option>
-                    <option value="DIVERS">Loisirs</option>
-                `;
-            }
-
-            // On tente de remettre la catégorie actuelle
-            select.value = categorie;
-
-            const h3 = document.querySelector('#modalModif h3');
-            if(isRevenu=='1') { 
-                h3.textContent="Modifier Revenu"; 
-                h3.style.color="#2ecc71"; 
-            } else { 
-                h3.textContent="Modifier Dépense"; 
-                h3.style.color="#e74c3c"; 
+                s.innerHTML = `<option value="COURSES">Courses</option><option value="LOYER">Loyer</option><option value="MEDICAMENTS">Santé</option><option value="MATERIEL_MEDICAL">Matériel Médical</option><option value="DIVERS">Transport</option><option value="DIVERS">Loisirs / Divers</option>`;
+                s.value = categorie;
+                document.getElementById('modalModifTitle').textContent="Modifier Dépense";
+                document.getElementById('modalModifTitle').style.color="#e74c3c";
+                document.getElementById('btnModifConfirm').style.background="#e74c3c";
             }
             document.getElementById('modalModif').showModal();
         }
-        
-        function openEditProjetModal(id, nom, cible) {
-            document.getElementById('modif_projet_id').value = id;
-            document.getElementById('modif_projet_nom').value = nom;
-            document.getElementById('modif_projet_cible').value = cible;
-            document.getElementById('modalModifProjet').showModal();
-        }
     </script>
-
     <script src="../js/feedback.js"></script>
     <?php include_once(__DIR__ . '/footer.view.php'); ?>
 </body>
