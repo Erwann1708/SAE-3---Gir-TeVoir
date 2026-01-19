@@ -238,11 +238,11 @@
                 </div>
                 <input type="number" step="0.01" name="montant" required placeholder="Montant (€)" style="padding: 10px; border: 1px solid #ddd; border-radius: 6px;">
                 <select name="categorie" style="padding: 10px; border: 1px solid #ddd; border-radius: 6px;">
-                    <option value="COURSES">🛒 Courses</option>
-                    <option value="LOYER">🏠 Loyer</option>
-                    <option value="MEDICAMENTS">➕ Santé</option>
-                    <option value="DIVERS">🚗 Transport</option>
-                    <option value="DIVERS">🎭 Loisirs</option>
+                    <option value="COURSES">Courses</option>
+                    <option value="LOYER">Loyer</option>
+                    <option value="MEDICAMENTS">Santé</option>
+                    <option value="DIVERS">Transport</option>
+                    <option value="DIVERS">Loisirs</option>
                 </select>
                 <div style="display:flex; justify-content:space-between;">
                     <button type="button" onclick="document.getElementById('modalDepense').close()">Annuler</button>
@@ -262,9 +262,10 @@
                 </div>
                 <input type="number" step="0.01" name="montant" required placeholder="Montant (€)" style="padding: 10px; border: 1px solid #ddd; border-radius: 6px;">
                 <select name="categorie" style="padding: 10px; border: 1px solid #ddd; border-radius: 6px;">
-                    <option value="DIVERS">〰️ Salaire / Divers</option>
-                    <option value="AIDE">🏠 APL</option>
-                    <option value="MEDICAMENTS">➕ Remboursement</option>
+                    <option value="DIVERS">Salaire</option>
+                    <option value="DIVERS">Divers</option>
+                    <option value="AIDE">Aide</option>
+                    <option value="MEDICAMENTS">Remboursement</option>
                 </select>
                 <div style="display:flex; justify-content:space-between;">
                     <button type="button" onclick="document.getElementById('modalRevenu').close()">Annuler</button>
@@ -369,20 +370,21 @@
             select.innerHTML = "";
 
             if (isRevenu == '1') {
-                // Options pour REVENU
+                // Options pour REVENU (Mise à jour : Sans émojis, nouvelles catégories)
                 select.innerHTML = `
-                    <option value="DIVERS">〰️ Salaire / Divers</option>
-                    <option value="AIDE">🏠 APL</option>
-                    <option value="MEDICAMENTS">➕ Remboursement</option>
+                    <option value="DIVERS">Salaire</option>
+                    <option value="DIVERS">Divers</option>
+                    <option value="AIDE">Aide</option>
+                    <option value="MEDICAMENTS">Remboursement</option>
                 `;
             } else {
-                // Options pour DÉPENSE
+                // Options pour DÉPENSE (Mise à jour : Sans émojis)
                 select.innerHTML = `
-                    <option value="COURSES">🛒 Courses</option>
-                    <option value="LOYER">🏠 Loyer</option>
-                    <option value="MEDICAMENTS">➕ Santé</option>
-                    <option value="DIVERS">🚗 Transport</option>
-                    <option value="DIVERS">🎭 Loisirs</option>
+                    <option value="COURSES">Courses</option>
+                    <option value="LOYER">Loyer</option>
+                    <option value="MEDICAMENTS">Santé</option>
+                    <option value="DIVERS">Transport</option>
+                    <option value="DIVERS">Loisirs</option>
                 `;
             }
 
