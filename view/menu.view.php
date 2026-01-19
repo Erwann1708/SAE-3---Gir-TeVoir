@@ -233,6 +233,10 @@ body { padding-top: 60px; }
            <i class="fa-solid fa-user nav-icon"></i> <span>Mon compte</span>
         </a>
 
+        <a href="../controler/faq.ctrl.php"
+           class="nav-item <?= ($current === 'faq.ctrl.php') ? 'active' : '' ?>">
+            <i class="fa-solid fa-question nav-icon"></i><span>FAQ</span>
+        </a>
     </div>
   </nav>
 </header>
