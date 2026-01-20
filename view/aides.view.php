@@ -6,6 +6,7 @@
     <title>Vos aides - GIR & te voir</title>
     <link rel="stylesheet" href="../view/design/aidestyle.css?v=<?php echo time(); ?>">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="icon" type="image/png" href="../view/img/logo_app.png">
 </head>
 <body>
 
@@ -32,11 +33,11 @@
         <div id="section-liste">
             <section class="intro-card">
                 <div class="intro-content">
+                    <img src="https://cdn-icons-png.flaticon.com/512/2907/2907150.png" alt="Papier" class="intro-img">
                     <div>
                         <h3>Suivez vos demandes d’aides sans difficulté !</h3>
                         <p style="opacity:0.9; font-size:0.9rem;">De la demande à la réception, gardez le fil de vos démarches.</p>
                     </div>
-                    <img src="https://cdn-icons-png.flaticon.com/512/2907/2907150.png" alt="Papier" class="intro-img">
                 </div>
             </section>
 
@@ -101,11 +102,14 @@
 
         <div id="section-detail" style="display: none;">
             <button class="btn-revenir" onclick="retourListe()"><i class="fas fa-arrow-left"></i> Retour</button>
+            
             <div class="detail-header" id="detail-nom-aide">Nom de l'aide</div>
             <div class="detail-card">
+                
                 <div class="current-status-box">
                     <strong>Statut actuel :</strong> <span id="detail-status-text" style="font-weight:bold;">...</span>
                 </div>
+
                 <div style="background:#f8f9fa; padding:20px; border-radius:12px; margin-bottom:20px; border-left:4px solid #6c5ce7;">
                     <h4 style="margin-top:0; color:#2c3e50;"><i class="fas fa-info-circle"></i> Infos</h4>
                     <p id="detail-description" style="color:#555; line-height:1.6; margin-bottom:15px;"></p>
@@ -113,21 +117,29 @@
                         <i class="fas fa-external-link-alt"></i> Accéder au site officiel
                     </a>
                 </div>
+
                 <div class="action-grid">
+                    
                     <div id="bloc-renouvellement" style="display:none;">
                         <form action="../controler/aides.ctrl.php" method="POST">
                             <input type="hidden" name="action" value="validate_renewal">
                             <input type="hidden" name="aide_id" id="form-renew-id">
-                            <button type="submit" class="btn-goat bg-blue"><i class="fas fa-calendar-check"></i> VALIDER LE RENOUVELLEMENT</button>
+                            <button type="submit" class="btn-goat bg-blue">
+                                <i class="fas fa-calendar-check"></i> VALIDER LE RENOUVELLEMENT
+                            </button>
                         </form>
                     </div>
+
                     <div class="rappel-box" style="border-style: solid; border-color:#dfe6e9;">
                         <span class="rappel-title"><i class="fas fa-folder-open"></i> Mes documents</span>
+                        
                         <div id="file-list-container" style="margin-bottom:15px;"></div>
+
                         <div id="checklist-container" class="checklist-container" style="display:none;">
                             <span class="checklist-title"><i class="fas fa-list-check"></i> Documents à fournir :</span>
                             <div id="checklist-items"></div>
                         </div>
+                        
                         <form action="../controler/aides.ctrl.php" method="POST" enctype="multipart/form-data">
                             <input type="hidden" name="action" value="upload_file">
                             <input type="hidden" name="aide_id" id="form-upload-id">
@@ -135,14 +147,18 @@
                             <label for="real-file-input" class="btn-goat bg-purple" style="cursor:pointer; display:block; text-align:center; width:fit-content; margin:0 auto;">
                                 <i class="fas fa-file-upload"></i> Ajouter un document
                             </label>
-                            <p style="text-align:center; font-size:0.8rem; color:#e74c3c; font-weight:bold; margin-top:5px;"><i class="fas fa-exclamation-circle"></i> PDF, JPG, PNG uniquement.</p>
+                            <p style="text-align:center; font-size:0.8rem; color:#e74c3c; font-weight:bold; margin-top:5px;">
+                                <i class="fas fa-exclamation-circle"></i> PDF, JPG, PNG uniquement.
+                            </p>
                         </form>
                     </div>
+
                     <div style="margin-top:10px;">
                         <p style="margin-bottom:8px; font-weight:bold; color:#555;">Mettre à jour le statut :</p>
                         <form action="../controler/aides.ctrl.php" method="POST" class="status-group">
                             <input type="hidden" name="action" value="update_statut">
                             <input type="hidden" name="aide_id" id="form-statut-id">
+                            
                             <button type="submit" name="statut" value="A_DEMANDER" class="btn-statut-opt purple">À demander</button>
                             <button type="submit" name="statut" value="EN_ATTENTE" class="btn-statut-opt orange">En attente</button>
                             <button type="submit" name="statut" value="DOC_MANQUANT" class="btn-statut-opt red">Docs manquants</button>
@@ -150,11 +166,13 @@
                             <button type="submit" name="statut" value="ARCHIVE" class="btn-statut-opt gray">Archivé</button>
                         </form>
                     </div>
+
                     <div id="rappel-active" class="rappel-box" style="display:none;">
                         <span class="rappel-title"><i class="fas fa-sync-alt"></i> Configurer le renouvellement automatique</span>
                         <form action="../controler/aides.ctrl.php" method="POST">
                             <input type="hidden" name="action" value="create_rappel">
                             <input type="hidden" name="aide_id" id="form-rappel-id">
+                            
                             <div style="display:flex; flex-direction:column; gap:10px;">
                                 <select name="frequence" class="input-goat" style="width:100%;" required>
                                     <option value="mensuel">Mensuel (Alerte 7 jours avant)</option>
@@ -166,16 +184,22 @@
                             <button type="submit" class="btn-create-rappel" style="width:100%; margin-top:15px;">Activer le suivi</button>
                         </form>
                     </div>
+
                     <div id="rappel-locked" class="rappel-box" style="display:none; opacity: 0.6; background: #eee; border-color: #ddd;">
                         <p style="margin: 0; color: #7f8c8d; font-style: italic; display: flex; align-items: center; gap: 10px;">
-                            <i class="fas fa-lock"></i> Validez l'aide (Statut "Reçu") pour configurer le renouvellement.
+                            <i class="fas fa-lock"></i> 
+                            Validez l'aide (Statut "Reçu") pour configurer le renouvellement.
                         </p>
                     </div>
+
                     <form action="../controler/aides.ctrl.php" method="POST" onsubmit="return confirm('Confirmer la suppression définitive ?');" style="margin-top:10px;">
                         <input type="hidden" name="action" value="delete_aide">
                         <input type="hidden" name="aide_id" id="form-delete-id">
-                        <button type="submit" class="btn-goat bg-red"><i class="fas fa-trash-alt"></i> Supprimer l'aide</button>
+                        <button type="submit" class="btn-goat bg-red">
+                            <i class="fas fa-trash-alt"></i> Supprimer l'aide
+                        </button>
                     </form>
+
                 </div>
             </div>
         </div>
@@ -255,10 +279,11 @@
                 linkBtn.style.display = 'inline-block';
             } else { linkBtn.style.display = 'none'; }
 
-            // GESTION FICHIERS
+            // GESTION DES FICHIERS
             const fileContainer = document.getElementById('file-list-container');
             fileContainer.innerHTML = ''; 
             const fichiers = JSON.parse(fichiersJSON);
+            
             if (fichiers.length > 0) {
                 fichiers.forEach(f => {
                     const div = document.createElement('div');
@@ -284,10 +309,11 @@
                 fileContainer.innerHTML = '<p style="text-align:center; color:#bdc3c7; font-style:italic;">Aucun document ajouté.</p>';
             }
 
-            // CHECKLIST
+            // GESTION DE LA CHECKLIST
             const checklistContainer = document.getElementById('checklist-container');
             const checklistItems = document.getElementById('checklist-items');
-            checklistItems.innerHTML = ''; 
+            checklistItems.innerHTML = ''; // Reset
+
             if (docsString && docsString.trim() !== "") {
                 const docs = docsString.split(',');
                 docs.forEach(doc => {
@@ -306,7 +332,7 @@
                 checklistContainer.style.display = 'none';
             }
 
-            // Statut
+            // Statut et couleurs
             const statusBox = document.getElementById('detail-status-text');
             const renewBlock = document.getElementById('bloc-renouvellement');
             document.querySelectorAll('.btn-statut-opt').forEach(b => b.classList.remove('active'));
@@ -361,6 +387,9 @@
         }
     </script>
     <script src="../js/feedback.js"></script>
+    
+    <?php include_once(__DIR__ . '/waves.view.php'); ?>
+
     <?php include_once(__DIR__ . '/footer.view.php'); ?>
 </body>
 </html>

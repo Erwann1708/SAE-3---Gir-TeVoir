@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Choisir une famille - GIR & te voir</title>
   <link rel="stylesheet" href="/view/design/loginstyle.css">
+  <link rel="icon" type="image/png" href="../view/img/logo_app.png">
 </head>
 <?php 
     // Menu simple car pas encore de contexte famille chargé
@@ -53,7 +54,7 @@
         <a href="login.ctrl.php" style="color:#666; text-decoration:none; font-size:0.9em;">Se déconnecter</a>
     </div>
   </div>
-
+<?php include_once(__DIR__ . '/waves.view.php'); ?>
 <?php include_once(__DIR__ . '/footer.view.php'); ?>
 </body>
 </html>

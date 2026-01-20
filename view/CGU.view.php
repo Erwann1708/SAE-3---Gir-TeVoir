@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CGU - GIR & te voir</title>
     <link rel="stylesheet" href="./design/CGUstyle.css">
+    <link rel="icon" type="image/png" href="../view/img/logo_app.png">
 </head>
 <?php 
       $pageTitle = "GIR & te voir"; 
@@ -80,4 +81,5 @@
     </p>
 
 </body>
+<?php include_once(__DIR__ . '/waves.view.php'); ?>
 </html>

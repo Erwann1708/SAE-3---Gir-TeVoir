@@ -69,6 +69,6 @@
         });
     });
   </script>
-
+<?php include_once(__DIR__ . '/waves.view.php'); ?>
 </body>
 </html>

@@ -108,25 +108,10 @@
             </section>
 
         <?php endif; ?>
-
-        <section class="card chat-card">
-            <div class="card-header purple-header">
-                <h3 class="card-title"><span style="font-size:1.2em; margin-right:5px;">🤖</span> Assistant Virtuel</h3>
-            </div>
-            <div class="chat-area">
-                <div class="chat-messages" style="display:flex; align-items:center; justify-content:center; color:#b2bec3;">
-                    <p>Posez-moi une question sur vos aides...</p>
-                </div>
-                <div class="chat-input-wrapper">
-                    <input type="text" placeholder="Écrivez votre message...">
-                    <button class="btn-send"><i class="fas fa-paper-plane"></i></button>
-                </div>
-            </div>
-        </section>
     </main>
     
 <script src="../js/feedback.js"></script>
-
+<?php include_once(__DIR__ . '/waves.view.php'); ?>
    <?php include_once(__DIR__ . '/footer.view.php'); ?>
 
 </body>
