@@ -12,6 +12,9 @@
     <?php 
     $pageTitle = "Questionnaire"; 
     include_once(__DIR__ . '/menu.view.php'); 
+    
+    // Raccourci pour utiliser les données
+    $d = $savedData ?? []; 
     ?>
 
     <main class="content-area">
@@ -32,11 +35,11 @@
                         <label>Vous accompagnez un proche en situation de handicap, malade ou en perte d'autonomie ? <span class="required-star">*</span></label>
                         <div class="radio-group">
                             <label class="radio-option">
-                                <input type="radio" name="aidant1" value="oui" class="trigger-q1">
+                                <input type="radio" name="aidant1" value="oui" class="trigger-q1" <?= (isset($d['aidant1']) && $d['aidant1'] == 'oui') ? 'checked' : '' ?>>
                                 <span>Oui</span>
                             </label>
                             <label class="radio-option">
-                                <input type="radio" name="aidant1" value="non" class="trigger-q1">
+                                <input type="radio" name="aidant1" value="non" class="trigger-q1" <?= (isset($d['aidant1']) && $d['aidant1'] == 'non') ? 'checked' : '' ?>>
                                 <span>Non</span>
                             </label>
                         </div>
@@ -46,11 +49,11 @@
                         <label>Votre aide est non professionnelle ? <span class="required-star">*</span></label>
                         <div class="radio-group">
                             <label class="radio-option">
-                                <input type="radio" name="sub-q1_1" value="oui" class="trigger-q2">
+                                <input type="radio" name="sub-q1_1" value="oui" class="trigger-q2" <?= (isset($d['sub-q1_1']) && $d['sub-q1_1'] == 'oui') ? 'checked' : '' ?>>
                                 <span>Oui</span>
                             </label>
                             <label class="radio-option">
-                                <input type="radio" name="sub-q1_1" value="non" class="trigger-q2">
+                                <input type="radio" name="sub-q1_1" value="non" class="trigger-q2" <?= (isset($d['sub-q1_1']) && $d['sub-q1_1'] == 'non') ? 'checked' : '' ?>>
                                 <span>Non</span>
                             </label>
                         </div>
@@ -60,11 +63,11 @@
                         <label>❯ Vous l'aidez dans les actes quotidien: repas, toilette...? <span class="required-star">*</span></label>
                         <div class="radio-group">
                             <label class="radio-option">
-                                <input type="radio" name="sub-q1_2" value="oui">
+                                <input type="radio" name="sub-q1_2" value="oui" <?= (isset($d['sub-q1_2']) && $d['sub-q1_2'] == 'oui') ? 'checked' : '' ?>>
                                 <span>Oui</span>
                             </label>
                             <label class="radio-option">
-                                <input type="radio" name="sub-q1_2" value="non" >
+                                <input type="radio" name="sub-q1_2" value="non" <?= (isset($d['sub-q1_2']) && $d['sub-q1_2'] == 'non') ? 'checked' : '' ?>>
                                 <span>Non</span>
                             </label>
                         </div>
@@ -74,11 +77,11 @@
                         <label>Vous êtes salariés ou fonctionnaires ? <span class="required-star">*</span></label>
                         <div class="radio-group">
                             <label class="radio-option">
-                                <input type="radio" name="fonction" value="oui">
+                                <input type="radio" name="fonction" value="oui" <?= (isset($d['fonction']) && $d['fonction'] == 'oui') ? 'checked' : '' ?>>
                                 <span>Oui</span>
                             </label>
                             <label class="radio-option">
-                                <input type="radio" name="fonction" value="non">
+                                <input type="radio" name="fonction" value="non" <?= (isset($d['fonction']) && $d['fonction'] == 'non') ? 'checked' : '' ?>>
                                 <span>Non</span>
                             </label>
                         </div>
@@ -86,18 +89,18 @@
 
                     <div class="form-group">
                         <label>Quel est l'âge de la personne aidée ? <span class="required-star">*</span></label>
-                        <input type="number" id="age" name="user_age" placeholder="Ex: 65">
+                        <input type="number" id="age" name="user_age" placeholder="Ex: 65" value="<?= isset($d['user_age']) ? htmlspecialchars($d['user_age']) : '' ?>">
                     </div>
 
                     <div class="form-group">
                         <label>Pays de résidence de la personne aidée <span class="required-star">*</span></label>
                         <div class="radio-group">
                             <label class="radio-option">
-                                <input type="radio" name="pays" value="France">
+                                <input type="radio" name="pays" value="France" <?= (isset($d['pays']) && $d['pays'] == 'France') ? 'checked' : '' ?>>
                                 <span>France</span>
                             </label>
                             <label class="radio-option">
-                                <input type="radio" name="pays" value="Etranger">
+                                <input type="radio" name="pays" value="Etranger" <?= (isset($d['pays']) && $d['pays'] == 'Etranger') ? 'checked' : '' ?>>
                                 <span>Etranger</span>
                             </label>
                         </div>
@@ -107,11 +110,11 @@
                         <label>Nationalité de la personne aidée <span class="required-star">*</span></label>
                         <div class="radio-group">
                             <label class="radio-option">
-                                <input type="radio" name="nationalite" value="France" class="trigger-q3">
+                                <input type="radio" name="nationalite" value="France" class="trigger-q3" <?= (isset($d['nationalite']) && $d['nationalite'] == 'France') ? 'checked' : '' ?>>
                                 <span>Française</span>
                             </label>
                             <label class="radio-option">
-                                <input type="radio" name="nationalite" value="autreNat" class="trigger-q3">
+                                <input type="radio" name="nationalite" value="autreNat" class="trigger-q3" <?= (isset($d['nationalite']) && $d['nationalite'] == 'autreNat') ? 'checked' : '' ?>>
                                 <span>Autre</span>
                             </label>
                         </div>
@@ -121,11 +124,11 @@
                         <label>❯ Avez-vous un titre de séjour valable pour la personne aidée ? <span class="required-star">*</span></label>
                         <div class="radio-group">
                             <label class="radio-option">
-                                <input type="radio" name="rep-q3" value="oui">
+                                <input type="radio" name="rep-q3" value="oui" <?= (isset($d['rep-q3']) && $d['rep-q3'] == 'oui') ? 'checked' : '' ?>>
                                 <span>Oui</span>
                             </label>
                             <label class="radio-option">
-                                <input type="radio" name="rep-q3" value="non">
+                                <input type="radio" name="rep-q3" value="non" <?= (isset($d['rep-q3']) && $d['rep-q3'] == 'non') ? 'checked' : '' ?>>
                                 <span>Non</span>
                             </label>
                         </div>
@@ -134,12 +137,12 @@
                     <div class="form-group">
                         <label for="situation">Type de logement de la personne aidée <span class="required-star">*</span></label>
                         <select id="situation" name="user_logement">
-                            <option value="" disabled selected>Choisir...</option>
-                            <option value="domPerso">Domicile personnel</option>
-                            <option value="proche">chez un proche</option>
-                            <option value="ephad">établissement médicalisé (Ephad...)</option>
-                            <option value="autonomie">résidence d'autonomie</option>
-                            <option value="autre">autre</option>
+                            <option value="" disabled <?= (!isset($d['user_logement'])) ? 'selected' : '' ?>>Choisir...</option>
+                            <option value="domPerso" <?= (isset($d['user_logement']) && $d['user_logement'] == 'domPerso') ? 'selected' : '' ?>>Domicile personnel</option>
+                            <option value="proche" <?= (isset($d['user_logement']) && $d['user_logement'] == 'proche') ? 'selected' : '' ?>>chez un proche</option>
+                            <option value="ephad" <?= (isset($d['user_logement']) && $d['user_logement'] == 'ephad') ? 'selected' : '' ?>>établissement médicalisé (Ephad...)</option>
+                            <option value="autonomie" <?= (isset($d['user_logement']) && $d['user_logement'] == 'autonomie') ? 'selected' : '' ?>>résidence d'autonomie</option>
+                            <option value="autre" <?= (isset($d['user_logement']) && $d['user_logement'] == 'autre') ? 'selected' : '' ?>>autre</option>
                         </select>
                     </div>
 
@@ -147,11 +150,11 @@
                         <label>Revenus inférieur aux frais d'hébergement pour le logement de la personne aidée ? <span class="required-star">*</span></label>
                         <div class="radio-group">
                             <label class="radio-option">
-                                <input type="radio" name="frais" value="oui">
+                                <input type="radio" name="frais" value="oui" <?= (isset($d['frais']) && $d['frais'] == 'oui') ? 'checked' : '' ?>>
                                 <span>oui</span>
                             </label>
                             <label class="radio-option">
-                                <input type="radio" name="frais" value="non">
+                                <input type="radio" name="frais" value="non" <?= (isset($d['frais']) && $d['frais'] == 'non') ? 'checked' : '' ?>>
                                 <span>non</span>
                             </label>
                         </div>
@@ -164,14 +167,14 @@
                             de la personne aidée <span class="required-star">*</span>
                         </label>
                         <select id="situation" name="user_Gir">
-                            <option value="" disabled selected>Choisir...</option>
-                            <option value="1">GIR 1 (Alité / Très dépendant)</option>
-                            <option value="2">GIR 2</option>
-                            <option value="3">GIR 3</option>
-                            <option value="4">GIR 4 (Aide pour lever/repas)</option>
-                            <option value="5">GIR 5 (Aide ponctuelle)</option>
-                            <option value="6">GIR 6 (Autonome)</option>
-                            <option value="0">Je ne sais pas / Aucun</option>
+                            <option value="" disabled <?= (!isset($d['user_Gir'])) ? 'selected' : '' ?>>Choisir...</option>
+                            <option value="1" <?= (isset($d['user_Gir']) && $d['user_Gir'] == '1') ? 'selected' : '' ?>>GIR 1 (Alité / Très dépendant)</option>
+                            <option value="2" <?= (isset($d['user_Gir']) && $d['user_Gir'] == '2') ? 'selected' : '' ?>>GIR 2</option>
+                            <option value="3" <?= (isset($d['user_Gir']) && $d['user_Gir'] == '3') ? 'selected' : '' ?>>GIR 3</option>
+                            <option value="4" <?= (isset($d['user_Gir']) && $d['user_Gir'] == '4') ? 'selected' : '' ?>>GIR 4 (Aide pour lever/repas)</option>
+                            <option value="5" <?= (isset($d['user_Gir']) && $d['user_Gir'] == '5') ? 'selected' : '' ?>>GIR 5 (Aide ponctuelle)</option>
+                            <option value="6" <?= (isset($d['user_Gir']) && $d['user_Gir'] == '6') ? 'selected' : '' ?>>GIR 6 (Autonome)</option>
+                            <option value="0" <?= (isset($d['user_Gir']) && $d['user_Gir'] == '0') ? 'selected' : '' ?>>Je ne sais pas / Aucun</option>
                         </select>
                     </div>
 
@@ -221,6 +224,13 @@
             toggleQuestion('trigger-q2', 'sub-q2');
             toggleQuestion('trigger-q3', 'sub-q3', 'autreNat');
 
+            // --- NOUVEAU : Restauration de la visibilité au chargement ---
+            // On vérifie si les boutons déclencheurs sont cochés, si oui on déclenche l'événement "change"
+            const triggers = document.querySelectorAll('.trigger-q1:checked, .trigger-q2:checked, .trigger-q3:checked');
+            triggers.forEach(t => {
+                t.dispatchEvent(new Event('change'));
+            });
+            // -------------------------------------------------------------
 
             const form = document.getElementById('simulatorForm');
 

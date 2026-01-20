@@ -37,6 +37,14 @@ class Budget {
     public function getFamilleId(): int { 
         return $this->familleId; 
     }
+    
+    public function getMontant(): float {
+        return $this->montant;
+    }
+    
+    public function setMontant(float $montant): void {
+        $this->montant = $montant;
+    }
 
     // Getters pour les listes de dépenses et d'aides
 
@@ -114,10 +122,6 @@ class Budget {
             }
         }
         $this->montant -= $aide->getMontant(); 
-    }
-
-    public function getMontant(): float {
-        return $this->montant;
     }
 }
 ?>
