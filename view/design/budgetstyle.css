@@ -366,3 +366,28 @@ dialog::backdrop { background: rgba(0, 0, 0, 0.6); backdrop-filter: blur(3px); }
 }
 .flash.success { background-color: #00b894; }
 .flash.error { background-color: #ff7675; }
+
+
+@media (min-width: 1024px) {
+    body { padding-top: 80px; }
+
+    .dashboard-grid {
+        display: grid;
+        grid-template-columns: 1.3fr 0.7fr; 
+        gap: 30px;
+        align-items: start;
+    }
+
+    .col-left { gap: 30px; }
+
+    .budget-actions { justify-content: center; } 
+
+    .btn-budget { max-width: 200px; } /* Garde une taille raisonnable sur grand écran */
+
+    .balance-circle { width: 220px; height: 220px; margin: 0 auto; }
+
+    .history-body { max-height: 400px !important; }
+}
+
+
+

@@ -7,11 +7,13 @@
   <link rel="stylesheet" href="/view/design/verifymailstyle.css">
   <link rel="icon" type="image/png" href="../view/img/logo_app.png">
 </head>
-<?php 
+
+<body>
+    <?php 
     $pageTitle = "GIR & te voir"; 
+    // Correction : Le menu doit être DANS le body car il contient des éléments d'affichage
     include_once(__DIR__ . '/menuSimple.view.php'); 
     ?>
-<body>
 
   <div class="container">
     <a href="/controler/createaccount.ctrl.php" class="back-button">⬅️</a>
@@ -48,9 +50,9 @@
       <button class="btn primary" type="submit">Vérifier le mail</button>
     </form>
   </div>
+  
   <?php include_once(__DIR__ . '/footer.view.php'); ?>
-    </div>
-
+  
   <script>
     const inputs = document.querySelectorAll('.code-input');
     inputs.forEach((input, index) => {

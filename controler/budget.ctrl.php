@@ -34,27 +34,20 @@ if (!isset($_SESSION['user_id'])) {
 $userId = $_SESSION['user_id'];
 
 // 2. RECUPERATION DE LA FAMILLE ACTIVE
-// C'est ici que se trouve la correction : on priorise la famille stockée en session.
 if (isset($_SESSION['famille_id'])) {
     $familleId = $_SESSION['famille_id'];
 } else {
-    // Cas de secours : Si l'utilisateur arrive sans session active (ex: accès direct),
-    // on cherche sa famille par défaut en base de données.
     $maFamille = $familleDao->getByUserId($userId);
 
     if ($maFamille === null) {
-        // Aucune famille trouvée => Redirection vers la création/choix
         header("Location: choixFamille.ctrl.php");
         exit();
     } else {
-        // Famille trouvée => On l'active et on la met en session
         $familleId = $maFamille->getId();
         $_SESSION['famille_id'] = $familleId;
         $_SESSION['famille_nom'] = $maFamille->getNom();
     }
 }
-
-// À partir d'ici, $familleId correspond bien à la famille choisie par l'utilisateur.
 
 // ========================================================================
 // 1. TRAITEMENT DES FORMULAIRES (POST)
@@ -84,6 +77,12 @@ if (isset($_POST['action']) && $_POST['action'] === 'ajouter_revenu') {
     $categorie = $_POST['categorie']; 
     $date = $_POST['date']; 
     
+    // --- GESTION SALAIRE (Tag dans le titre) ---
+    if ($categorie === 'SALAIRE') {
+        $categorie = 'DIVERS';
+        $titre = "[SALAIRE] " . $titre;
+    }
+
     $budgetTemp = $budgetDao->getByFamilleId($familleId);
     if ($budgetTemp) {
         $montantNegatif = -1 * $montant; 
@@ -95,7 +94,7 @@ if (isset($_POST['action']) && $_POST['action'] === 'ajouter_revenu') {
     exit();
 }
 
-// C. SUPPRIMER
+// C. SUPPRIMER DÉPENSE
 if (isset($_POST['action']) && $_POST['action'] === 'supprimer_depense') {
     $idDepense = (int)$_POST['id_depense'];
     $depenseDao->delete($idDepense); 
@@ -104,13 +103,19 @@ if (isset($_POST['action']) && $_POST['action'] === 'supprimer_depense') {
     exit();
 }
 
-// D. MODIFIER
+// D. MODIFIER DÉPENSE / REVENU
 if (isset($_POST['action']) && $_POST['action'] === 'modifier_depense') {
     $id = (int)$_POST['id_depense'];
     $titre = $_POST['titre'];
     $montant = (float)$_POST['montant'];
     $categorie = $_POST['categorie'];
     $date = $_POST['date']; 
+    
+    // --- GESTION SALAIRE (Tag dans le titre) ---
+    if ($categorie === 'SALAIRE') {
+        $categorie = 'DIVERS';
+        $titre = "[SALAIRE] " . $titre;
+    }
     
     $isRevenu = isset($_POST['is_revenu']) && $_POST['is_revenu'] == '1';
     $montantFinal = $isRevenu ? (-1 * abs($montant)) : abs($montant);
@@ -140,11 +145,42 @@ if (isset($_POST['action']) && $_POST['action'] === 'ajouter_projet') {
     exit();
 }
 
-// F. SUPPRIMER PROJET
+// F. SUPPRIMER PROJET (ANNULATION AVEC REMBOURSEMENT)
 if (isset($_POST['action']) && $_POST['action'] === 'supprimer_projet') {
     $idProjet = (int)$_POST['id_projet'];
+    $budgetTemp = $budgetDao->getByFamilleId($familleId);
+    
+    // On récupère le projet pour savoir combien il faut rembourser
+    $mesProjetsTemp = $projetDao->getByBudget($budgetTemp->getId());
+    $projetCible = null;
+    foreach($mesProjetsTemp as $p) {
+        if ($p->getId() === $idProjet) { $projetCible = $p; break; }
+    }
+
+    if ($projetCible && $projetCible->getMontantActuel() > 0) {
+        // On recrédite l'argent sur le budget global (Création d'un Revenu)
+        $montantRembourse = $projetCible->getMontantActuel();
+        $titre = "Remboursement Projet : " . $projetCible->getNom();
+        // Revenu = Montant négatif dans la table dépense
+        $remboursement = new Depense($titre, -1 * $montantRembourse, 'DIVERS', -1, date('Y-m-d'));
+        $depenseDao->save($budgetTemp->getId(), $userId, $remboursement);
+        
+        $_SESSION['feedback'] = ["Projet annulé : " . number_format($montantRembourse, 2) . "€ remboursés sur le budget.", "success"];
+    } else {
+        $_SESSION['feedback'] = ["Projet supprimé.", "success"];
+    }
+
     $projetDao->delete($idProjet);
-    $_SESSION['feedback'] = ["Projet financier supprimé avec succès", "success"];
+    header("Location: budget.ctrl.php");
+    exit();
+}
+
+// --- NOUVEAU : PROJET ABOUTI (SUCCÈS SANS REMBOURSEMENT) ---
+if (isset($_POST['action']) && $_POST['action'] === 'projet_abouti') {
+    $idProjet = (int)$_POST['id_projet'];
+    // On supprime juste le projet, l'argent est considéré comme "dépensé"
+    $projetDao->delete($idProjet);
+    $_SESSION['feedback'] = ["Félicitations ! Projet abouti.", "success"];
     header("Location: budget.ctrl.php");
     exit();
 }
@@ -156,10 +192,44 @@ if (isset($_POST['action']) && $_POST['action'] === 'modifier_projet') {
     $cible = abs((float)$_POST['montant_cible']);
     $date = $_POST['date'] ?? date('Y-m-d');
 
+    // On passe 0 en montant actuel car la méthode update du DAO ne met à jour que Nom et Cible
     $projetModif = new Projet($nom, $cible, 0, $id); 
     $projetDao->update($projetModif);
 
     $_SESSION['feedback'] = ["Projet financier modifié avec succès", "success"];
+    header("Location: budget.ctrl.php?date=" . $date);
+    exit();
+}
+
+// H. CONTRIBUER AU PROJET (TIRELIRE)
+if (isset($_POST['action']) && $_POST['action'] === 'ajouter_contribution_projet') {
+    $idProjet = (int)$_POST['id_projet'];
+    $montantContrib = abs((float)$_POST['montant_contribution']);
+    $date = $_POST['date'] ?? date('Y-m-d');
+
+    if ($montantContrib > 0) {
+        $budgetTemp = $budgetDao->getByFamilleId($familleId);
+        
+        // Récupérer le projet concerné pour avoir son montant actuel
+        $mesProjetsTemp = $projetDao->getByBudget($budgetTemp->getId());
+        $leProjet = null;
+        foreach($mesProjetsTemp as $p) {
+            if ($p->getId() === $idProjet) { $leProjet = $p; break; }
+        }
+
+        if ($leProjet && $budgetTemp) {
+            // Mettre à jour la cagnotte du projet
+            $nouveauMontant = $leProjet->getMontantActuel() + $montantContrib;
+            $projetDao->updateMontant($idProjet, $nouveauMontant);
+
+            // Créer la dépense pour déduire du budget global
+            $titreDepense = "Epargne projet : " . $leProjet->getNom();
+            $nouvelleDepense = new Depense($titreDepense, $montantContrib, 'DIVERS', -1, $date);
+            $depenseDao->save($budgetTemp->getId(), $userId, $nouvelleDepense);
+
+            $_SESSION['feedback'] = ["Argent ajouté au projet !", "success"];
+        }
+    }
     header("Location: budget.ctrl.php?date=" . $date);
     exit();
 }
@@ -204,7 +274,8 @@ $stats = [
     'MEDICAMENTS' => 0, 
     'DIVERS' => 0, 
     'MATERIEL_MEDICAL' => 0,
-    'AIDE' => 0
+    'AIDE' => 0,
+    'SALAIRE' => 0 // Ajouté pour cohérence, même si géré via DIVERS en BDD
 ];
 
 foreach ($mesDepenses as $depense) {
