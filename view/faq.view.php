@@ -7,6 +7,7 @@
 
     <link rel="stylesheet" href="../view/design/faqstyle.css?v=<?php echo time(); ?>">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" type="image/png" href="../view/img/logo_app.png">
 </head>
 
 <body>
@@ -51,7 +52,7 @@
     <div class="faq-item">
         <button class="faq-question">Comment inviter un proche à rejoindre ma famille GIR & te voir ?</button>
         <div class="faq-answer">
-            <p>Pour créer ajouter un membre dans votre famille vous devez l'inviter dans l'onglet "Mon compte" puis "Ajouter un membre". Entrez son adresse mail et il recevra un code de famille à rentrer lors de l'inscription. Une fois l'inscription validée, il apparaitra automatiquement dans votre famille.</p>
+            <p>Pour ajouter un membre dans votre famille vous devez l'inviter dans l'onglet "Mon compte" puis "Ajouter un membre". Entrez son adresse mail et il recevra un code de famille à rentrer lors de l'inscription. Une fois l'inscription validée, il apparaîtra automatiquement dans votre famille.</p>
         </div>
     </div>
 
@@ -123,7 +124,7 @@
         n’hésitez pas à contacter notre support.
     </p>
 
-    <a href="../controler/contact.ctrl.php" class="btn-support">
+    <a  target="_blank" href="../controler/contact.ctrl.php" class="btn-support">
         Contacter le support
     </a>
 </article>
@@ -137,9 +138,8 @@ document.querySelectorAll('.faq-question').forEach(question => {
     });
 });
 </script>
-
 <script src="../js/feedback.js"></script>
-
+<?php include_once(__DIR__ . '/waves.view.php'); ?>
 <?php include_once(__DIR__ . '/footer.view.php'); ?>
 
 </body>

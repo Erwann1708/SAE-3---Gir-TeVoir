@@ -18,7 +18,7 @@
          /*background-image: linear-gradient(315deg, #ffffff 0%, #f1f2f6 50%, #dfe4ea 100%); */
 
         /* --- OPTION 3 : "Rose Poudré" (Blanc vers Rose très pâle) --- */
-         background-image: linear-gradient(315deg, #ffffff 0%, #fbd5e2 50%, #f3c8c3 100%); */
+         background-image: linear-gradient(315deg, #ffffff 0%, #fbd5e2 50%, #f3c8c3 100%);
         
         /* --- OPTION 4 : "Original" (Violets) --- */
         /* background-image: linear-gradient(315deg, #6c5ce7 0%, #a29bfe 40%, #e056fd 70%, #ff79cb 100%); */

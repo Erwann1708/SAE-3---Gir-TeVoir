@@ -37,60 +37,45 @@ body {
    2. ÉLÉMENTS DE NAVIGATION
    ========================================= */
 
-/* Fil d'Ariane (Breadcrumb) style "Pilule" */
-.breadcrumb { 
-    background: white; 
-    display: inline-block; 
-    padding: 10px 20px; 
-    border-radius: 50px; 
-    font-size: 0.9rem; 
-    color: #7f8c8d;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.03);
-    margin-bottom: 10px;
-    align-self: flex-start; 
+/* Fil d'Ariane */
+.breadcrumb {
+    padding: 0 0 20px 0;
+    font-size: 0.9rem;
+    color: #95a5a6;
 }
-
-.breadcrumb a { 
-    color: #6c5ce7; 
-    text-decoration: none; 
-    font-weight: 700; 
-}
-
-.breadcrumb a:hover { text-decoration: underline; }
+.breadcrumb a { color: #6c5ce7; text-decoration: none; font-weight: 600; }
+.breadcrumb .separator { margin: 0 8px; color: #ccc; }
 
 /* =========================================
    3. CARTE D'INTRODUCTION (Style "Vos Aides")
    ========================================= */
-.intro-card-doc {
-    background: linear-gradient(135deg, #a29bfe, #6c5ce7);
+.intro-card {
+    background: linear-gradient(135deg, #6c5ce7, #a29bfe);
     color: white;
     padding: 30px;
-    border-radius: 20px;
+    border-radius: 16px;
     box-shadow: 0 10px 25px rgba(108, 92, 231, 0.25);
-    border: none; 
-    margin-bottom: 20px;
+    margin-bottom: 30px;
 }
 
-.intro-flex { 
-    display: flex; 
-    align-items: center; 
-    justify-content: space-between; 
+.intro-content {
+    display: flex;
+    align-items: center; /* aligne verticalement texte et image */
+    gap: 20px; /* espace entre image et texte */
 }
 
-.intro-flex h3 {
-    margin: 0 0 10px 0;
-    font-size: 1.5rem;
+.intro-img {
+    width: 100px;
+    flex-shrink: 0;
 }
 
-.intro-flex p {
+.intro-text h3 {
+    margin: 0 0 5px 0;
+    font-size: 1.4rem;
+}
+
+.intro-text p {
     margin: 0;
-    opacity: 0.9;
-    font-size: 1rem;
-}
-
-.intro-icon { 
-    width: 80px; 
-    filter: drop-shadow(0 4px 6px rgba(0,0,0,0.2)); 
 }
 
 /* =========================================
@@ -250,3 +235,29 @@ body {
     background: #6c5ce7;
     border-radius: 2px;
 }
+
+/* =========================================
+   5. MESSAGES FEEDBACK
+   ========================================= */
+
+.flash {
+    position: fixed;
+    top: 100px; left: 50%;
+    transform: translateX(-50%);
+    padding: 12px 30px;
+    border-radius: 50px;
+    color: white;
+    font-weight: 600;
+    z-index: 10000;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    opacity: 1;
+    transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.flash.fade-out {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-20px);
+}
+
+.flash.success { background-color: #00b894; }
+.flash.error { background-color: #ff7675; }
