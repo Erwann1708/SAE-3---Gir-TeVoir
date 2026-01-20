@@ -65,7 +65,7 @@
             </label>
 
             <label class="cgu-line">
-                <input type="checkbox" name="necessary" required checked disabled>
+                <input type="checkbox" name="necessary" required disabled>
                 <strong>Accepter les cookies Essentiels * : </strong>Fonctions de base du site.
             </label>
 
