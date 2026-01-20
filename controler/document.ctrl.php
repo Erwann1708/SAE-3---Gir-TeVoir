@@ -12,8 +12,31 @@ require_once(__DIR__."/../model/Utilisateur.class.php");
 try {
     $dao = new DocumentDAO();
     $dal = DAL::get();
-    $idFamille = 1;
-    $idUtilisateur = 1;
+    
+    // Vérification de la session utilisateur
+    if (!isset($_SESSION['user_id'])) {
+        header("Location: /view/login.view.php");
+        exit();
+    }
+
+    $idUtilisateur = $_SESSION['user_id'];
+
+    // Récupération de l'ID de la famille de l'utilisateur
+    $stmt = $dal->prepare("SELECT famille_id FROM membre_famille WHERE utilisateur_id = ? LIMIT 1");
+    $stmt->execute([$idUtilisateur]);
+    $famille = $stmt->fetch(PDO::FETCH_ASSOC);
+
+    if (!$famille) {
+        die("Aucune famille associée à cet utilisateur.");
+    }
+
+    $idFamille = $famille['famille_id'];
+    
+    // Création du répertoire de stockage s'il n'existe pas
+    $uploadDir = __DIR__ . "/../view/uploads/$idFamille/";
+    if (!file_exists($uploadDir)) {
+        mkdir($uploadDir, 0777, true);
+    }
 
     $parent_id = isset($_GET['dossier_id']) ? intval($_GET['dossier_id']) : 0;
 
@@ -137,11 +160,42 @@ if (isset($_GET['renommer_id']) && isset($_GET['nouveau_nom'])) {
     }
 
     if (isset($_FILES['fichier_upload']) && $_FILES['fichier_upload']['error'] === 0) {
-        $nomFich = $_FILES['fichier_upload']['name'];
-        $dao->saveFichierInDossier($nomFich, $parent_id, $idFamille, $idUtilisateur);
-        move_uploaded_file($_FILES['fichier_upload']['tmp_name'], __DIR__ . "/../view/uploads/$idFamille/" . $nomFich);
+        $nomFich = basename($_FILES['fichier_upload']['name']);
+        $cheminCible = $uploadDir . $nomFich;
+        
+        // Vérification de l'extension du fichier
+        $extension = strtolower(pathinfo($cheminCible, PATHINFO_EXTENSION));
+        $extensionsAutorisees = ['pdf', 'doc', 'docx', 'jpg', 'jpeg', 'png', 'gif'];
+        
+        if (!in_array($extension, $extensionsAutorisees)) {
+            $_SESSION['feedback'] = ["Type de fichier non autorisé. Formats acceptés : " . implode(', ', $extensionsAutorisees), "error"];
+            header("Location: document.ctrl.php?dossier_id=$parent_id");
+            exit();
+        }
+        
+        // Vérification de la taille du fichier (max 10 Mo)
+        if ($_FILES['fichier_upload']['size'] > 10 * 1024 * 1024) {
+            $_SESSION['feedback'] = ["Le fichier est trop volumineux. Taille maximale : 10 Mo", "error"];
+            header("Location: document.ctrl.php?dossier_id=$parent_id");
+            exit();
+        }
+        
+        // Sauvegarde en base de données
+        if ($dao->saveFichierInDossier($nomFich, $parent_id, $idFamille, $idUtilisateur)) {
+            // Déplacement du fichier vers le répertoire de stockage
+            if (move_uploaded_file($_FILES['fichier_upload']['tmp_name'], $cheminCible)) {
+                $_SESSION['feedback'] = ["Fichier téléversé avec succès", "success"];
+            } else {
+                // En cas d'échec du déplacement, on supprime l'entrée en base
+                $dal->prepare("DELETE FROM fichier WHERE nom = ? AND famille_id = ? ORDER BY fichier_id DESC LIMIT 1")
+                   ->execute([$nomFich, $idFamille]);
+                $_SESSION['feedback'] = ["Erreur lors du téléversement du fichier", "error"];
+            }
+        } else {
+            $_SESSION['feedback'] = ["Erreur lors de l'enregistrement en base de données", "error"];
+        }
+        
         header("Location: document.ctrl.php?dossier_id=$parent_id");
-        $_SESSION['feedback'] = ["Fichier téléversé avec succès", "success"];
         exit();
     }
 
@@ -159,7 +213,11 @@ if (isset($_GET['renommer_id']) && isset($_GET['nouveau_nom'])) {
     $proprio = new Utilisateur("Hamici", "Sarah", "Aidé", "GIR 4");
     $root = new Repertoire("Contenu", $proprio);
 
-    $sqlD = "SELECT * FROM dossier WHERE famille_id = ? AND " . ($parent_id == 0 ? "parent_id IS NULL" : "parent_id = ?");
+    // Récupération des dossiers de la famille
+    $sqlD = "SELECT d.*, u.prenom, u.nom 
+             FROM dossier d
+             JOIN utilisateur u ON d.utilisateur_id = u.utilisateur_id
+             WHERE d.famille_id = ? AND " . ($parent_id == 0 ? "d.parent_id IS NULL" : "d.parent_id = ?");
     $stmtD = $dal->prepare($sqlD);
     $parent_id == 0 ? $stmtD->execute([$idFamille]) : $stmtD->execute([$idFamille, $parent_id]);
     foreach ($stmtD->fetchAll() as $d) {
@@ -168,7 +226,11 @@ if (isset($_GET['renommer_id']) && isset($_GET['nouveau_nom'])) {
         $root->ajouter($r);
     }
 
-    $sqlF = "SELECT * FROM fichier WHERE famille_id = ? AND " . ($parent_id == 0 ? "dossier_id IS NULL" : "dossier_id = ?");
+    // Récupération des fichiers de la famille
+    $sqlF = "SELECT f.*, u.prenom, u.nom 
+             FROM fichier f
+             JOIN utilisateur u ON f.utilisateur_id = u.utilisateur_id
+             WHERE f.famille_id = ? AND " . ($parent_id == 0 ? "f.dossier_id IS NULL" : "f.dossier_id = ?");
     $stmtF = $dal->prepare($sqlF);
     $parent_id == 0 ? $stmtF->execute([$idFamille]) : $stmtF->execute([$idFamille, $parent_id]);
     foreach ($stmtF->fetchAll() as $f) {
@@ -181,6 +243,7 @@ if (isset($_GET['renommer_id']) && isset($_GET['nouveau_nom'])) {
     $view->elements = $root->getContenu();
     $view->parent_id = $parent_id;
     $view->ariane = $ariane;
+    $view->idFamille = $idFamille;
     $view->display("document.view.php");
 
 } catch (Throwable $t) { echo "Erreur : " . $t->getMessage(); }
