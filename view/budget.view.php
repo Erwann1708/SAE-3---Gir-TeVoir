@@ -7,36 +7,20 @@
     
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="/view/design/budgetstyle.css?v=<?php echo time(); ?>">
+    <link rel="icon" type="image/png" href="../view/img/logo_app.png">
     
     <style>
-        /* --- STYLES DES MODALES (CORRIGÉS) --- */
+        /* --- STYLES DES MODALES --- */
         dialog {
-            /* Positionnement fixe impératif pour éviter le saut */
-            position: fixed;
-            top: 50%;
-            left: 50%;
-            /* On centre par défaut pour éviter le rendu à gauche avant l'anim */
-            transform: translate(-50%, -50%);
-            margin: 0; 
-            
-            width: 90%;
-            max-width: 400px;
-            padding: 30px;
-            border: none;
-            border-radius: 20px;
-            background: #ffffff;
-            box-shadow: 0 15px 50px rgba(0,0,0,0.3);
-            z-index: 10000;
-            
-            /* Par défaut invisible */
-            opacity: 0;
-            pointer-events: none; /* Empêche les clics fantômes quand fermé */
+            position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            margin: 0; width: 90%; max-width: 400px; padding: 30px;
+            border: none; border-radius: 20px; background: #ffffff;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.3); z-index: 10000;
+            opacity: 0; pointer-events: none; 
         }
 
-        /* L'animation ne se lance que quand la modale est OUVERTE [open] */
         dialog[open] {
-            opacity: 1;
-            pointer-events: auto;
+            opacity: 1; pointer-events: auto;
             animation: zoomIn 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
         }
 
@@ -45,66 +29,32 @@
             100% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
         }
 
-        dialog::backdrop {
-            background: rgba(0, 0, 0, 0.5);
-            backdrop-filter: blur(3px);
-        }
-
-        /* Styles du formulaire interne */
+        dialog::backdrop { background: rgba(0, 0, 0, 0.5); backdrop-filter: blur(3px); }
         dialog form { display: flex; flex-direction: column; gap: 18px; }
         
-        dialog h3 { 
-            margin: 0 0 10px 0; 
-            font-size: 1.5rem; 
-            text-align: center; 
-            font-family: sans-serif;
-        }
+        dialog h3 { margin: 0 0 10px 0; font-size: 1.5rem; text-align: center; font-family: sans-serif; }
 
         dialog input, dialog select {
-            width: 100%;
-            padding: 12px 15px;
-            border: 2px solid #eee;
-            border-radius: 12px;
-            font-size: 1rem;
-            background: #f9f9f9;
-            box-sizing: border-box;
-            transition: 0.3s;
+            width: 100%; padding: 12px 15px; border: 2px solid #eee; border-radius: 12px;
+            font-size: 1rem; background: #f9f9f9; box-sizing: border-box; transition: 0.3s;
         }
-        dialog input:focus, dialog select:focus {
-            outline: none;
-            border-color: #6c5ce7;
-            background: #fff;
-        }
+        dialog input:focus, dialog select:focus { outline: none; border-color: #6c5ce7; background: #fff; }
         dialog label { font-weight: 600; color: #555; font-size: 0.9em; margin-bottom: -10px; margin-left: 5px;}
 
-        /* Boutons de la modale */
         .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 10px; }
         
-        .btn-cancel {
-            background: #f1f2f6; color: #57606f; border: none; padding: 12px 20px;
-            border-radius: 12px; font-weight: 600; cursor: pointer;
-        }
-        .btn-confirm {
-            background: #6c5ce7; color: white; border: none; padding: 12px 24px;
-            border-radius: 12px; font-weight: 600; cursor: pointer;
-            box-shadow: 0 4px 15px rgba(108, 92, 231, 0.3);
-        }
+        .btn-cancel { background: #f1f2f6; color: #57606f; border: none; padding: 12px 20px; border-radius: 12px; font-weight: 600; cursor: pointer; }
+        .btn-confirm { background: #6c5ce7; color: white; border: none; padding: 12px 24px; border-radius: 12px; font-weight: 600; cursor: pointer; box-shadow: 0 4px 15px rgba(108, 92, 231, 0.3); }
 
-        /* --- AUTRES STYLES --- */
         .btn-action { background: none; border: none; cursor: pointer; font-size: 1.1rem; color: #999; transition: 0.2s; }
         .btn-action:hover { transform: scale(1.2); color: #333; }
         .text-green { color: #2ecc71; font-weight: bold; }
         .text-red { color: #e74c3c; font-weight: bold; }
         
         #displayDate { text-transform: capitalize; font-weight: bold; min-width: 150px; text-align: center; display: inline-block; cursor: pointer; }
-        
-        /* Centrage des boutons principaux */
         .budget-actions { display: flex; justify-content: center; gap: 15px; margin: 20px 0; }
-        
-        /* Select propre sans emoji système */
         select option { padding: 10px; }
 
-        /* Animation Filtres & Liste */
         .category-card .item { cursor: pointer; transition: 0.3s; border-left: 4px solid transparent; }
         .category-card .item:hover { transform: translateX(-5px); background: #f8f9fa; }
         .category-card .item.active-filter { background: #e0e7ff; border-left-color: #6c5ce7; padding-left: 10px; }
@@ -113,9 +63,51 @@
         .transaction-row.hidden { max-height: 0; opacity: 0; margin: 0; border: 0; }
         
         #resetFilterBtn { display: none; margin: 0 auto 15px auto; padding: 6px 14px; background: #6c5ce7; color: white; border: none; border-radius: 20px; cursor: pointer; }
+        
+        /* STYLE DU SLIDER */
+        input[type=range] {
+            -webkit-appearance: none; width: 100%; height: 10px; border-radius: 5px; background: #d3d3d3; outline: none; margin-top: 10px;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none; appearance: none; width: 25px; height: 25px; border-radius: 50%; background: #6c5ce7; cursor: pointer; border: 2px solid white; box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        /* --- CSS ICÔNES PROJET --- */
+        .project-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 8px;
+            align-items: center;
+            width: 100%;
+        }
+
+        .btn-mini {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            color: white;
+            font-size: 1rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .btn-mini:hover { transform: translateY(-3px) scale(1.05); box-shadow: 0 6px 15px rgba(0,0,0,0.15); }
+        .btn-mini:active { transform: scale(0.95); }
+
+        /* Couleurs */
+        .btn-mini.piggy { background: linear-gradient(135deg, #f1c40f, #f39c12); } /* Jaune */
+        .btn-mini.edit { background: linear-gradient(135deg, #3498db, #2980b9); } /* Bleu */
+        .btn-mini.check { background: linear-gradient(135deg, #2ecc71, #27ae60); } /* Vert */
+        .btn-mini.trash { background: linear-gradient(135deg, #e74c3c, #c0392b); } /* Rouge */
+
+        /* Pousser à droite */
+        .push-right { margin-left: auto; }
     </style>
-    <link rel="stylesheet" href="/view/design/budgetstyle.css">
-    <link rel="icon" type="image/png" href="../view/img/logo_app.png">
 </head>
 <body>
     <?php if(isset($_SESSION['feedback'])): ?>
@@ -193,13 +185,21 @@
                                         $montantAbs = abs($ligne->getMontant());
                                         $catBD = $ligne->getCategorie();
                                         $titre = $ligne->getTitre();
+                                        $titreAffiche = $titre;
                                         $iconClass = 'fa-circle-question'; 
 
                                         if ($isRevenu) {
-                                            if ($catBD === 'DIVERS' && stripos($titre, 'salaire') !== false) { $iconClass = 'fa-sack-dollar'; $nomAff = "Salaire"; } 
+                                            if ($catBD === 'DIVERS' && strpos($titre, '[SALAIRE]') === 0) { 
+                                                $iconClass = 'fa-sack-dollar'; 
+                                                $nomAff = "Salaire"; 
+                                                $titreAffiche = substr($titre, 10);
+                                            } 
                                             elseif ($catBD === 'AIDE') { $iconClass = 'fa-hand-holding-heart'; $nomAff = "Aide"; }
                                             elseif ($catBD === 'MEDICAMENTS') { $iconClass = 'fa-file-medical'; $nomAff = "Remboursement"; }
-                                            else { $iconClass = 'fa-money-bill-wave'; $nomAff = ($catBD === 'DIVERS') ? "Revenu Divers" : (isset($nomsAffiches[$catBD]) ? $nomsAffiches[$catBD] : "Revenu"); }
+                                            else { 
+                                                $iconClass = 'fa-money-bill-wave'; 
+                                                $nomAff = ($catBD === 'DIVERS') ? "Revenu Divers" : (isset($nomsAffiches[$catBD]) ? $nomsAffiches[$catBD] : "Revenu"); 
+                                            }
                                         } else {
                                             $iconClass = match($catBD) {
                                                 'COURSES' => 'fa-cart-shopping', 'LOYER' => 'fa-house', 'MEDICAMENTS' => 'fa-heart-pulse',
@@ -215,7 +215,7 @@
                                             </div>
                                             <div style="display: flex; flex-direction: column;">
                                                 <span style="font-weight: bold; color: #333;"><?= htmlspecialchars($nomAff) ?></span>
-                                                <span style="font-size: 0.9em; color: #666;"><?= htmlspecialchars($titre) ?></span>
+                                                <span style="font-size: 0.9em; color: #666;"><?= htmlspecialchars($titreAffiche) ?></span>
                                             </div>
                                         </div>
                                         <div style="display:flex; align-items:center; gap: 10px;">
@@ -261,18 +261,37 @@
                             <?php foreach ($mesProjets as $projet): ?>
                                 <?php 
                                     $cible = $projet->getMontantCible();
-                                    $actuel = max(0, $soldeGlobal); 
+                                    $actuel = $projet->getMontantActuel(); 
                                     $pourcentage = ($cible > 0) ? min(100, round(($actuel / $cible) * 100)) : 0;
                                     $hue = $pourcentage * 1.2; $color = "hsl($hue, 70%, 45%)";
+                                    $resteAFinancer = max(0, $cible - $actuel);
                                 ?>
                                 <div class="project-card">
                                     <div class="project-info">
                                         <span class="project-name"><?= htmlspecialchars($projet->getNom()) ?></span>
-                                        <div style="display:flex; gap:5px;">
-                                            <form method="POST" action="budget.ctrl.php" onsubmit="return confirm('Supprimer ?');" style="margin:0;">
+                                        <div class="project-actions">
+                                            <button class="btn-mini piggy" onclick="openContribModal(<?= $projet->getId() ?>, '<?= htmlspecialchars($projet->getNom(), ENT_QUOTES) ?>', <?= $resteAFinancer ?>, <?= max(0, $soldeGlobal) ?>)" title="Ajouter de l'argent">
+                                                <i class="fa-solid fa-piggy-bank"></i>
+                                            </button>
+
+                                            <button class="btn-mini edit" onclick="openModifProjet(<?= $projet->getId() ?>, '<?= htmlspecialchars($projet->getNom(), ENT_QUOTES) ?>', <?= $cible ?>)" title="Modifier le projet">
+                                                <i class="fa-solid fa-pen"></i>
+                                            </button>
+
+                                            <form method="POST" action="budget.ctrl.php" onsubmit="return confirm('Projet terminé et payé ? (L\'argent restera dépensé)');" style="margin:0;">
+                                                <input type="hidden" name="action" value="projet_abouti">
+                                                <input type="hidden" name="id_projet" value="<?= $projet->getId() ?>">
+                                                <button type="submit" class="btn-mini check" title="Projet abouti (Terminé)">
+                                                    <i class="fa-solid fa-check"></i>
+                                                </button>
+                                            </form>
+
+                                            <form method="POST" action="budget.ctrl.php" onsubmit="return confirm('Annuler le projet ? L\'argent cagnoté sera remboursé dans le budget.');" style="margin:0;" class="push-right">
                                                 <input type="hidden" name="action" value="supprimer_projet">
                                                 <input type="hidden" name="id_projet" value="<?= $projet->getId() ?>">
-                                                <button type="submit" class="btn-trash-mini"><i class="fa-solid fa-trash-can"></i></button>
+                                                <button type="submit" class="btn-mini trash" title="Annuler et rembourser">
+                                                    <i class="fa-solid fa-trash-can"></i>
+                                                </button>
                                             </form>
                                         </div>
                                     </div>
@@ -320,12 +339,43 @@
                 <label>Montant (€)</label> <input type="number" step="0.01" name="montant" required placeholder="0.00">
                 <label>Catégorie</label>
                 <select id="catRevenu" name="categorie" onchange="autoFillTitle(this.value)">
-                    <option value="DIVERS">Salaire</option> <option value="DIVERS">Divers</option>
-                    <option value="AIDE">Aide</option> <option value="MEDICAMENTS">Remboursement</option>
+                    <option value="SALAIRE">Salaire</option> <option value="DIVERS">Divers</option> <option value="AIDE">Aide</option> <option value="MEDICAMENTS">Remboursement</option>
                 </select>
                 <div class="modal-actions">
                     <button type="button" class="btn-cancel" onclick="document.getElementById('modalRevenu').close()">Annuler</button>
                     <button type="submit" class="btn-confirm">Ajouter</button>
+                </div>
+            </form>
+        </dialog>
+
+        <dialog id="modalContrib">
+            <form method="POST" action="budget.ctrl.php">
+                <h3 style="color:#2ecc71">Ajouter au projet</h3>
+                <p id="contribInfo" style="text-align:center; color:#666; font-size:0.9em; margin:0;"></p>
+                <input type="hidden" name="action" value="ajouter_contribution_projet">
+                <input type="hidden" id="contrib_id" name="id_projet">
+                <input type="hidden" name="date" value="<?= date('Y-m-d') ?>">
+                <label>Montant à ajouter (€)</label>
+                <input type="range" id="rangeContrib" min="0" step="1" value="0" oninput="syncInputs(this.value)">
+                <input type="number" id="numContrib" name="montant_contribution" min="0" step="0.01" value="0" oninput="syncInputs(this.value)">
+                <div class="modal-actions">
+                    <button type="button" class="btn-cancel" onclick="document.getElementById('modalContrib').close()">Annuler</button>
+                    <button type="submit" class="btn-confirm" style="background:#2ecc71">Confirmer</button>
+                </div>
+            </form>
+        </dialog>
+
+        <dialog id="modalModifProjet">
+            <form method="POST" action="budget.ctrl.php">
+                <h3 style="color:#3498db">Modifier le Projet</h3>
+                <input type="hidden" name="action" value="modifier_projet">
+                <input type="hidden" id="modif_projet_id" name="id_projet">
+                <input type="hidden" name="date" value="<?= date('Y-m-d') ?>">
+                <label>Nom du projet</label> <input type="text" id="modif_projet_nom" name="nom_projet" required>
+                <label>Objectif (€)</label> <input type="number" id="modif_projet_cible" name="montant_cible" step="1" required>
+                <div class="modal-actions">
+                    <button type="button" class="btn-cancel" onclick="document.getElementById('modalModifProjet').close()">Annuler</button>
+                    <button type="submit" class="btn-confirm" style="background:#3498db">Enregistrer</button>
                 </div>
             </form>
         </dialog>
@@ -397,27 +447,62 @@
 
         function openEditModal(id, titre, montant, categorie, isRevenu, date) {
             document.getElementById('modif_id').value = id;
-            document.getElementById('modif_titre').value = titre;
             document.getElementById('modif_montant').value = montant;
             document.getElementById('modif_is_revenu').value = isRevenu;
             document.getElementById('modif_date').value = date;
             const s = document.getElementById('modif_categorie'); s.innerHTML="";
             
             if(isRevenu=='1') {
-                s.innerHTML = `<option value="DIVERS">Salaire</option><option value="DIVERS">Divers</option><option value="AIDE">Aide</option><option value="MEDICAMENTS">Remboursement</option>`;
-                if(categorie==='DIVERS') s.selectedIndex = titre.toLowerCase().includes('salaire') ? 0 : 1;
-                else s.value = categorie;
+                s.innerHTML = `<option value="SALAIRE">Salaire</option><option value="DIVERS">Divers</option><option value="AIDE">Aide</option><option value="MEDICAMENTS">Remboursement</option>`;
+                if(titre.startsWith('[SALAIRE]')) {
+                    s.value = "SALAIRE";
+                    document.getElementById('modif_titre').value = titre.substring(10);
+                } else {
+                    s.value = categorie;
+                    document.getElementById('modif_titre').value = titre;
+                }
                 document.getElementById('modalModifTitle').textContent="Modifier Revenu";
                 document.getElementById('modalModifTitle').style.color="#2ecc71";
                 document.getElementById('btnModifConfirm').style.background="#2ecc71";
             } else {
                 s.innerHTML = `<option value="COURSES">Courses</option><option value="LOYER">Loyer</option><option value="MEDICAMENTS">Santé</option><option value="MATERIEL_MEDICAL">Matériel Médical</option><option value="DIVERS">Transport</option><option value="DIVERS">Loisirs / Divers</option>`;
                 s.value = categorie;
+                document.getElementById('modif_titre').value = titre;
                 document.getElementById('modalModifTitle').textContent="Modifier Dépense";
                 document.getElementById('modalModifTitle').style.color="#e74c3c";
                 document.getElementById('btnModifConfirm').style.background="#e74c3c";
             }
             document.getElementById('modalModif').showModal();
+        }
+
+        function openContribModal(id, nom, resteAFinancer, soldeDispo) {
+            document.getElementById('contrib_id').value = id;
+            document.getElementById('contribInfo').textContent = "Projet : " + nom;
+            
+            let maxVal = Math.min(resteAFinancer, soldeDispo);
+            if(maxVal < 0) maxVal = 0;
+
+            const slider = document.getElementById('rangeContrib');
+            const num = document.getElementById('numContrib');
+
+            slider.max = maxVal;
+            num.max = maxVal;
+            slider.value = 0;
+            num.value = 0;
+
+            document.getElementById('modalContrib').showModal();
+        }
+
+        function openModifProjet(id, nom, cible) {
+            document.getElementById('modif_projet_id').value = id;
+            document.getElementById('modif_projet_nom').value = nom;
+            document.getElementById('modif_projet_cible').value = cible;
+            document.getElementById('modalModifProjet').showModal();
+        }
+
+        function syncInputs(val) {
+            document.getElementById('rangeContrib').value = val;
+            document.getElementById('numContrib').value = val;
         }
     </script>
     <script src="../js/feedback.js"></script>
