@@ -39,12 +39,12 @@
                 <div class="cookie-header" onclick="toggleDetails('desc-analytics')">
                     <div class="cookie-left">
                         <input type="checkbox" id="cookie-analytics" onclick="event.stopPropagation()">
-                        <span class="cookie-label">Mesure d'audience</span>
+                        <span class="cookie-label">Préference</span>
                     </div>
                     <i class="fas fa-chevron-down arrow-icon" id="arrow-analytics"></i>
                 </div>
                 <div id="desc-analytics" class="cookie-description" style="display:none;">
-                    <p>Nous permet de comprendre comment vous naviguez sur le site afin d'améliorer nos services. Données anonymisées.</p>
+                    <p>Les cookies de préférences permettent à un site web de retenir des informations qui modifient la manière dont le site se comporte ou s’affiche, comme votre langue préférée ou la région dans laquelle vous vous situez.</p>
                 </div>
             </div>
 
@@ -52,12 +52,12 @@
                 <div class="cookie-header" onclick="toggleDetails('desc-placeholder-a')">
                     <div class="cookie-left">
                         <input type="checkbox" id="cookie-place-a" onclick="event.stopPropagation()">
-                        <span class="cookie-label">Publicité personnalisée (Placeholder)</span>
+                        <span class="cookie-label">Statistiques</span>
                     </div>
                     <i class="fas fa-chevron-down arrow-icon" id="arrow-placeholder-a"></i>
                 </div>
                 <div id="desc-placeholder-a" class="cookie-description" style="display:none;">
-                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco.</p>
+                    <p>Les cookies statistiques aident les propriétaires du site web, par la collecte et la communication d'informations de manière anonyme, à comprendre comment les visiteurs interagissent avec les sites web.</p>
                 </div>
             </div>
 
@@ -65,12 +65,12 @@
                 <div class="cookie-header" onclick="toggleDetails('desc-placeholder-b')">
                     <div class="cookie-left">
                         <input type="checkbox" id="cookie-place-b" onclick="event.stopPropagation()">
-                        <span class="cookie-label">Réseaux Sociaux (Placeholder)</span>
+                        <span class="cookie-label">Marketing</span>
                     </div>
                     <i class="fas fa-chevron-down arrow-icon" id="arrow-placeholder-b"></i>
                 </div>
                 <div id="desc-placeholder-b" class="cookie-description" style="display:none;">
-                    <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia.</p>
+                    <p>Les cookies marketing sont utilisés pour effectuer le suivi des visiteurs au travers des sites web. Le but est d'afficher des publicités qui sont pertinentes et intéressantes pour l'utilisateur individuel et donc plus précieuses pour les éditeurs et annonceurs tiers.</p>
                 </div>
             </div>
 
@@ -78,12 +78,12 @@
                 <div class="cookie-header" onclick="toggleDetails('desc-placeholder-c')">
                     <div class="cookie-left">
                         <input type="checkbox" id="cookie-place-c" onclick="event.stopPropagation()">
-                        <span class="cookie-label">Contenu multimédia (Placeholder)</span>
+                        <span class="cookie-label">Analytique</span>
                     </div>
                     <i class="fas fa-chevron-down arrow-icon" id="arrow-placeholder-c"></i>
                 </div>
                 <div id="desc-placeholder-c" class="cookie-description" style="display:none;">
-                    <p>At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis praesentium voluptatum deleniti atque corrupti quos dolores et quas molestias excepturi sint occaecati.</p>
+                    <p>Les cookies analytiques sont utilisés pour comprendre comment les visiteurs interagissent avec le site Web. Ces cookies aident à fournir des informations sur le nombre de visiteurs, le taux de rebond, la source de trafic, etc.</p>
                 </div>
             </div>
 

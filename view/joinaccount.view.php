@@ -23,8 +23,12 @@
 
         <form class="cgu">
             <div class="cgu-checkbox">
-                <label class="cgu-line"><input type="checkbox" name="read" checked> J’ai lu et j’accepte les CGU</label>
-                <label class="cgu-line"><input type="checkbox" name="necessary" checked disabled> <strong>Cookies nécessaires</strong></label>
+                <label class="cgu-line"><input type="checkbox" name="read"> J’ai lu et j’accepte les CGU</label>
+                <label class="cgu-line"><input type="checkbox" name="Essentiels" > <strong>Cookies Essentiels (Requis)</strong></label>
+                <label class="cgu-line"><input type="checkbox" name="Préference" > <strong>Cookies Préference</strong></label>
+                <label class="cgu-line"><input type="checkbox" name="Statistiques" > <strong>Cookies Statistiques</strong></label>
+                <label class="cgu-line"><input type="checkbox" name="Marketing" > <strong>Cookies Marketing</strong></label>
+                <label class="cgu-line"><input type="checkbox" name="Analytique"> <strong>Cookies Analytique</strong></label>
                 </div>
 
             <div class="cgu-buttons">

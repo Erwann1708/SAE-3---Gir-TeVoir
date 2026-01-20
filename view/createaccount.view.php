@@ -76,22 +76,27 @@
 
             <label class="cgu-line">
                 <input type="checkbox" name="necessary" required>
-                <strong>Accepter les cookies nécessaires * : </strong>Fonctions de base du site.
+                <strong>Accepter les cookies Essentiels * : </strong>Fonctions de base du site.
             </label>
 
             <label class="cgu-line">
                 <input type="checkbox" name="functional">
-                <strong>Accepter les cookies fonctionnels : </strong>Fonctionnalités avancées.
+                <strong>Accepter les cookies de préferences : </strong>Fonctionnalités avancées.
             </label>
 
             <label class="cgu-line">
                 <input type="checkbox" name="performance">
-                <strong>Accepter les cookies de performances : </strong>Analyse des performances.
+                <strong>Accepter les cookies de Statistiques : </strong>Analyse des performances.
             </label>
 
             <label class="cgu-line">
                 <input type="checkbox" name="ads">
-                <strong>Accepter les cookies de publicité :</strong> Publicités personnalisées.
+                <strong>Accepter les cookies de Marketing :</strong> Publicités personnalisées.
+            </label>
+
+            <label class="cgu-line">
+                <input type="checkbox" name="ads">
+                <strong>Accepter les cookies Analytique :</strong> Données de fonctionnement.
             </label>
         </div>
       </div>
