@@ -66,27 +66,27 @@
 
             <label class="cgu-line">
                 <input type="checkbox" name="necessary" id="input-necessary" required>
-                <strong>Accepter les cookies Essentiels * : </strong>Fonctions de base du site.
+                <strong>Accepter les cookies Essentiels * : </strong>Ces cookies sont strictement nécessaires au fonctionnement du site et ne peuvent pas être désactivés.
             </label>
 
             <label class="cgu-line">
                 <input type="checkbox" name="functional" id="input-functional">
-                <strong>Accepter les cookies de préferences : </strong>Fonctionnalités avancées.
+                <strong>Accepter les cookies de préferences : </strong>Permet au site de retenir des informations qui modifient la manière dont le site se comporte (langue, région, couleur).
             </label>
 
             <label class="cgu-line">
                 <input type="checkbox" name="performance" id="input-statistics">
-                <strong>Accepter les cookies de Statistiques : </strong>Analyse des performances.
+                <strong>Accepter les cookies de Statistiques : </strong>Aident à comprendre comment les visiteurs interagissent avec le site via la collecte d'infos anonymes.
             </label>
 
             <label class="cgu-line">
                 <input type="checkbox" name="ads" id="input-marketing">
-                <strong>Accepter les cookies de Marketing :</strong> Publicités personnalisées.
+                <strong>Accepter les cookies de Marketing :</strong>Utilisés pour afficher des publicités pertinentes pour l'utilisateur.
             </label>
 
             <label class="cgu-line">
                 <input type="checkbox" name="analytics" id="input-analytics">
-                <strong>Accepter les cookies Analytique :</strong> Données de fonctionnement.
+                <strong>Accepter les cookies Analytique :</strong>Fournissent des informations sur les métriques du nombre de visiteurs, le taux de rebond, etc.
             </label>
         </div>
       </div>

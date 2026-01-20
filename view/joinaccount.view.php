@@ -12,33 +12,6 @@
       include_once(__DIR__ . '/menuSimple.view.php'); 
    ?>
 <body>
-  
-  <article id="cookie">
-    <div id="popup">
-        <h2>Choix des cookies</h2>
-        <p>
-        Le site internet <strong>GIR &amp; te voir</strong> souhaite utiliser vos données...
-        <a href="/view/CGU.view.php" target="_blank">conditions générales d'utilisation</a>.
-        </p>
-
-        <form class="cgu">
-            <div class="cgu-checkbox">
-                <label class="cgu-line"><input type="checkbox" name="read"> J’ai lu et j’accepte les CGU</label>
-                <label class="cgu-line"><input type="checkbox" name="Essentiels" id="join-essential" required> <strong>Cookies Essentiels (Requis)</strong></label>
-                
-                <label class="cgu-line"><input type="checkbox" name="Préference" id="join-functional"> <strong>Cookies Préference</strong></label>
-                <label class="cgu-line"><input type="checkbox" name="Statistiques" id="join-statistics"> <strong>Cookies Statistiques</strong></label>
-                <label class="cgu-line"><input type="checkbox" name="Marketing" id="join-marketing"> <strong>Cookies Marketing</strong></label>
-                <label class="cgu-line"><input type="checkbox" name="Analytique" id="join-analytics"> <strong>Cookies Analytique</strong></label>
-            </div>
-
-            <div class="cgu-buttons">
-                <button type="button" class="btn-primary" onclick="saveJoinCookies()">Valider</button>
-                <button type="button" class="btn-refuse" onclick="refuseJoinCookies()">Refuser</button>
-            </div>
-        </form>
-    </div>
-  </article>
 
   <div class="container">
     <h1 class="title">GIR &amp; te voir</h1>
@@ -74,7 +47,47 @@
         <span class="icon">🔒</span>
         <input type="password" name="mdp_confirm" placeholder="Confirmer le mot de passe" required>
       </div>
-        
+      <div class="consent-section">
+        <h3>Choix des cookies et CGU</h3>
+        <p>
+          Le site <strong>GIR &amp; te voir</strong> souhaite utiliser vos données pour le fonctionnement de l'application. 
+          Consultez les <a href="../controler/legal.ctrl.php?page=cgu" target="_blank" id="link-cgu" style="color:blue; text-decoration:underline;">conditions générales d'utilisation</a>.
+        </p>
+
+        <div class="cgu-checkbox">
+            <label class="cgu-line cgu-disabled" id="label-cgu" title="Veuillez cliquer sur le lien CGU ci-dessus pour activer cette case">
+                <input type="checkbox" name="read_cgu" id="check-cgu" required disabled>
+                J’ai lu et j’accepte les CGU *
+            </label>
+
+            <label class="cgu-line">
+                <input type="checkbox" name="necessary" id="input-necessary" required>
+                <strong>Accepter les cookies Essentiels * : </strong>Ces cookies sont strictement nécessaires au fonctionnement du site et ne peuvent pas être désactivés.
+            </label>
+
+            <label class="cgu-line">
+                <input type="checkbox" name="functional" id="input-functional">
+                <strong>Accepter les cookies de préferences : </strong>Permet au site de retenir des informations qui modifient la manière dont le site se comporte (langue, région, couleur).
+            </label>
+
+            <label class="cgu-line">
+                <input type="checkbox" name="performance" id="input-statistics">
+                <strong>Accepter les cookies de Statistiques : </strong>Aident à comprendre comment les visiteurs interagissent avec le site via la collecte d'infos anonymes.
+            </label>
+
+            <label class="cgu-line">
+                <input type="checkbox" name="ads" id="input-marketing">
+                <strong>Accepter les cookies de Marketing :</strong> Utilisés pour afficher des publicités pertinentes pour l'utilisateur.
+            </label>
+
+            <label class="cgu-line">
+                <input type="checkbox" name="analytics" id="input-analytics">
+                <strong>Accepter les cookies Analytique :</strong>Fournissent des informations sur les métriques du nombre de visiteurs, le taux de rebond, etc.
+            </label>
+        </div>
+      </div>  
+
+
       <button class="btn primary" type="submit">S’inscrire</button>
 
     </form>
@@ -84,34 +97,33 @@
 
   <script src="../js/popUp.view.js"></script>
   
-  <script>
-      function saveJoinCookies() {
-          // On vérifie si les essentiels sont cochés (normalement oui car 'required' bloque le form, mais sécurité en plus)
-          const essential = document.getElementById('join-essential');
-          if(!essential.checked) {
-              alert("Vous devez accepter les cookies essentiels pour continuer.");
-              return;
-          }
+<script>
+      document.addEventListener('DOMContentLoaded', function() {
+          // Gestion CGU
+          const link = document.getElementById('link-cgu');
+          const checkbox = document.getElementById('check-cgu');
+          const label = document.getElementById('label-cgu');
 
-          localStorage.setItem('cookie-necessary', essential.checked);
-          localStorage.setItem('cookie-functional', document.getElementById('join-functional').checked);
-          localStorage.setItem('cookie-statistics', document.getElementById('join-statistics').checked);
-          localStorage.setItem('cookie-marketing', document.getElementById('join-marketing').checked);
-          localStorage.setItem('cookie-analytics', document.getElementById('join-analytics').checked);
-          localStorage.setItem('cookie_consent_date', new Date().toISOString());
-          
-          document.getElementById('cookie').style.display='none';
-      }
+          link.addEventListener('click', function() {
+              checkbox.disabled = false;
+              label.classList.remove('cgu-disabled');
+              label.style.cursor = 'pointer';
+              label.removeAttribute('title');
+          });
 
-      function refuseJoinCookies() {
-          localStorage.setItem('cookie-functional', false);
-          localStorage.setItem('cookie-statistics', false);
-          localStorage.setItem('cookie-marketing', false);
-          localStorage.setItem('cookie-analytics', false);
-          localStorage.setItem('cookie_consent_date', new Date().toISOString());
+          // SYNC COOKIES : On sauvegarde dans le localStorage lors de la soumission
+          const form = document.getElementById('signup-form');
+          form.addEventListener('submit', function() {
+              // On sauvegarde aussi les essentiels car maintenant l'utilisateur a le choix
+              localStorage.setItem('cookie-necessary', document.getElementById('input-necessary').checked);
           
-          document.getElementById('cookie').style.display='none';
-      }
+              localStorage.setItem('cookie-functional', document.getElementById('input-functional').checked);
+              localStorage.setItem('cookie-statistics', document.getElementById('input-statistics').checked);
+              localStorage.setItem('cookie-marketing', document.getElementById('input-marketing').checked);
+              localStorage.setItem('cookie-analytics', document.getElementById('input-analytics').checked);
+              localStorage.setItem('cookie_consent_date', new Date().toISOString());
+          });
+      });
   </script>
 
   <?php include_once(__DIR__ . '/waves.view.php'); ?>
