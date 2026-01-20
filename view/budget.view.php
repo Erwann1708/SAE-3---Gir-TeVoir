@@ -178,7 +178,7 @@
 
                 <section class="projects-section">
                     <div class="projects-header" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
-                        <h3 style="margin:0; color:#2c3e50;">Mes Projets <i class="fa-solid fa-bullseye"></i></h3>
+                        <h3 style="margin:0; color:#2c3e50;">Mes investissements <i class="fa-solid fa-bullseye"></i></h3>
                         <button class="btn-add-mini" onclick="document.getElementById('modalProjet').showModal()"><i class="fa-solid fa-plus"></i></button>
                     </div>
                     <div class="projects-grid">
@@ -218,7 +218,7 @@
                                 </div>
                             <?php endforeach; ?>
                         <?php else: ?>
-                            <p style="color:#95a5a6; font-style:italic; text-align:center;">Aucun projet en cours.</p>
+                            <p style="color:#95a5a6; font-style:italic; text-align:center;">Aucun investissement en cours.</p>
                         <?php endif; ?>
                     </div>
                 </section>

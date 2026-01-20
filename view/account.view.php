@@ -157,7 +157,7 @@
                         <button type="button" class="btn-add-member" onclick="openInviteModal('AUTRE')">Ajouter</button>
                     </div>
                     <div class="add-row">
-                        <span>Ajouter un aidé</span>
+                        <span>Ajouter l'aidé</span>
                         <button type="button" class="btn-add-member" onclick="openInviteModal('AIDE')">Ajouter</button>
                     </div>
                 </div>

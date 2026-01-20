@@ -17,18 +17,6 @@ try {
 
     $parent_id = isset($_GET['dossier_id']) ? intval($_GET['dossier_id']) : 0;
 
-    // bouton "renommer"
-    /*if (isset($_GET['renommer_id']) && isset($_GET['nouveau_nom'])) {
-        $id = intval($_GET['renommer_id']);
-        $nouveauNom = htmlspecialchars($_GET['nouveau_nom']);
-        $table = ($_GET['type'] === 'dossier') ? 'dossier' : 'fichier';
-        $pk = ($table === 'dossier') ? 'dossier_id' : 'fichier_id';
-        $dal->prepare("UPDATE $table SET nom = ? WHERE $pk = ?")->execute([$nouveauNom, $id]);
-        header("Location: document.ctrl.php?dossier_id=$parent_id");
-        $_SESSION['feedback'] = ["Renommé avec succès", "success"];
-        exit();
-    }*/
-
 // bouton "renommer"
 if (isset($_GET['renommer_id']) && isset($_GET['nouveau_nom'])) {
 
@@ -38,7 +26,7 @@ if (isset($_GET['renommer_id']) && isset($_GET['nouveau_nom'])) {
 
     if ($type === 'fichier') {
 
-        // 1️⃣ récupérer l'ancien nom
+        // récup l'ancien nom
         $stmt = $dal->prepare("SELECT nom FROM fichier WHERE fichier_id = ?");
         $stmt->execute([$id]);
         $fichier = $stmt->fetch(PDO::FETCH_ASSOC);
@@ -46,16 +34,16 @@ if (isset($_GET['renommer_id']) && isset($_GET['nouveau_nom'])) {
         if ($fichier) {
             $ancienNom = $fichier['nom'];
 
-            $ancienChemin = __DIR__ . "/../view/uploads/" . $ancienNom;
-            $nouveauChemin = __DIR__ . "/../view/uploads/" . $nouveauNom;
+            $ancienChemin = __DIR__ . "/../view/uploads/$idFamille/" . $ancienNom;
+            $nouveauChemin = __DIR__ . "/../view/uploads/$idFamille/" . $nouveauNom;
 
-            // 2️⃣ renommer le fichier sur le disque
+            //renommer le fichier sur le disque
             if (file_exists($ancienChemin)) {
                 rename($ancienChemin, $nouveauChemin);
             }
         }
 
-        // 3️⃣ mettre à jour la base
+        //mettre à jour la base
         $dal->prepare("UPDATE fichier SET nom = ? WHERE fichier_id = ?")
             ->execute([$nouveauNom, $id]);
 
@@ -87,7 +75,7 @@ if (isset($_GET['renommer_id']) && isset($_GET['nouveau_nom'])) {
         }
 
         // Construction du chemin réel
-        $chemin = __DIR__ . "/../view/uploads/" . $res['nom'];
+        $chemin = __DIR__ . "/../view/uploads/$idFamille/" . $res['nom'];
 
         // Vérification que le fichier existe sur le serveur
         if (!file_exists($chemin)) {
@@ -151,7 +139,7 @@ if (isset($_GET['renommer_id']) && isset($_GET['nouveau_nom'])) {
     if (isset($_FILES['fichier_upload']) && $_FILES['fichier_upload']['error'] === 0) {
         $nomFich = $_FILES['fichier_upload']['name'];
         $dao->saveFichierInDossier($nomFich, $parent_id, $idFamille, $idUtilisateur);
-        move_uploaded_file($_FILES['fichier_upload']['tmp_name'], __DIR__ . "/../view/uploads/" . $nomFich);
+        move_uploaded_file($_FILES['fichier_upload']['tmp_name'], __DIR__ . "/../view/uploads/$idFamille/" . $nomFich);
         header("Location: document.ctrl.php?dossier_id=$parent_id");
         $_SESSION['feedback'] = ["Fichier téléversé avec succès", "success"];
         exit();

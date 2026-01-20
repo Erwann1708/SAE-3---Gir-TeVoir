@@ -52,7 +52,7 @@
     <div class="faq-item">
         <button class="faq-question">Comment inviter un proche à rejoindre ma famille GIR & te voir ?</button>
         <div class="faq-answer">
-            <p>Pour créer ajouter un membre dans votre famille vous devez l'inviter dans l'onglet "Mon compte" puis "Ajouter un membre". Entrez son adresse mail et il recevra un code de famille à rentrer lors de l'inscription. Une fois l'inscription validée, il apparaitra automatiquement dans votre famille.</p>
+            <p>Pour ajouter un membre dans votre famille vous devez l'inviter dans l'onglet "Mon compte" puis "Ajouter un membre". Entrez son adresse mail et il recevra un code de famille à rentrer lors de l'inscription. Une fois l'inscription validée, il apparaîtra automatiquement dans votre famille.</p>
         </div>
     </div>
 
