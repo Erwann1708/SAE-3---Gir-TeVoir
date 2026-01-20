@@ -11,10 +11,18 @@ require_once(__DIR__ . '/../model/BudgetDAO.php');
 require_once(__DIR__ . '/../model/DepenseDAO.php');
 require_once(__DIR__ . '/../model/Depense.class.php');
 
-if (!isset($_SESSION['utilisateur_id'])) {
-    $_SESSION['utilisateur_id'] = 1;
-    $_SESSION['famille_id'] = 1; 
-    $_SESSION['prenom'] = "Testeur";
+// --- 1. VÉRIFICATION DE LA CONNEXION (Nom corrigé : user_id) ---
+if (!isset($_SESSION['user_id'])) {
+    header('Location: login.ctrl.php');
+    exit();
+}
+
+// --- 2. VÉRIFICATION DE LA FAMILLE ---
+// Si l'utilisateur est connecté mais n'a pas de famille sélectionnée, 
+// on l'envoie choisir sa famille (sinon la page Aides va planter).
+if (!isset($_SESSION['famille_id'])) {
+    header('Location: choixFamille.ctrl.php'); // Ou createaccount si c'est la suite logique
+    exit();
 }
 
 $view = new View();
@@ -22,8 +30,9 @@ $aideDao = new AideDAO();
 $budgetDao = new BudgetDAO();
 $depenseDao = new DepenseDAO();
 
+// --- CORRECTION DES VARIABLES ICI AUSSI ---
 $familleId = $_SESSION['famille_id']; 
-$userId = $_SESSION['utilisateur_id'];
+$userId = $_SESSION['user_id']; // C'était 'utilisateur_id' avant
 
 $action = $_POST['action'] ?? $_GET['action'] ?? 'list';
 
@@ -34,7 +43,6 @@ switch ($action) {
         $nomAide = $_POST['nom_aide'] ?? '';
         
         if (!empty($nomAide)) {
-            // On récupère le statut ('success', 'duplicate', 'error')
             $result = $aideDao->suivreAide($nomAide, $familleId);
             echo $result; 
         } else {
@@ -148,6 +156,30 @@ switch ($action) {
         header('Location: aides.ctrl.php');
         exit();
 
+    // --- CRÉATION MANUELLE D'AIDE ---
+    case 'create_custom':
+        $nom = $_POST['nom_aide'];
+        $desc = $_POST['description'] ?? '';
+        $lien = $_POST['lien'] ?? '';
+        $docs = $_POST['documents'] ?? '';
+
+        if (!empty($nom)) {
+            $result = $aideDao->creerAidePersonnalisee($nom, $desc, $lien, $docs, $familleId);
+            
+            if ($result === 'success') {
+                $_SESSION['feedback'] = ["Aide personnalisée créée avec succès", "success"];
+            } elseif ($result === 'duplicate') {
+                $_SESSION['feedback'] = ["Cette aide est déjà dans votre liste", "warning"];
+            } else {
+                $_SESSION['feedback'] = ["Erreur lors de la création", "error"];
+            }
+        } else {
+            $_SESSION['feedback'] = ["Le nom de l'aide est obligatoire", "error"];
+        }
+        
+        header('Location: aides.ctrl.php');
+        exit();
+
     // --- RAPPEL MANUEL ---
     case 'create_rappel':
         $aideId = $_POST['aide_id'];
@@ -181,7 +213,7 @@ switch ($action) {
         header('Location: aides.ctrl.php');
         exit();
 
-    // --- LISTE ---
+    // --- LISTE (Défaut) ---
     default:
         $mesAides = $aideDao->getAidesSuivies($familleId);
         foreach ($mesAides as &$aide) {
@@ -192,7 +224,7 @@ switch ($action) {
         $view->display('aides.view.php');
         break;
 
-        // --- VISUALISATION (OUVERTURE DANS LE NAVIGATEUR) ---
+    // --- VISUALISATION ---
     case 'view_file':
         $fichierId = $_GET['id'];
         $fichier = $aideDao->getFichierById($fichierId);
@@ -200,7 +232,6 @@ switch ($action) {
         if ($fichier) {
             $chemin = __DIR__ . '/../view/uploads/' . $fichier['nom_stocke'];
             if (file_exists($chemin)) {
-                // Détection du type MIME pour que le navigateur sache quoi afficher
                 $ext = strtolower(pathinfo($chemin, PATHINFO_EXTENSION));
                 $mimeType = 'application/octet-stream'; 
                 
@@ -215,29 +246,6 @@ switch ($action) {
                 exit();
             }
         }
-        die("Fichier introuvable ou format non supporté.");
-
-        case 'create_custom':
-        $nom = $_POST['nom_aide'];
-        $desc = $_POST['description'] ?? '';
-        $lien = $_POST['lien'] ?? '';
-        $docs = $_POST['documents'] ?? '';
-
-        if (!empty($nom)) {
-            $result = $aideDao->creerAidePersonnalisee($nom, $desc, $lien, $docs, $familleId);
-            
-            if ($result === 'success') {
-                $_SESSION['feedback'] = ["Aide personnalisée créée avec succès", "success"];
-            } elseif ($result === 'duplicate') {
-                $_SESSION['feedback'] = ["Cette aide est déjà dans votre liste", "warning"];
-            } else {
-                $_SESSION['feedback'] = ["Erreur lors de la création", "error"];
-            }
-        } else {
-            $_SESSION['feedback'] = ["Le nom de l'aide est obligatoire", "error"];
-        }
-        
-        header('Location: aides.ctrl.php');
-        exit();
+        die("Fichier introuvable.");
 }
 ?>

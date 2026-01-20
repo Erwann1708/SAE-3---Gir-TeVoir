@@ -1,14 +1,19 @@
 <?php
+// On démarre la session
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
 
 // Inclusion du framework
 include_once(__DIR__."/../framework/view.class.php");
 
-//
-// Construction de la vue
-//
-
 $view = new View();
 
+// ---  RECUPERATION DES DONNÉES ---
+$savedData = isset($_SESSION['quiz_data']) ? $_SESSION['quiz_data'] : [];
+$view->assign('savedData', $savedData);
+// --------------------------------------------------
+
 //Charge la vue
-$view->display("question.view.php")
+$view->display("question.view.php");
 ?>
