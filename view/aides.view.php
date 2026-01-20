@@ -218,7 +218,7 @@
                 <label>Documents requis (séparés par des virgules)</label>
                 <input type="text" name="documents" placeholder="Ex: RIB, Carte d'identité, Facture">
 
-                <label>Lien officiel (facultatif)</label>
+                <label>Lien officiel </label>
                 <input type="url" name="lien" placeholder="https://...">
 
                 <div style="display:flex; justify-content:space-between; margin-top:20px;">

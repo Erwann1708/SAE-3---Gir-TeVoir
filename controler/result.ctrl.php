@@ -1,4 +1,8 @@
 <?php
+// On démarre la session si ce n'est pas déjà fait
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
 
 include_once(__DIR__."/../framework/view.class.php");
 
@@ -7,10 +11,15 @@ if ($_SERVER["REQUEST_METHOD"] != "POST") {
     exit;
 }
 
+// --- MODIFICATION ICI : SAUVEGARDE EN SESSION ---
+$_SESSION['quiz_data'] = $_POST;
+// -----------------------------------------------
+
 $q1_accompagne = $_POST['aidant1'] ?? 'non';
 $q2_non_pro    = $_POST['sub-q1_1'] ?? 'non';
 $q3_quotidien  = $_POST['sub-q1_2'] ?? 'non';
 
+// ... (Le reste de ton code pour les calculs reste identique) ...
 $fonction      = $_POST['fonction'] ?? 'non'; 
 $age           = isset($_POST['user_age']) ? intval($_POST['user_age']) : 0;
 $pays          = $_POST['pays'] ?? '';
@@ -20,35 +29,33 @@ $logement      = $_POST['user_logement'] ?? '';
 $gir           = isset($_POST['user_Gir']) ? intval($_POST['user_Gir']) : 0;
 $frais         = $_POST['frais'] ?? 'non';
 
-
 $isSituationReguliere = ($nationalite === 'France') || ($nationalite === 'autreNat' && $titreSejour === 'oui');
 
 // --- Statut Aidant ---
 $isAidant = ($q1_accompagne === 'oui' && $q2_non_pro === 'oui' && $q3_quotidien === 'oui');
 
-// --- APA (Allocation Personnalisée d'Autonomie) ---
+// --- APA ---
 $eligibleLogementAPA = in_array($logement, ['domPerso', 'proche', 'autonomie']);
 $eligibleGirAPA      = ($gir >= 1 && $gir <= 4);
 $isApaEligible       = ($age >= 60 && $pays === 'France' && $isSituationReguliere && $eligibleLogementAPA && $eligibleGirAPA);
 
-// --- ASH (Aide Sociale à l'Hébergement) ---
+// --- ASH ---
 $eligibleLogementASH     = in_array($logement, ['ephad', 'autonomie']);
 $ressourcesInsuffisantes = ($frais === 'oui');
 $isAshEligible           = ($age >= 65 && $pays === 'France' && $isSituationReguliere && $eligibleLogementASH && $ressourcesInsuffisantes);
 
-// --- AJPA (Allocation Journalière du Proche Aidant) ---
+// --- AJPA ---
 $isAjpaEligible = ($isAidant && $fonction === 'oui' && $gir >= 1 && $gir <= 4);
 
 // --- Ma Prime Adapt' ---
 $isPrimeAdaptEligible = ($age >= 70);
 
-// --- APL (Aide Personnalisée au Logement) ---
+// --- APL ---
 $eligibleLogementAPL = in_array($logement, ['domPerso', 'proche']);
 $isAplEligible       = ($pays === 'France' && $isSituationReguliere && $eligibleLogementAPL);
 
 // --- Aides aux Vacances / Répit ---
 $isVacancesEligible = $isAidant;
-
 
 $view = new View();
 

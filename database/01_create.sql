@@ -71,7 +71,7 @@ CREATE TABLE aide (
     nom VARCHAR(100),
     description TEXT,
     lien VARCHAR(255),
-    document_requis VARCHAR(255),
+    document_requis TEXT,
     date_fin_validite DATE,
     montant NUMERIC(10,2)
 );
