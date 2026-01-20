@@ -1,12 +1,15 @@
 <?php
 // controler/login.ctrl.php
-
+ini_set('display_errors', 1);
+ini_set('display_startup_errors', 1);
+error_reporting(E_ALL);
 session_start();
 
 require_once(__DIR__."/../framework/view.class.php");
 require_once(__DIR__."/../model/Application.class.php");
 require_once(__DIR__."/../model/Utilisateur.class.php");
 require_once(__DIR__."/../model/UtilisateurDAO.php");
+require_once(__DIR__."/../model/FDAO.php");
 
 $view = new View();
 $app = Application::getInstance();
@@ -49,8 +52,27 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 setcookie("user_email", $mail, time() + (30 * 24 * 3600), "/");
             }
 
-            // Redirection vers le choix de famille
-            header("Location: choixFamille.ctrl.php");
+            // Récupération du rôle depuis la table membre_famille
+            $familleDao = new FamilleDAO();
+            $familles = $familleDao->getToutesLesFamilles($user->getId());
+            
+            // On vérifie si l'utilisateur a au moins une famille
+            if (!empty($familles)) {
+                // On prend la première famille (un utilisateur AUTRE n'en a normalement qu'une)
+                $role = $familles[0]['role'];
+                $_SESSION['role'] = $role; // Stockage du rôle en session
+                
+                // Si l'utilisateur a le rôle 'AUTRE', on le redirige directement vers la page d'ajout de dépenses
+                if ($role === 'AUTRE') {
+                    header("Location: ajout_depense_solo.ctrl.php");
+                } else {
+                    // Sinon, on le redirige vers le choix de famille
+                    header("Location: choixFamille.ctrl.php");
+                }
+            } else {
+                // Cas où l'utilisateur n'a pas de famille (normalement ne devrait pas arriver)
+                header("Location: choixFamille.ctrl.php");
+            }
             exit();
         } else {
             // CAS 3 : Mot de passe incorrect (ou compte inactif selon votre logique Application::authentifier)
