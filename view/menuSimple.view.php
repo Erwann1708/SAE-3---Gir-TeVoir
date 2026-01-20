@@ -3,6 +3,7 @@
     background-color: #6c5ce7;
     height: 60px;
     display: flex;
+    justify-content: space-between;
     align-items: center;
     padding: 0 15px;
     position: fixed;
@@ -11,6 +12,21 @@
     width: 100%;
     z-index: 10000;
     box-sizing: border-box;
+}
+
+.simple-header .logout-btn {
+    color: white;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 15px;
+    border-radius: 5px;
+    transition: background-color 0.2s;
+}
+
+.simple-header .logout-btn:hover {
+    background-color: rgba(255, 255, 255, 0.2);
 }
 
 .simple-header .brand {
@@ -67,4 +83,9 @@ body {
             <?php echo $pageTitle ?? 'GIR & te voir'; ?>
         </h1>
     </a>
+    <?php if (isset($isAjoutDepenseSolo) && $isAjoutDepenseSolo): ?>
+        <a href="/view/login.view.php" class="logout-btn">
+            <i class="fas fa-sign-out-alt"></i> Déconnexion
+        </a>
+    <?php endif; ?>
 </header>

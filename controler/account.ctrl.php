@@ -28,6 +28,28 @@ $isAdminSession = (isset($_SESSION['role_famille']) && $_SESSION['role_famille']
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
 
     // ----------------------------------------------------------------
+    // ACTION : SUPPRESSION DE COMPTE
+    // ----------------------------------------------------------------
+    if ($_POST['action'] === 'supprimer_compte') {
+        try {
+            // Supprimer d'abord les données liées à l'utilisateur
+            $success = $userDao->delete($userId);
+            
+            if ($success) {
+                // Déconnexion et redirection
+                session_destroy();
+                header('Location: /view/login.view.php?compte_supprime=1');
+                exit();
+            } else {
+                $_SESSION['feedback'] = ["Une erreur est survenue lors de la suppression du compte.", "error"];
+            }
+        } catch (Exception $e) {
+            error_log("Erreur suppression compte: " . $e->getMessage());
+            $_SESSION['feedback'] = ["Une erreur est survenue lors de la suppression du compte.", "error"];
+        }
+    }
+
+    // ----------------------------------------------------------------
     // ACTION 1 : INVITATION (SECURISÉE)
     // ----------------------------------------------------------------
     if ($_POST['action'] === 'invite') {
@@ -96,13 +118,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
     // ACTION 2 : SUPPRESSION COMPTE
     // ----------------------------------------------------------------
     elseif ($_POST['action'] === 'supprimer_compte') {
-        if ($userDao->delete($userId)) {
-            session_destroy();
-            header("Location: ../index.php"); 
-            exit();
-        } else {
-            $_SESSION['feedback'] = ["Erreur technique lors de la suppression du compte.", "error"];
-        }
+        // Suppression de compte déplacée vers le haut
     }
 
     // ----------------------------------------------------------------
