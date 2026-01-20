@@ -306,7 +306,7 @@
                 </select>
                 <div class="modal-actions">
                     <button type="button" class="btn-cancel" onclick="document.getElementById('modalDepense').close()">Annuler</button>
-                    <button type="submit" class="btn-confirm" style="background:#e74c3c">Valider</button>
+                    <button type="submit" class="btn-confirm" >Ajouter</button>
                 </div>
             </form>
         </dialog>
@@ -325,7 +325,7 @@
                 </select>
                 <div class="modal-actions">
                     <button type="button" class="btn-cancel" onclick="document.getElementById('modalRevenu').close()">Annuler</button>
-                    <button type="submit" class="btn-confirm" style="background:#2ecc71">Ajouter</button>
+                    <button type="submit" class="btn-confirm">Ajouter</button>
                 </div>
             </form>
         </dialog>
