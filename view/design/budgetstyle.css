@@ -357,12 +357,50 @@ dialog::backdrop { background: rgba(0, 0, 0, 0.6); backdrop-filter: blur(3px); }
 
 @keyframes fadeIn { from { opacity: 0; transform: translate(-50%, -45%); } to { opacity: 1; transform: translate(-50%, -50%); } }
 
-/* Messages Flash */
+/* Messages Feedback */
 .flash {
-    position: fixed; top: 100px; left: 50%; transform: translateX(-50%);
-    padding: 12px 30px; border-radius: 50px;
-    color: white; font-weight: 600;
-    z-index: 10000; box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    position: fixed;
+    top: 100px; left: 50%;
+    transform: translateX(-50%);
+    padding: 12px 30px;
+    border-radius: 50px;
+    color: white;
+    font-weight: 600;
+    z-index: 10000;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    opacity: 1;
+    transition: opacity 0.5s ease, transform 0.5s ease;
 }
+
+.flash.fade-out {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-20px); /* optionnel : monte légèrement */
+}
+
 .flash.success { background-color: #00b894; }
 .flash.error { background-color: #ff7675; }
+
+
+@media (min-width: 1024px) {
+    body { padding-top: 80px; }
+
+    .dashboard-grid {
+        display: grid;
+        grid-template-columns: 1.3fr 0.7fr; 
+        gap: 30px;
+        align-items: start;
+    }
+
+    .col-left { gap: 30px; }
+
+    .budget-actions { justify-content: center; } 
+
+    .btn-budget { max-width: 200px; } /* Garde une taille raisonnable sur grand écran */
+
+    .balance-circle { width: 220px; height: 220px; margin: 0 auto; }
+
+    .history-body { max-height: 400px !important; }
+}
+
+
+

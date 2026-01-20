@@ -6,11 +6,12 @@
     <title>Vos aides - GIR & te voir</title>
     <link rel="stylesheet" href="../view/design/aidestyle.css?v=<?php echo time(); ?>">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="icon" type="image/png" href="../view/img/logo_app.png">
 </head>
 <body>
 
     <?php 
-      $pageTitle = "Vos aides"; 
+      $pageTitle = "GIR & te voir"; 
       include_once(__DIR__ . '/menu.view.php'); 
     ?>
 
@@ -32,11 +33,11 @@
         <div id="section-liste">
             <section class="intro-card">
                 <div class="intro-content">
+                    <img src="https://cdn-icons-png.flaticon.com/512/2907/2907150.png" alt="Papier" class="intro-img">
                     <div>
                         <h3>Suivez vos demandes d’aides sans difficulté !</h3>
                         <p style="opacity:0.9; font-size:0.9rem;">De la demande à la réception, gardez le fil de vos démarches.</p>
                     </div>
-                    <img src="https://cdn-icons-png.flaticon.com/512/2907/2907150.png" alt="Papier" class="intro-img">
                 </div>
             </section>
 

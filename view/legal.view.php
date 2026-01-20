@@ -6,6 +6,7 @@
     <title><?php echo $pageTitle; ?> - GIR & te voir</title>
     <link rel="stylesheet" href="../view/design/aidestyle.css"> 
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="icon" type="image/png" href="../view/img/logo_app.png">
     
     <style>
         .legal-container {
