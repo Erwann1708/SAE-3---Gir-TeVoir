@@ -24,7 +24,7 @@
         <form class="cgu">
             <div class="cgu-checkbox">
                 <label class="cgu-line"><input type="checkbox" name="read"> J’ai lu et j’accepte les CGU</label>
-                <label class="cgu-line"><input type="checkbox" name="Essentiels" checked disabled> <strong>Cookies Essentiels (Requis)</strong></label>
+                <label class="cgu-line"><input type="checkbox" name="Essentiels" id="join-essential" required> <strong>Cookies Essentiels (Requis)</strong></label>
                 
                 <label class="cgu-line"><input type="checkbox" name="Préference" id="join-functional"> <strong>Cookies Préference</strong></label>
                 <label class="cgu-line"><input type="checkbox" name="Statistiques" id="join-statistics"> <strong>Cookies Statistiques</strong></label>
@@ -86,6 +86,14 @@
   
   <script>
       function saveJoinCookies() {
+          // On vérifie si les essentiels sont cochés (normalement oui car 'required' bloque le form, mais sécurité en plus)
+          const essential = document.getElementById('join-essential');
+          if(!essential.checked) {
+              alert("Vous devez accepter les cookies essentiels pour continuer.");
+              return;
+          }
+
+          localStorage.setItem('cookie-necessary', essential.checked);
           localStorage.setItem('cookie-functional', document.getElementById('join-functional').checked);
           localStorage.setItem('cookie-statistics', document.getElementById('join-statistics').checked);
           localStorage.setItem('cookie-marketing', document.getElementById('join-marketing').checked);

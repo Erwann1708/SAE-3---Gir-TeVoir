@@ -65,7 +65,7 @@
             </label>
 
             <label class="cgu-line">
-                <input type="checkbox" name="necessary" required disabled>
+                <input type="checkbox" name="necessary" id="input-necessary" required>
                 <strong>Accepter les cookies Essentiels * : </strong>Fonctions de base du site.
             </label>
 
@@ -114,6 +114,9 @@
           // SYNC COOKIES : On sauvegarde dans le localStorage lors de la soumission
           const form = document.getElementById('signup-form');
           form.addEventListener('submit', function() {
+              // On sauvegarde aussi les essentiels car maintenant l'utilisateur a le choix
+              localStorage.setItem('cookie-necessary', document.getElementById('input-necessary').checked);
+          
               localStorage.setItem('cookie-functional', document.getElementById('input-functional').checked);
               localStorage.setItem('cookie-statistics', document.getElementById('input-statistics').checked);
               localStorage.setItem('cookie-marketing', document.getElementById('input-marketing').checked);
