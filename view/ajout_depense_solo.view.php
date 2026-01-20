@@ -10,6 +10,12 @@
     <link rel="icon" type="image/png" href="/view/img/logo_app.png">
     
     <style>
+        /* Style pour le bouton de suppression de compte */
+        #btnSupprimerCompte:hover {
+            background-color: #c0392b !important;
+            text-decoration: none;
+        }
+        
         /* CORRECTION CRUCIALE : Le box-sizing global empêche le décalage des inputs */
         *, *::before, *::after {
             box-sizing: border-box;
@@ -179,6 +185,7 @@
 </head>
 <body>
     <?php 
+    $isAjoutDepenseSolo = true; // Variable pour indiquer que nous sommes sur la page d'ajout de dépense solo
     if(file_exists(__DIR__ . '/menuSimple.view.php')){
         include_once(__DIR__ . '/menuSimple.view.php'); 
     }  
@@ -227,6 +234,73 @@
             </form>
         </div>
         
+        <?php if (isset($isAjoutDepenseSolo) && $isAjoutDepenseSolo): ?>
+        <!-- Bouton de déconnexion en haut -->
+        <div style="text-align: right; margin-bottom: 20px;">
+            <a href="/view/login.view.php" class="logout-btn" style="display: inline-flex; align-items: center; gap: 8px; padding: 8px 15px; background-color: #6c5ce7; color: white; text-decoration: none; border-radius: 5px; font-size: 0.9em;">
+                <i class="fas fa-sign-out-alt"></i> Déconnexion
+            </a>
+        </div>
+        
+        <!-- Modale de confirmation -->
+        <div id="modalSuppression" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.5); z-index: 10000; justify-content: center; align-items: center;">
+            <div style="background: white; padding: 20px; border-radius: 10px; width: 90%; max-width: 500px;">
+                <h3 style="margin-top: 0;">Confirmer la suppression</h3>
+                <p>Êtes-vous sûr de vouloir supprimer définitivement votre compte ? Cette action est irréversible et toutes vos données seront perdues.</p>
+                <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px;">
+                    <button id="btnAnnuler" style="padding: 8px 16px; background: #95a5a6; color: white; border: none; border-radius: 4px; cursor: pointer;">Annuler</button>
+                    <form action="/controler/account.ctrl.php" method="POST" style="margin: 0;">
+                        <input type="hidden" name="action" value="supprimer_compte">
+                        <button type="submit" style="padding: 8px 16px; background: #e74c3c; color: white; border: none; border-radius: 4px; cursor: pointer;">
+                            <i class="fas fa-trash"></i> Supprimer définitivement
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        
+        <script>
+            // Attendre que le DOM soit complètement chargé
+            document.addEventListener('DOMContentLoaded', function() {
+                // Gestionnaire d'événement pour le bouton de suppression
+                const btnSupprimer = document.getElementById('btnSupprimerCompte');
+                const modal = document.getElementById('modalSuppression');
+                const btnAnnuler = document.getElementById('btnAnnuler');
+                
+                if (btnSupprimer) {
+                    btnSupprimer.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        if (modal) modal.style.display = 'flex';
+                    });
+                }
+                
+                if (btnAnnuler) {
+                    btnAnnuler.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        if (modal) modal.style.display = 'none';
+                    });
+                }
+                
+                // Fermer la modale en cliquant en dehors
+                if (modal) {
+                    modal.addEventListener('click', function(e) {
+                        if (e.target === this) {
+                            this.style.display = 'none';
+                        }
+                    });
+                }
+                
+                // Ajout d'un gestionnaire de console.log pour le débogage
+                console.log('Script de suppression de compte chargé');
+                console.log('Éléments trouvés:', {
+                    btnSupprimer: btnSupprimer ? 'Trouvé' : 'Non trouvé',
+                    modal: modal ? 'Trouvée' : 'Non trouvée',
+                    btnAnnuler: btnAnnuler ? 'Trouvé' : 'Non trouvé'
+                });
+            });
+        </script>
+    <?php endif; ?>
+        
         <div class="card">
             <h2 style="font-size: 1.2em; margin-bottom: 15px;">Mes dernières saisies</h2>
             <?php if(empty($depenses)): ?>
@@ -253,6 +327,13 @@
                     </table>
                 </div>
             <?php endif; ?>
+            
+            <!-- Bouton de suppression de compte -->
+            <div style="margin-top: 25px; text-align: right; padding: 15px 0 0 0; border-top: 1px solid #eee;">
+                <a href="#" id="btnSupprimerCompte" style="display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; background-color: #e74c3c; color: white; text-decoration: none; border-radius: 5px; font-weight: 500; transition: background-color 0.2s; border: none; cursor: pointer;">
+                    <i class="fas fa-user-times"></i> Supprimer mon compte
+                </a>
+            </div>
         </div>
     </div>
 </body>
