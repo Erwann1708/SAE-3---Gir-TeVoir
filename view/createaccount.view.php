@@ -6,7 +6,6 @@
   <title>Inscription - GIR & te voir</title>
   <link rel="stylesheet" href="/view/design/createaccountstyle.css">
   <link rel="icon" type="image/png" href="../view/img/logo_app.png">
-
 </head>
 
 <?php 
@@ -23,37 +22,28 @@
         <p style="color: #ff4d4d; text-align: center; font-weight: bold;"><?= htmlspecialchars($erreur) ?></p>
     <?php endif; ?>
 
-    <form class="form" action="../controler/createaccount.ctrl.php" method="POST">
+    <form class="form" id="signup-form" action="../controler/createaccount.ctrl.php" method="POST">
       
       <div class="input-group">
         <span class="icon">👤</span>
-        <input type="text" name="prenom" placeholder="Prénom" required 
-               value="<?= isset($saisie['prenom']) ? htmlspecialchars($saisie['prenom']) : '' ?>">
+        <input type="text" name="prenom" placeholder="Prénom" required value="<?= isset($saisie['prenom']) ? htmlspecialchars($saisie['prenom']) : '' ?>">
       </div>
-
       <div class="input-group">
         <span class="icon">👤</span>
-        <input type="text" name="nom" placeholder="Nom" required 
-               value="<?= isset($saisie['nom']) ? htmlspecialchars($saisie['nom']) : '' ?>">
+        <input type="text" name="nom" placeholder="Nom" required value="<?= isset($saisie['nom']) ? htmlspecialchars($saisie['nom']) : '' ?>">
       </div>
-
       <div class="input-group">
         <span class="icon">📧</span>
-        <input type="email" name="mail" placeholder="Email" required 
-               value="<?= isset($saisie['mail']) ? htmlspecialchars($saisie['mail']) : '' ?>">
+        <input type="email" name="mail" placeholder="Email" required value="<?= isset($saisie['mail']) ? htmlspecialchars($saisie['mail']) : '' ?>">
       </div>
-
       <div class="input-group">
         <span class="icon">👨‍👩‍👧‍👦</span>
-        <input type="text" name="nom_famille" placeholder="Nom de votre famille" required 
-               value="<?= isset($saisie['nom_famille']) ? htmlspecialchars($saisie['nom_famille']) : '' ?>">
+        <input type="text" name="nom_famille" placeholder="Nom de votre famille" required value="<?= isset($saisie['nom_famille']) ? htmlspecialchars($saisie['nom_famille']) : '' ?>">
       </div>
-
       <div class="input-group">
         <span class="icon">🔒</span>
         <input type="password" name="mdp" placeholder="Mot de passe" required>
       </div>
-
       <div class="input-group">
         <span class="icon">🔒</span>
         <input type="password" name="mdp_confirm" placeholder="Confirmer le mot de passe" required>
@@ -75,27 +65,27 @@
             </label>
 
             <label class="cgu-line">
-                <input type="checkbox" name="necessary" required>
+                <input type="checkbox" name="necessary" required checked disabled>
                 <strong>Accepter les cookies Essentiels * : </strong>Fonctions de base du site.
             </label>
 
             <label class="cgu-line">
-                <input type="checkbox" name="functional">
+                <input type="checkbox" name="functional" id="input-functional">
                 <strong>Accepter les cookies de préferences : </strong>Fonctionnalités avancées.
             </label>
 
             <label class="cgu-line">
-                <input type="checkbox" name="performance">
+                <input type="checkbox" name="performance" id="input-statistics">
                 <strong>Accepter les cookies de Statistiques : </strong>Analyse des performances.
             </label>
 
             <label class="cgu-line">
-                <input type="checkbox" name="ads">
+                <input type="checkbox" name="ads" id="input-marketing">
                 <strong>Accepter les cookies de Marketing :</strong> Publicités personnalisées.
             </label>
 
             <label class="cgu-line">
-                <input type="checkbox" name="ads">
+                <input type="checkbox" name="analytics" id="input-analytics">
                 <strong>Accepter les cookies Analytique :</strong> Données de fonctionnement.
             </label>
         </div>
@@ -109,6 +99,7 @@
 
   <script>
       document.addEventListener('DOMContentLoaded', function() {
+          // Gestion CGU
           const link = document.getElementById('link-cgu');
           const checkbox = document.getElementById('check-cgu');
           const label = document.getElementById('label-cgu');
@@ -119,9 +110,19 @@
               label.style.cursor = 'pointer';
               label.removeAttribute('title');
           });
+
+          // SYNC COOKIES : On sauvegarde dans le localStorage lors de la soumission
+          const form = document.getElementById('signup-form');
+          form.addEventListener('submit', function() {
+              localStorage.setItem('cookie-functional', document.getElementById('input-functional').checked);
+              localStorage.setItem('cookie-statistics', document.getElementById('input-statistics').checked);
+              localStorage.setItem('cookie-marketing', document.getElementById('input-marketing').checked);
+              localStorage.setItem('cookie-analytics', document.getElementById('input-analytics').checked);
+              localStorage.setItem('cookie_consent_date', new Date().toISOString());
+          });
       });
   </script>
   <?php include_once(__DIR__ . '/waves.view.php'); ?>
-<?php include_once(__DIR__ . '/footer.view.php'); ?>
+  <?php include_once(__DIR__ . '/footer.view.php'); ?>
 </body>
 </html>
