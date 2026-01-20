@@ -3,10 +3,12 @@ html, body {
     margin: 0;
     padding: 0;
     width: 100%;
-    height: 100%;
+    min-height: 100vh; /* Remplace height: 100% pour permettre le scroll */
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     background-color: #ffffff;
-    overflow: hidden; /* Maintient l'aspect application mobile */
+    /* overflow: hidden; SUPPRIMÉ : C'est ce qui bloquait le scroll */
+    display: flex;         /* AJOUT : Pour gérer la disposition verticale (Header - Contenu - Footer) */
+    flex-direction: column;
 }
 
 .container {
@@ -14,7 +16,8 @@ html, body {
     flex-direction: column;
     align-items: center;
     width: 100%;
-    height: 100vh;
+    /* height: 100vh; SUPPRIMÉ : Bloquait la hauteur du contenu */
+    flex: 1; /* AJOUT : Le container prend tout l'espace disponible et pousse le footer en bas */
     padding: 20px 25px;
     box-sizing: border-box;
     position: relative;
@@ -38,10 +41,10 @@ html, body {
 
 /* --- 3. TITRES (Gros et Gras) --- */
 .title {
-    font-size: 3.5rem; /* Très grand pour correspondre au design */
+    font-size: 3.5rem;
     font-weight: 800;
     color: #1a2b3c;
-    margin-top: 40px; /* Espace pour laisser la place au bouton retour */
+    margin-top: 40px;
     margin-bottom: 5px;
     text-align: center;
 }
@@ -61,7 +64,7 @@ html, body {
 }
 
 .email-icon img {
-    width: 130px; /* Grande icône comme sur la maquette */
+    width: 130px;
     filter: grayscale(100%);
     opacity: 0.5;
 }
@@ -100,7 +103,7 @@ html, body {
     text-align: center;
     font-size: 1.6rem;
     font-weight: bold;
-    color: #ced4da; /* Couleur grise pour les chiffres placeholder */
+    color: #ced4da;
     outline: none;
     background: transparent;
 }
@@ -135,7 +138,7 @@ html, body {
     font-size: 1.25rem;
     font-weight: bold;
     cursor: pointer;
-    box-shadow: 0 8px 20px rgba(108, 92, 231, 0.4); /* Ombre portée douce */
+    box-shadow: 0 8px 20px rgba(108, 92, 231, 0.4);
     transition: transform 0.2s;
 }
 
