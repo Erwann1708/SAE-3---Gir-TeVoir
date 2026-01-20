@@ -5,28 +5,6 @@
     <title>Vos documents - GIR & te voir</title>
     <link rel="stylesheet" href="../view/design/docstyle.css">
     <link rel="icon" type="image/png" href="../view/img/logo_app.png">
-    <style>
-        /* nav et boutons */
-        .doc-btns a { text-decoration: none !important; color: inherit; display: inline-block; }
-        .doc-actions { 
-            display: flex; justify-content: flex-start; gap: 20px; 
-            margin: 10px 0 20px 0; padding: 15px; background: #ffffff; 
-            border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); align-items: center;
-        }
-        
-        /* style du fil d'ariane */
-        .breadcrumb { margin: 10px 0; font-size: 1.1em; color: #666; padding-left: 5px; }
-        .breadcrumb a { color: #6a1b9a; text-decoration: none; font-weight: bold; }
-        .breadcrumb span { margin: 0 8px; color: #999; }
-
-        .doc-btns.vertical { display: flex; flex-direction: column; gap: 4px; align-items: flex-end; }
-        .btn-small { padding: 6px 12px; font-size: 13px; min-width: 105px; height: auto; border-radius: 15px; }
-        .btn-doc { display: inline-flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer; border: none; font-weight: bold; transition: 0.2s; }
-        .btn-doc:hover { opacity: 0.8; }
-        
-        /* message quand le dossier et vide */
-        .empty-msg { text-align: center; padding: 40px; color: #888; font-style: italic; background: white; border-radius: 10px; }
-    </style>
 </head>
 <body>
     <?php $pageTitle = "GIR & te voir"; include_once(__DIR__ . '/menu.view.php'); ?>
@@ -41,13 +19,24 @@
     <main class="content-area">
 
         <nav class="breadcrumb">
-            <a href="/controler/home.ctrl.php">Accueil </a>>
+            <a href="/controler/home.ctrl.php">Accueil</a>
+
+            <span class="separator">></span>
             <a href="document.ctrl.php">Documents</a>
-            <?php foreach ($this->ariane as $step): ?>
-                <span>&gt;</span>
-                <a href="document.ctrl.php?dossier_id=<?= $step['dossier_id'] ?>"><?= htmlspecialchars($step['nom']) ?></a>
+
+            <?php foreach ($this->ariane as $index => $step): ?>
+                <span class="separator">></span>
+
+                <?php if ($index === array_key_last($this->ariane)): ?>
+                    <span class="current"><?= htmlspecialchars($step['nom']) ?></span>
+                <?php else: ?>
+                    <a href="document.ctrl.php?dossier_id=<?= $step['dossier_id'] ?>">
+                        <?= htmlspecialchars($step['nom']) ?>
+                    </a>
+                <?php endif; ?>
             <?php endforeach; ?>
-            </nav>
+        </nav>
+
 
         <div class="doc-actions">
             <form action="document.ctrl.php?dossier_id=<?= $this->parent_id ?>" method="POST" style="display: flex; gap: 10px; align-items: center;">
