@@ -1,10 +1,14 @@
 <?php
 class Projet {
+
+// Attributs
     private ?int $id;
     private string $nom;
     private float $montantCible;
     private float $montantActuel;
 
+
+    ///Constructeur , id a -1 par defaut car auto increment
     public function __construct(string $nom, float $montantCible, float $montantActuel = 0, int $id = -1) {
         $this->id = $id;
         $this->nom = $nom;
