@@ -6,7 +6,7 @@ class Simulateur {
 
 
     /**
-     * Calcule l'éligibilité en fonction d'une Map (tableau associatif en PHP)
+     * Calcule l'éligibilité en fonction d'une Map
      * Retourne une instance de ResultatAide
      */
     public function calculerEligibilite(array $reponses): ResultatAide {
