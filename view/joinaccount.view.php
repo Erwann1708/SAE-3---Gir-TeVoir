@@ -33,11 +33,11 @@
       </div>
       <div class="input-group">
         <span class="icon">📧</span>
-        <input type="email" name="mail" placeholder="Email (reçu dans l'invitation)" required value="<?= isset($saisie['mail']) ? htmlspecialchars($saisie['mail']) : '' ?>">
+        <input type="email" name="mail" placeholder="Email" required value="<?= isset($saisie['mail']) ? htmlspecialchars($saisie['mail']) : '' ?>">
       </div>
       <div class="input-group">
         <span class="icon">👥</span>
-        <input type="text" name="code_invitation" placeholder="Code d'invitation" required value="<?= isset($saisie['code_invitation']) && $saisie['code_invitation'] !== '' ? htmlspecialchars($saisie['code_invitation']) : htmlspecialchars($_GET['code'] ?? '') ?>">
+        <input type="text" name="code_invitation" placeholder="Code d'invitation (reçu dans le mail d'invitation)" required value="<?= isset($saisie['code_invitation']) && $saisie['code_invitation'] !== '' ? htmlspecialchars($saisie['code_invitation']) : htmlspecialchars($_GET['code'] ?? '') ?>">
       </div>
       <div class="input-group">
         <span class="icon">🔒</span>
