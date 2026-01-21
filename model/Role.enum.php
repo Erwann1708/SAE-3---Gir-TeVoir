@@ -1,5 +1,8 @@
 <?php
-// Definition de l'enum Role pour les différents rôles d'utilisateurs
+/**
+ * L'énumération Role détermine les différents statut d'utilisateur
+ * possible.
+ */
 enum Role{
     case ADMIN;
     case AIDE;

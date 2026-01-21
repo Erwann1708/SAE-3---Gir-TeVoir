@@ -1,17 +1,15 @@
 <?php
-
+/**
+ * La classe Dépense représente la notion de dépense financière. Autrement dit,
+ * la dépense est un élément utilisé pour calculer le budget.
+ */
 class Depense {
-    // Attributs privés pour respecter l'encapsulation
     private ?int $id;
     private string $titre;
     private float $montant;
     private string $categorie;
     private $date;
 
-    /**
-     * Le constructeur tel qu'utilisé dans ton DAO :
-     * new Depense($titre, $montant, $categorie, $id)
-     */
     public function __construct(string $titre, float $montant, string $categorie, int $id = -1,$date = null) {
         $this->id = $id;
         $this->titre = $titre;
@@ -21,10 +19,7 @@ class Depense {
         $this->date = ($date === null) ? date('Y-m-d') : $date;
     }
 
-    /*--------------------------------------------------------*/
-    /*----------------------- Getters ----------------------- */
-    /*--------------------------------------------------------*/
-
+    /* GETTERS / SETTERS */
     public function getId(): ?int {
         return $this->id;
     }
@@ -42,10 +37,6 @@ class Depense {
     }
 
     public function getDate() { return $this->date; }
-
-    /*--------------------------------------------------------*/
-    /*----------------------- Setters ----------------------- */
-    /*--------------------------------------------------------*/
 
     /**
      * Utilisé par le DAO après un INSERT pour donner l'ID généré par Postgres

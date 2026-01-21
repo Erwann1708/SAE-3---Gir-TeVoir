@@ -1,6 +1,11 @@
 <?php
+require_once(__DIR__ . '/Role.enum.php');
 
-require_once(__DIR__ . '/Role.enum.php'); // Inclusion indispensable
+/**
+ * La classe Famille représente la notion de famille d'utilisateur. Autrement dit,
+ * une famille contient les différents types d'utilisateur possible ainsi qu'un
+ * code d'invitation propre à la famille qui permet d'inviter les membres.
+ */
 class Famille{
     private int $id;
     private string $nom;
@@ -17,10 +22,11 @@ class Famille{
         $this->nom = $nom;
         $this->aidants = [];
         $this->personnelsPro = [];
-        $this->id = -1; //self::$nextId++; //Incremente l'Id à chaque nouvelle famille. Pour remplacer la BD le temps des tests
+        $this->id = -1;  //Id par défaut est incrémenté ensuite dans la base de données
         $this->codeInvitation = rand(100000, 999999);
     }
 
+    /* GETTERS / SETTERS */
     public function getId():int{
         return $this->id;
     }
@@ -53,6 +59,11 @@ class Famille{
         $this->id = $id;
     }
 
+    /**
+     * Ajoute un nouveau membre avec le rôle choisie. 
+     * Si il y a déjà un ADMIN, on refuse l'ajout
+     * Si il y a déja un AIDANT, on refuse l'ajout
+     */
     public function ajouterMembre(Utilisateur $user, Role $role){
         switch ($role) {
             case Role::AIDE:
@@ -70,11 +81,11 @@ class Famille{
                 $user->ajouterFamille($this,$role);
                 break;
 
-            case Role::PERSONNEL_PRO:
+            /*case Role::PERSONNEL_PRO:
                 $this->personnelsPro[] = $user;
                 $user->ajouterFamille($this,$role);
                 break;
-
+            */
             case Role::ADMIN:
                 // Si il y a un admin (vivant) alors on peut pas ajouter d'admin.
                 //S'il est mort, on peut ajouter un nouveau Admin.
@@ -88,6 +99,11 @@ class Famille{
         }
     }  
      
+    /**
+     * Supprime l'utilisateur qui correspond au rôle.
+     * Si l'ADMIN est vivant on ne peut pas le supprimer de la Famille
+     * Sinon on peut le supprimer
+     */
     public function supprimerMembre(Utilisateur $user, Role $role){
         switch ($role){
 
@@ -118,15 +134,15 @@ class Famille{
             }
         }
 
-        case Role::PERSONNEL_PRO:
+        /*case Role::PERSONNEL_PRO:
             foreach ($this->personnelsPro as $index => $pro) {
         if ($pro === $user) {
             unset($this->personnelsPro[$index]);
             $this->personnelsPro = array_values($this->personnelsPro);
             return;
         }
+        }*/
         }
-    }
     throw new Exception("Le membre n'existe pas dans ce rôle"); 
     }
 
