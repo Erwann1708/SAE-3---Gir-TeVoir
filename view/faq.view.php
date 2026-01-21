@@ -147,13 +147,11 @@ document.addEventListener('DOMContentLoaded', function() {
     const sendBtn = document.getElementById('faq-chat-send');
     const STORAGE_KEY = 'chatbot_history';
 
-    // 1. Charger l'historique commun
     function loadHistory() {
         const history = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
-        container.innerHTML = ''; // Reset visuel
+        container.innerHTML = ''; 
         
         if (history.length === 0) {
-            // Message de bienvenue par défaut si vide
             addBubble("Bonjour ! Je suis l'assistant virtuel. Posez-moi une question !", 'bot');
         } else {
             history.forEach(msg => {
@@ -164,7 +162,7 @@ document.addEventListener('DOMContentLoaded', function() {
         scrollToBottom();
     }
 
-    // 2. Ajouter une bulle visuelle
+    //Ajouter une bulle visuelle
     function addBubble(text, role) {
         const div = document.createElement('div');
         div.classList.add('msg-bubble', role === 'user' ? 'msg-user' : 'msg-bot');
@@ -177,7 +175,7 @@ document.addEventListener('DOMContentLoaded', function() {
         container.scrollTop = container.scrollHeight;
     }
 
-    // 3. Envoyer un message (Logique partagée)
+    //Envoyer un message (Logique partagée)
     async function handleSend() {
         const text = input.value.trim();
         if (!text) return;
@@ -217,7 +215,7 @@ document.addEventListener('DOMContentLoaded', function() {
             history.push({ role: "assistant", content: data.reply });
             localStorage.setItem(STORAGE_KEY, JSON.stringify(history));
 
-            // Petit hack : Déclencher un événement pour dire au footer de se mettre à jour s'il est ouvert
+
             window.dispatchEvent(new Event('storage'));
 
         } catch (e) {

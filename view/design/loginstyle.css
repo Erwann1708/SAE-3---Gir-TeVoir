@@ -1,92 +1,101 @@
-/* --- Base & Layout (Fix pour le Footer) --- */
-html {
-    height: 100%;
-}
-
-body {
+/* =========================================
+   1. BASE (MOBILE FIRST)
+   ========================================= */
+html, body {
     margin: 0;
     padding: 0;
-    font-family: 'Segoe UI', sans-serif;
+    font-family: 'Segoe UI', 'Roboto', sans-serif;
     background-color: transparent;
-    
-    /* Flexbox pour coller le footer en bas */
+    min-height: 100vh;
     display: flex;
     flex-direction: column;
-    min-height: 100vh;
+    color: #2d3436;
 }
 
-/* --- Conteneur Principal --- */
 .container {
-    /* Centre le bloc au milieu de la page */
-    margin: auto;
-    
+    flex: 1;
     display: flex;
     flex-direction: column;
     align-items: center;
+    justify-content: center;
     width: 100%;
-    max-width: 450px; /* Un peu plus étroit pour le login */
-    padding: 30px 20px;
+    padding: 20px; 
     box-sizing: border-box;
     text-align: center;
 }
 
-/* --- Typographie --- */
+/* Bouton Retour */
+.back-link-container {
+    width: 100%;
+    text-align: left;
+    margin-bottom: 20px;
+}
+
+.btn-back {
+    text-decoration: none;
+    color: #6c5ce7;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.9rem;
+    padding: 8px 12px;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    transition: all 0.2s ease;
+}
+
+.btn-back:hover {
+    background-color: #f0f0f5;
+    color: #4834d4;
+}
+
+/* Typographie */
 .title {
-    font-size: 3rem;
+    font-size: 2rem;
     font-weight: 800;
     color: #2c3e50;
-    margin-top: 0;
-    margin-bottom: 10px;
+    margin: 0 0 5px 0;
 }
 
 .subtitle {
-    font-size: 1.3rem;
-    color: #7f8c8d;
-    margin-bottom: 30px;
-    font-weight: 500;
+    font-size: 1.1rem;
+    color: #636e72;
+    margin-bottom: 25px;
+    font-weight: 600;
 }
 
-/* --- Formulaires --- */
+/* Formulaire */
 .form {
     width: 100%;
     display: flex;
     flex-direction: column;
-    gap: 15px; /* Espace entre les champs */
+    gap: 15px;
     margin-bottom: 20px;
 }
 
-p {
-    font-size: 1rem;
-    color: #34495e;
-    margin-bottom: 10px;
-}
-
-p em {
-    font-style: normal;
-    font-weight: 600;
-}
-
-/* --- Champs de saisie (Inputs) - C'EST CE QU'IL MANQUAIT --- */
 .input-group {
     display: flex;
     align-items: center;
-    border: 1.5px solid #ced4da;
-    border-radius: 10px;
-    padding: 12px 15px;
+    border: 1px solid #dfe6e9;
+    border-radius: 12px;
+    padding: 14px 15px;
     background: white;
-    transition: border-color 0.2s;
+    transition: all 0.2s;
 }
 
 .input-group:focus-within {
     border-color: #6c5ce7;
-    box-shadow: 0 0 0 3px rgba(108, 92, 231, 0.1);
+    box-shadow: 0 0 0 3px rgba(108, 92, 231, 0.15);
 }
 
 .input-group .icon {
     margin-right: 12px;
-    font-size: 1.2rem;
-    filter: grayscale(100%);
-    opacity: 0.5;
+    color: #b2bec3;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
 }
 
 .input-group input {
@@ -95,10 +104,26 @@ p em {
     width: 100%;
     font-size: 1rem;
     background: transparent;
-    color: #2c3e50;
+    color: #2d3436;
 }
 
-/* --- Boutons (Thème Violet) --- */
+.remember-me {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.9rem;
+    color: #636e72;
+    justify-content: flex-start;
+    width: 100%;
+    margin-left: 5px;
+}
+
+.remember-me input {
+    accent-color: #6c5ce7;
+    width: 18px;
+    height: 18px;
+}
+
 .btn-primary {
     width: 100%;
     padding: 16px;
@@ -107,15 +132,14 @@ p em {
     border: none;
     border-radius: 12px;
     font-size: 1.1rem;
-    font-weight: bold;
+    font-weight: 700;
     cursor: pointer;
-    box-shadow: 0 6px 15px rgba(108, 92, 231, 0.3);
+    box-shadow: 0 4px 15px rgba(108, 92, 231, 0.3);
     transition: transform 0.2s, background-color 0.2s;
     margin-top: 10px;
 }
 
 .btn-primary:hover {
-    transform: translateY(-2px);
     background-color: #5b4cc4;
 }
 
@@ -123,12 +147,78 @@ p em {
     transform: scale(0.98);
 }
 
-/* Lien inscription */
-a {
-    color: #6c5ce7;
-    text-decoration: none;
-    font-weight: bold;
+/* --- FOOTER LINKS --- */
+.footer-links {
+    text-align: center;
+    margin-top: 30px;
+    width: 100%;
 }
-a:hover {
-    text-decoration: underline;
+
+.footer-text {
+    margin-bottom: 20px;
+    color: #2d3436;
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+.footer-text.separator-top {
+    border-top: 1px solid #dcdcdc;
+    padding-top: 25px;
+    margin-top: 25px;
+}
+
+/* --- LIEN "S'INSCRIRE" SPÉCIFIQUE (NOIR & STATIQUE) --- */
+.link-signup {
+    color: #000000 !important; /* Noir pur */
+    text-decoration: none;
+    font-weight: 800; /* Gras */
+}
+
+.link-signup:hover {
+    color: #000000 !important; /* Reste noir */
+    background-color: transparent !important; /* Pas de fond */
+    text-decoration: none !important;
+    cursor: pointer;
+}
+
+/* Lien "Rejoindre une famille" */
+.link-gift {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 10px;
+    padding: 8px 16px;
+    border-radius: 8px;
+    color: #6c5ce7; /* Violet */
+    font-weight: 800;
+    text-decoration: none;
+    transition: background 0.2s;
+}
+
+.link-gift:hover {
+    background-color: #f0f0f5; /* Fond léger au survol */
+    color: #4834d4;
+}
+
+/* =========================================
+   2. RESPONSIVE PC (Largeur > 768px)
+   ========================================= */
+@media (min-width: 768px) {
+    .container {
+        max-width: 480px;
+        background: rgba(255, 255, 255, 0.9);
+        backdrop-filter: blur(12px);
+        border-radius: 24px;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        margin: 40px auto;
+        padding: 50px;
+        border: 1px solid rgba(255, 255, 255, 0.8);
+    }
+
+    .title { font-size: 2.5rem; }
+
+    .btn-primary:hover {
+        transform: translateY(-2px);
+        background-color: #5b4cc4;
+    }
 }
