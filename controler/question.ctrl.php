@@ -16,7 +16,6 @@ $view = new View();
 // ---  RECUPERATION DES DONNÉES ---
 $savedData = isset($_SESSION['quiz_data']) ? $_SESSION['quiz_data'] : [];
 $view->assign('savedData', $savedData);
-// --------------------------------------------------
 
 //Charge la vue
 $view->display("question.view.php");
