@@ -12,7 +12,6 @@ INSERT INTO membre_famille (utilisateur_id, famille_id, role) VALUES
 INSERT INTO budget (famille_id, montant) VALUES (1, 5000.00);
 
 -- GÉNÉRATION DE 1000 DÉPENSES ALÉATOIRES (PostgreSQL)
--- Si vous n'êtes pas sur PostgreSQL, je peux vous fournir un fichier texte brut.
 INSERT INTO depense (budget_id, utilisateur_id, categorie, nom, montant, date_dep)
 SELECT 
     1, -- budget_id
