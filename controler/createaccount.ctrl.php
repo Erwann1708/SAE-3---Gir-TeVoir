@@ -1,10 +1,9 @@
 <?php
+// Contrôleur pour la création de compte utilisateur
 session_start();
 
-ini_set('display_errors', 1);
-ini_set('display_startup_errors', 1);
-error_reporting(E_ALL);
 
+// Inclusion des fichiers nécessaires
 require_once(__DIR__."/../framework/view.class.php");
 require_once(__DIR__."/../framework/DAL.php");
 require_once(__DIR__."/../model/UtilisateurDAO.php");
@@ -61,7 +60,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $feedback = "Les mots de passe ne sont pas identiques.";
     } else {
         
-        // 1. On récupère l'utilisateur s'il existe
+        //On récupère l'utilisateur s'il existe
         $utilisateurExistant = $userDao->getByEmail($mail);
 
         // CAS A : Il existe ET est déjà actif -> Erreur bloquante
@@ -99,7 +98,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                 $verifCode = str_pad(rand(0, 9999), 4, '0', STR_PAD_LEFT);
 
-                // 1. Utilisateur
+                //Utilisateur
                 $user = new Utilisateur($nom, $prenom, $mail, $mdp);
                 $user->hacherEtFixerMotDePasse($mdp);
                 
@@ -107,7 +106,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     throw new Exception("Erreur lors de l'enregistrement de l'utilisateur.");
                 }
 
-                // 2. Famille
+                //Famille
                 $famille = new Famille($user, $nom_famille);
                 if (!$familleDao->save($famille)) {
                     throw new Exception("Erreur lors de la création de la famille.");
@@ -117,21 +116,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                      throw new Exception("Erreur lors de l'ajout du membre admin.");
                 }
 
-                // 3. Budget
+                //Budget
                 $budget = new Budget(0);
                 $budget->setFamilleId($famille->getId());
                 if (!$budgetDao->save($budget)) {
                     throw new Exception("Erreur lors de la création du budget.");
                 }
 
-                // 4. Cookies
+                //Cookies
                 $cookie = new Cookie($consent_cgu, $consent_necessary, $consent_functional, $consent_performance, $consent_ads);
                 $cookie->setUtilisateurId($user->getId());
                 if (!$cookieDao->save($cookie)) {
                     throw new Exception("Erreur lors de l'enregistrement des cookies.");
                 }
 
-                // 5. Email
+                //Email
                 if (Mailer::envoyerCodeVerification($mail, $prenom, $verifCode)) {
                     $dal->commit();
                     $_SESSION['mail_a_verifier'] = $mail;

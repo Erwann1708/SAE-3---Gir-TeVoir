@@ -13,7 +13,7 @@ $familleDao = new FamilleDAO();
 $invitationDao = new InvitationDAO();
 $feedback = "";
 
-// 1. Initialisation pour éviter les erreurs "undefined index"
+//Initialisation pour éviter les erreurs
 $saisie = [
     'code_invitation' => '',
     'nom' => '',
@@ -28,7 +28,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $mailSaisi = $_POST['mail'] ?? ''; 
     $mdp = $_POST['mdp'] ?? '';
 
-    // 2. Sauvegarde de la saisie (sauf le mot de passe)
+    //Sauvegarde de la saisie
     $saisie = [
         'code_invitation' => $code,
         'nom' => $nom,
@@ -36,7 +36,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         'mail' => $mailSaisi
     ];
 
-    // 3. Vérif du code
+    //Vérif du code
     $invit = $invitationDao->getByCode($code);
 
     if ($invit) {
@@ -54,8 +54,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     // Ajout Famille
                     $famille = $familleDao->findFamilleById($invit['famille_id']);
                     
-                    // Mapping Rôle (si nécessaire, sinon gardez votre logique existante)
-                    // Note: Assurez-vous que votre Enum Role est bien inclus ou utilisez des strings
+                    // Mapping Rôle 
                     $roleStr = $invit['role_prevu'];
                     $roleEnum = match($roleStr) {
                         'AIDANT' => Role::AIDANT,
@@ -96,6 +95,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 $view->assign('feedback', $feedback);
-$view->assign('saisie', $saisie); // Envoi des données saisies à la vue
+$view->assign('saisie', $saisie); //Envoi la vue
 $view->display("joinaccount.view.php");
 ?>
