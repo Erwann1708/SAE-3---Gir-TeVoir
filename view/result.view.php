@@ -203,13 +203,16 @@
     </div>
 
     <script>
+        // Fonction qui enregistre l'aide lorsque le bouton oui est cliqué
         function sauvegarderAide(nomAide, radioElement) {
             const container = radioElement.closest('.choix-suivi');
             const feedback = container.querySelector('.feedback');
             
+            //Le petit chargement
             feedback.style.color = '#e67e22'; 
             feedback.innerText = "Enregistrement...";
 
+            //permet la récupération des aides séléctionnées pour les affiches dans le suivi
             const formData = new FormData();
             formData.append('action', 'add_aide');
             formData.append('nom_aide', nomAide);
@@ -222,6 +225,7 @@
             .then(response => response.text())
             .then(text => {
                 
+            // Gestion des erreurs 
                 if(text.includes('success')) {
                     feedback.style.color = '#27ae60';
                     feedback.innerHTML = '<i class="fas fa-check"></i> Enregistré';
