@@ -60,7 +60,10 @@
                                 <?= htmlspecialchars($element->getNom()) ?>
                             </span>
                             <span class="doc-meta">
-                                Par <?= htmlspecialchars($element->getProprietaire()->getPrenom()) ?> • <?= (new DateTime($element->getDateModification()))->format('d/m/Y') ?>
+                                <?php 
+                                $proprio = $element->getProprietaire();
+                                echo 'Par ' . htmlspecialchars($proprio->getPrenom() . ' ' . $proprio->getNom());
+                                ?>
                             </span>
                         </div>
                         
@@ -72,11 +75,9 @@
                                 <button type="button" class="btn-doc purple" onclick="renommer('<?= $element->id ?>', '<?= addslashes($element->getNom()) ?>', 'dossier')">
                                     <i class="fas fa-edit"></i> Renommer
                                 </button>
-                                <?php if ($_SESSION['user_id'] == $element->getProprietaire()->getId() || $_SESSION['role_famille'] === 'ADMIN'): ?>
-                                    <a href="document.ctrl.php?dossier_id=<?= $this->parent_id ?>&supprimer_dossier=<?= $element->id ?>" onclick="return confirm('Supprimer ce dossier ?')">
-                                        <button type="button" class="btn-doc red"><i class="fas fa-trash"></i> Supprimer</button>
-                                    </a>
-                                <?php endif; ?>
+                                <a href="document.ctrl.php?dossier_id=<?= $this->parent_id ?>&supprimer_dossier=<?= $element->id ?>" onclick="return confirm('Supprimer ce dossier ?')">
+                                    <button type="button" class="btn-doc red"><i class="fas fa-trash"></i> Supprimer</button>
+                                </a>
                             <?php else: ?>
                                 <a href="document.ctrl.php?voir_fichier=<?= $element->id ?>" target="_blank">
                                     <button type="button" class="btn-doc purple"><i class="fas fa-eye"></i> Voir</button>
@@ -84,11 +85,9 @@
                                 <button type="button" class="btn-doc purple" onclick="renommer('<?= $element->id ?>', '<?= addslashes($element->getNom()) ?>', 'fichier')">
                                     <i class="fas fa-edit"></i> Renommer
                                 </button>
-                                <?php if ($_SESSION['user_id'] == $element->getProprietaire()->getId() || $_SESSION['role_famille'] === 'ADMIN'): ?>
-                                    <a href="document.ctrl.php?dossier_id=<?= $this->parent_id ?>&supprimer_fichier=<?= $element->id ?>" onclick="return confirm('Supprimer ce fichier ?')">
-                                        <button type="button" class="btn-doc red"><i class="fas fa-trash"></i> Supprimer</button>
-                                    </a>
-                                <?php endif; ?>
+                                <a href="document.ctrl.php?dossier_id=<?= $this->parent_id ?>&supprimer_fichier=<?= $element->id ?>" onclick="return confirm('Supprimer ce fichier ?')">
+                                    <button type="button" class="btn-doc red"><i class="fas fa-trash"></i> Supprimer</button>
+                                </a>
                             <?php endif; ?>
                         </div>
                     </div>
@@ -105,7 +104,6 @@
             }
         }
     </script>
-    
     <script src="../js/feedback.js"></script>
     <?php include_once(__DIR__ . '/waves.view.php'); ?>
     <?php include_once(__DIR__ . '/footer.view.php'); ?>
