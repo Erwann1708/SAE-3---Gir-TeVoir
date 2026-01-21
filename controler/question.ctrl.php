@@ -6,6 +6,10 @@ if (session_status() === PHP_SESSION_NONE) {
 
 // Inclusion du framework
 include_once(__DIR__."/../framework/view.class.php");
+session_start();
+//
+// Construction de la vue
+//
 
 $view = new View();
 

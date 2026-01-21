@@ -4,11 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>GIR & te voir - Accueil</title>
-    <link rel="stylesheet" href="../view/design/mainstyle.css">
+    <link rel="stylesheet" href="../view/design/mainstyle.css?v=<?php echo time(); ?>">
     <link rel="icon" type="image/png" href="../view/img/logo_app.png">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
 </head>
 <body>
-    <?php /****Pour les feedback****/
+    <?php 
     if(isset($_SESSION['feedback'])): ?>
         <div id="flash-message" class="flash <?= $_SESSION['feedback'][1] ?>">
             <?= htmlspecialchars($_SESSION['feedback'][0]) ?>
@@ -18,34 +19,69 @@
 
     <header class="main-header">
         <a href="#" class="header-logo">
-            <img src="../view/img/logo_app.png" alt="Logo Paresseux">
+            <img src="../view/img/logo_app.png" alt="Logo GIR">
             <span>GIR & te voir</span>
         </a>
     </header>
 
-    <div class="container">
+    <div class="container main-content">
         
-        <div class="intro-section">
-            <h1>L'application qui soutien les aidants familiaux</h1>
-            <p>Centralisez vos démarches administratives, budgétaires et simulez votre situation autour de l’accompagnement d’un proche agé en perte d’autonomie.</p>
-        </div>
+        <section class="intro-section">
+            <div class="badge-new">Application pour aidants</div>
+            <h1>Simplifiez l'accompagnement de vos proches</h1>
+            <p>Une solution unique pour centraliser les démarches administratives, gérer le budget et coordonner la famille autour de la personne aidée.</p>
+        </section>
+
+        <section class="features-grid">
+            
+            <div class="feature-card">
+                <div class="icon-box bg-purple-light">
+                    <i class="fa-solid fa-calculator"></i>
+                </div>
+                <h3>Simulateur d'aides</h3>
+                <p>Évaluez rapidement le GIR et l'éligibilité aux aides financières en quelques clics.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="icon-box bg-orange-light">
+                    <i class="fa-solid fa-chart-pie"></i>
+                </div>
+                <h3>Gestion du Budget</h3>
+                <p>Suivez les dépenses partagées et visualisez la répartition du budget mensuel en temps réel.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="icon-box bg-blue-light">
+                    <i class="fa-solid fa-folder-open"></i>
+                </div>
+                <h3>Documents & Famille</h3>
+                <p>Stockez les pièces justificatives et partagez-les facilement avec les membres de la famille.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="icon-box bg-green-light">
+                    <i class="fa-regular fa-bell"></i>
+                </div>
+                <h3>Suivi & Alertes</h3>
+                <p>Recevez des rappels automatiques pour ne manquer aucun renouvellement de dossier.</p>
+            </div>
+
+        </section>
 
         <div class="button-container">
-            
             <div class="action-group">
-                <span class="action-label">Vous ne possédez pas encore un compte</span>
+                <span class="action-label">Nouveau ici ?</span>
                 <a href="../controler/choixInscription.ctrl.php" class="btn-main">
-                    S'inscrire
+                    Créer un compte
                 </a>
             </div>
 
             <div class="action-group">
-                <span class="action-label">Vous avez déjà un compte</span>
+                <span class="action-label">Déjà inscrit ?</span>
                 <a href="../controler/login.ctrl.php" class="btn-main">
                     Se connecter
                 </a>
             </div>
-
         </div>
 
     </div>

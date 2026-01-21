@@ -1,28 +1,28 @@
-/* --- Base & Layout --- */
-html {
-    height: 100%;
-}
-
-body {
+/* =========================================
+   1. BASE (MOBILE FIRST) - Styles par défaut
+   ========================================= */
+html, body {
     margin: 0;
     padding: 0;
-    font-family: 'Segoe UI', sans-serif;
-    background-color: transparent;
+    font-family: 'Segoe UI', 'Roboto', sans-serif;
+    background-color: transparent; /* Important pour les vagues */
     display: flex;
     flex-direction: column;
     min-height: 100vh;
+    color: #2d3436;
 }
 
-/* --- Header Violet --- */
+/* --- Header --- */
 .main-header {
     background-color: #6c5ce7;
-    height: 60px;
+    height: 60px; /* Plus petit sur mobile */
     display: flex;
     align-items: center;
     padding: 0 20px;
-    gap: 15px;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-    flex-shrink: 0; 
+    box-shadow: 0 4px 15px rgba(108, 92, 231, 0.2);
+    position: sticky; /* Le header reste en haut */
+    top: 0;
+    z-index: 1000;
 }
 
 .header-logo {
@@ -30,165 +30,187 @@ body {
     align-items: center;
     gap: 10px;
     color: white;
-    font-size: 1.4rem;
-    font-weight: bold;
+    font-size: 1.1rem;
+    font-weight: 700;
     text-decoration: none;
 }
-
-.header-logo img {
-    height: 40px;
-    width: auto;
-}
+.header-logo img { height: 35px; width: auto; }
 
 /* --- Conteneur Principal --- */
-.container {
-    flex: 1; 
+.container.main-content {
+    flex: 1;
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center; 
-    padding: 20px;
-    text-align: center;
+    justify-content: center; /* Centre verticalement si peu de contenu */
+    padding: 30px 20px; /* Marges confortables pour mobile */
     width: 100%;
-    max-width: 900px;
-    margin: 0 auto;
-    box-sizing: border-box;
+    box-sizing: border-box; /* Évite que le padding dépasse l'écran */
+    gap: 40px;
 }
 
-/* --- Section Texte (Titre + Sous-titre) --- */
+/* --- Section Intro --- */
 .intro-section {
-    margin-bottom: 50px;
+    text-align: center;
+    width: 100%;
+}
+
+.badge-new {
+    display: inline-block;
+    background: #e0dfff;
+    color: #6c5ce7;
+    padding: 5px 12px;
+    border-radius: 15px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    margin-bottom: 15px;
+    text-transform: uppercase;
 }
 
 .intro-section h1 {
-    font-size: 2.5rem;
-    color: #2c3e50;
-    margin-bottom: 15px;
+    font-size: 1.8rem; /* Taille adaptée mobile */
+    margin: 0 0 15px 0;
+    color: #2d3436;
     line-height: 1.2;
 }
 
 .intro-section p {
-    font-size: 1.1rem;
-    color: #7f8c8d;
-    max-width: 600px;
-    margin: 0 auto;
-    font-style: italic;
+    font-size: 1rem;
+    color: #636e72;
+    line-height: 1.5;
 }
 
-/* --- Conteneur des Boutons --- */
+/* --- Grille Fonctionnalités (1 Colonne par défaut) --- */
+.features-grid {
+    display: grid;
+    grid-template-columns: 1fr; /* FORCE 1 SEULE COLONNE */
+    gap: 20px;
+    width: 100%;
+}
+
+.feature-card {
+    background: white;
+    padding: 25px;
+    border-radius: 16px;
+    text-align: center;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+    border: 1px solid #f1f2f6;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.icon-box {
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    margin-bottom: 15px;
+}
+
+.bg-purple-light { background: #efeefe; color: #6c5ce7; }
+.bg-orange-light { background: #fff3e0; color: #e17055; }
+.bg-blue-light { background: #e3f2fd; color: #0984e3; }
+.bg-green-light { background: #e8f5e9; color: #00b894; }
+
+.feature-card h3 { margin: 0 0 8px 0; font-size: 1.1rem; color: #2d3436; }
+.feature-card p { margin: 0; font-size: 0.9rem; color: #b2bec3; line-height: 1.4; }
+
+/* --- Boutons (Empilés par défaut) --- */
 .button-container {
     display: flex;
-    gap: 40px; 
+    flex-direction: column; /* Vertical sur mobile */
+    gap: 20px;
     width: 100%;
-    justify-content: center;
-    flex-wrap: wrap;
-    align-items: flex-start; 
+    align-items: center;
 }
 
-/* Groupe pour chaque action (Label + Bouton) */
 .action-group {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 15px;
-    width: 350px; 
+    gap: 8px;
+    width: 100%;
+    max-width: 350px; /* Limite la largeur max sur tablettes */
 }
 
-.action-label {
-    font-size: 1rem;
-    color: #7f8c8d;
-    font-weight: 600;
-    text-align: center;
-    
-    /* ASTUCE D'ALIGNEMENT PC : */
-    min-height: 2.5em;       
-    display: flex;           
-    align-items: flex-end;  
-    justify-content: center;
-    line-height: 1.4;
-}
+.action-label { font-size: 0.85rem; color: #636e72; font-weight: 600; }
 
-/* --- Style des Boutons violets --- */
 .btn-main {
-    display: inline-block;
+    display: block;
     width: 100%;
     padding: 15px 0;
     background-color: #6c5ce7;
     color: white;
     text-decoration: none;
-    font-weight: bold;
-    font-size: 1.1rem;
-    border-radius: 8px;
+    font-weight: 700;
+    font-size: 1rem;
+    border-radius: 12px;
     box-shadow: 0 4px 10px rgba(108, 92, 231, 0.3);
-    transition: transform 0.2s, background-color 0.2s;
-    border: none;
-    cursor: pointer;
     text-align: center;
+    border: none;
+    box-sizing: border-box; /* Important pour le padding */
 }
 
-.btn-main:hover {
-    background-color: #5b4cc4;
-    transform: translateY(-3px);
-}
+.btn-main:active { transform: scale(0.98); }
 
-.btn-main:active {
-    transform: scale(0.98);
-}
+/* --- Flash Messages --- */
+.flash { padding: 12px 20px; border-radius: 8px; color: white; font-weight: bold; position: fixed; top: 80px; left: 50%; transform: translateX(-50%); z-index: 999; width: 90%; text-align: center; font-size: 0.9rem; }
+.flash.success { background: #00b894; }
+.flash.error { background: #ff7675; }
+
 
 /* =========================================
-   --- VERSION MOBILE (Responsive) ---
+   2. VERSION PC (DESKTOP) - @media min-width
    ========================================= */
-@media (max-width: 768px) {
-    .intro-section {
-        margin-bottom: 30px;
+@media (min-width: 1024px) {
+    
+    .main-header { height: 70px; padding: 0 5%; }
+    .header-logo { font-size: 1.4rem; }
+    .header-logo img { height: 45px; }
+
+    .container.main-content {
+        padding: 50px;
+        max-width: 1200px;
+        margin: 0 auto;
+        gap: 60px;
     }
 
-    .intro-section h1 {
-        font-size: 1.8rem;
-    }
-    
-    .button-container {
-        flex-direction: column; 
-        align-items: center;
+    /* Intro plus grosse */
+    .intro-section h1 { font-size: 3rem; margin-bottom: 20px; }
+    .intro-section p { font-size: 1.2rem; max-width: 800px; margin: 0 auto; }
+
+    /* Grille passe à 4 colonnes */
+    .features-grid {
+        grid-template-columns: repeat(4, 1fr); /* 4 Colonnes strictes */
         gap: 30px;
     }
 
-    .action-group {
-        width: 100%;
-        max-width: 300px; 
+    .feature-card {
+        padding: 30px;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
     }
 
-    .action-label {
-        min-height: auto;
-        align-items: center;
-        margin-bottom: 5px;
+    .feature-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 15px 35px rgba(0,0,0,0.1);
     }
-}
 
+    .icon-box { width: 70px; height: 70px; font-size: 1.8rem; margin-bottom: 20px; }
+    .feature-card h3 { font-size: 1.3rem; margin-bottom: 15px; }
 
-/******** Message flash pour le feed back *************/
+    /* Boutons côte à côte */
+    .button-container {
+        flex-direction: row; /* Horizontal sur PC */
+        justify-content: center;
+        gap: 50px;
+    }
 
-/* Couleurs selon le type */
-.flash.success { background-color: #4caf50; }
-.flash.error { background-color: #f44336; }
-.flash.info { background-color: #505457; }
-
-#flash-message {
-    position: fixed;
-    top: 180px;
-    left: 50%;
-    transform: translateX(-50%);
-    padding: 15px 30px;
-    border-radius: 6px;
-    color: #fff;
-    font-weight: 600;
-    z-index: 99999;
-    opacity: 1;
-    transition: opacity 0.5s ease, transform 0.5s ease;
-}
-
-/* disparition */
-#flash-message.fade-out {
-    opacity: 0;
-    transform: translateX(-50%) translateY(-20px); 
+    .action-group { width: 280px; }
+    
+    .btn-main { padding: 18px 0; font-size: 1.1rem; transition: background 0.3s, transform 0.3s; }
+    .btn-main:hover { background-color: #5b4cc4; transform: translateY(-3px); }
 }

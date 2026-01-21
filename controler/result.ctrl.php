@@ -5,7 +5,7 @@ if (session_status() === PHP_SESSION_NONE) {
 }
 
 include_once(__DIR__."/../framework/view.class.php");
-
+session_start();
 if ($_SERVER["REQUEST_METHOD"] != "POST") {
     header("Location: question.ctrl.php");
     exit;
