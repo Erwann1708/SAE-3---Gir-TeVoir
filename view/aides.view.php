@@ -74,7 +74,7 @@
                             $descJS = addslashes($aide['description'] ?? "Pas de description.");
                             $lienJS = addslashes($aide['lien'] ?? ""); 
                             $docsJS = addslashes($aide['document_requis'] ?? ""); 
-                            $fichiersJSON = htmlspecialchars(json_encode($aide['fichiers']), ENT_QUOTES, 'UTF-8');
+                            $fichiersJSON = htmlspecialchars(json_encode($aide['fichiers'], JSON_HEX_APOS | JSON_HEX_QUOT), ENT_QUOTES, 'UTF-8');
                         ?>
                         <div class="aide-item" style="border-left-color: var(--<?php echo $color; ?>)">
                             <div>
