@@ -53,8 +53,22 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if ($user) {
             $_SESSION['user_id'] = $user->getId();
             $_SESSION['user_nom'] = $user->getNom();
-            header("Location: choixFamille.ctrl.php");
+            
+            // Vérifier si l'utilisateur est de la catégorie AUTRE
+            require_once(__DIR__."/../model/FDAO.php");
+            $familleDao = new FamilleDAO();
+            $familles = $familleDao->getToutesLesFamilles($user->getId());
+            
+            // Si l'utilisateur a une famille et que son rôle est AUTRE, on le redirige vers ajout_depense_solo.ctrl.php
+            if (!empty($familles) && $familles[0]['role'] === 'AUTRE') {
+                $_SESSION['role'] = 'AUTRE';
+                header("Location: ajout_depense_solo.ctrl.php");
+            } else {
+                header("Location: choixFamille.ctrl.php");
+            }
             exit();
+        } else {
+            $erreur = "Code incorrect.";
         }
     } else {
         $erreur = "Code incorrect.";

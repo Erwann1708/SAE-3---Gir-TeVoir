@@ -69,7 +69,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     
                     $_SESSION['user_id'] = $newUser->getId();
                     $_SESSION['user_nom'] = $newUser->getNom();
-                    header("Location: home.ctrl.php");
+                    
+                    // Stocker le rôle en session
+                    $_SESSION['role'] = $roleStr;
+                    
+                    // Redirection en fonction du rôle
+                    if ($roleStr === 'AUTRE') {
+                        header("Location: ajout_depense_solo.ctrl.php");
+                    } else {
+                        header("Location: home.ctrl.php");
+                    }
                     exit();
 
                 } else {
