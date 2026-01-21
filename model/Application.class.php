@@ -3,6 +3,11 @@
 require_once __DIR__ . '/UtilisateurDAO.php';
 require_once __DIR__ . '/Utilisateur.class.php';
 
+/**
+ * L'a classe Application implémente le pattern Singleton. C'est un objet unique qui
+ * représente note application web. Elle acceuil à chaque nouvel 
+ * 
+ */
 class Application
 {
     // Instance unique
@@ -41,26 +46,29 @@ class Application
 
     /**
      * Déconnecte l'utilisateur courant en détruisant la session et les cookies.
-     * 
      */
     public function deconnecter(): void
     {
         // 1. Session PHP
         if (session_status() === PHP_SESSION_ACTIVE) {
-            session_unset();     // Vide les variables $_SESSION
-            session_destroy();   // Détruit la session sur le serveur
+            session_unset();
+            session_destroy();
         }
 
         // 2. Cookie "Se rappeler de moi"
         // On le supprime en mettant sa date d'expiration dans le passé
         if (isset($_COOKIE['user_email'])) {
             setcookie("user_email", "", time() - 3600, "/");
-            unset($_COOKIE['user_email']); // On le retire du tableau PHP courant
+            unset($_COOKIE['user_email']);
         }
     }
 
     // --- 2. GESTION DES FAMILLES ---
-
+    /**
+     * Si un utilisateur appartient à une fammile, on renvoie la famille
+     * S'il possède plusieurs famille, on renvoie celui qui correspond à l'id selectionné
+     * sinon on renvoie une erreur
+     */
     public function choisirFamille(Utilisateur $utilisateur, ?int $familleIdChoisie = null)
     {
         $familles = $utilisateur->getFamilles();
@@ -85,8 +93,6 @@ class Application
         }
         throw new InvalidArgumentException("Famille introuvable");
     }
-
-    // --- AUTRES MÉTHODES ---
 
     // Empêche de cloner l'instance Application
     private function __clone() {}

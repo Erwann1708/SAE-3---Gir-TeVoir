@@ -1,10 +1,14 @@
 <?php
+/**
+ * La classe Budget représente la notion de gestion financière. Autrement dit,
+ * le budget représente la somme des dépenses et des aides financières.
+ */
 class Budget {
     private $depenses;
     private $aides;
     private $montant;
     
-    // Identifiants BDD
+    // Identifiants par défaut avant incrémentation en base de données
     private int $id = -1; 
     
     //On stocke l'ID de la famille ---
@@ -17,10 +21,7 @@ class Budget {
         $this->aides = [];
     }
 
-    // =========================================================
-    // 1. GETTERS / SETTERS POUR LA BASE DE DONNÉES (DAO)
-    // =========================================================
-
+    // GETTERS / SETTERS
     public function setId(int $id): void { 
         $this->id = $id; 
     }
@@ -29,7 +30,6 @@ class Budget {
         return $this->id; 
     }
 
-    // C'est ici qu'on fait le lien avec ta table 'famille' dans la BDD
     public function setFamilleId(int $id): void { 
         $this->familleId = $id; 
     }
@@ -46,8 +46,6 @@ class Budget {
         $this->montant = $montant;
     }
 
-    // Getters pour les listes de dépenses et d'aides
-
     public function getDepenses(): array { 
         return $this->depenses; 
     }
@@ -56,10 +54,9 @@ class Budget {
         return $this->aides; 
     }
 
-    // =========================================================
-    // LOGIQUE MÉTIER (CALCULS)
-    // =========================================================
-
+    /*
+    * Ajoute une nouvelle dépense à la liste de dépense
+    */
     public function ajouterDepense(Depense $depense) {
         $this->depenses[] = $depense;
         // Calcul automatique du reste à vivre
@@ -74,12 +71,17 @@ class Budget {
         $this->depenses = $nouvellesDepenses;
     }
 
+    /*
+    * Ajoute une nouvelle aide financière à la liste d'aide
+    */
     public function ajouterAide(Aide $aide){
         $this->aides[] = $aide;
         // Calcul automatique
         $this->montant += $aide->getMontant();
     }
-
+    /**
+     * renvoie une chaine de caractère qui récapitule le contenu du budget
+     */
     public function historiqueBudget(): string {
         $historique = "--- HISTORIQUE DES DÉPENSES ---\n";
         foreach ($this->depenses as $uneDepense) {
@@ -98,10 +100,12 @@ class Budget {
 
             $historique .= "- " . $uneAide->getNom() . " [" . $nomCat . "] : " . $uneAide->getMontant() . "€\n";
         }
-
         return $historique;
     }
 
+    /*
+    * Retire la dépense déterminée en entrée au budget
+    */
     public function retirerDepense(Depense $depense) {
         foreach ($this->depenses as $key => $uneDepense) {
             if ($uneDepense === $depense) {
@@ -113,6 +117,9 @@ class Budget {
         $this->montant += $depense->getMontant(); 
     }
 
+    /*
+    * Retire l'aide déterminée en entrée au budget
+    */
     public function retirerAide(Aide $aide) {
         foreach ($this->aides as $key => $uneAide) {
             if ($uneAide === $aide) {

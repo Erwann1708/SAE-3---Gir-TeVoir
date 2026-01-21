@@ -1,6 +1,8 @@
 <?php
 
-//string pour récupérer la valeur textuelle
+/*
+* Cette énumération correspond aux catégories qui peuvent être rentrée pour qualifier une dépense.
+*/
 enum Categorie: string 
 {    
     //Valeur qui correspondent aux check de la bd

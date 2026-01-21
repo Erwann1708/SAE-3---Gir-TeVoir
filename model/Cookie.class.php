@@ -1,4 +1,9 @@
 <?php
+/**
+ * La classe Cookie représente la notion de choix de cookies. Autrement dit,
+ * le cookie représente l'ensemble des choix de l'utilisateurs, effectué concernant
+ * les différents types de cookies.
+ */
 class Cookie {
     private int $utilisateur_id;
     private bool $read_cgu;
@@ -16,6 +21,7 @@ class Cookie {
         $this->ads = $ads;
     }
 
+    // GETTERS / SETTERS
     public function getUtilisateurId(): int { return $this->utilisateur_id; }
     public function getReadCGU(): bool      { return $this->read_cgu; }
     public function getNecessary(): bool    { return $this->necessary; }

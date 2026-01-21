@@ -1,10 +1,11 @@
 <?php
 require_once(__DIR__ . '/Categorie.enum.php');
-
+/**
+ * La classe Aide représente la notion aide financière. Autrement dit
+ * l'aide est une source de revenu utilisé pour calculer les budgets.
+ */
 class Aide {
-    // AJOUT DE L'ID
-    private int $id = -1;
-    
+    private int $id = -1; //id par défaut avant l'incrémentation en Base de données
     private string $nom;
     private float $montant;
     private Categorie $categorie;
@@ -16,7 +17,7 @@ class Aide {
         $this->categorie = $categorie;
     }
 
-    // AJOUT DES GETTERS/SETTERS ID
+    // AJOUT DES GETTERS/SETTERS
     public function getId(): int {
         return $this->id;
     }
