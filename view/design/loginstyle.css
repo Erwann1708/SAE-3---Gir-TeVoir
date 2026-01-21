@@ -167,11 +167,11 @@ html, body {
     margin-top: 25px;
 }
 
-/* --- LIEN "S'INSCRIRE" SPÉCIFIQUE (NOIR & STATIQUE) --- */
+
 .link-signup {
-    color: #000000 !important; /* Noir pur */
+    color: #000000 !important;
     text-decoration: none;
-    font-weight: 800; /* Gras */
+    font-weight: 800; 
 }
 
 .link-signup:hover {
