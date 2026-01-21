@@ -234,6 +234,7 @@
 
             const form = document.getElementById('simulatorForm');
 
+            // vérification des événements multiples types (bouton cochés etc...)
             form.addEventListener('submit', function(event) {
                 let isValid = true;
                 const formGroups = document.querySelectorAll('.form-group');
@@ -264,13 +265,15 @@
                     }
                 });
 
+                // bloque l'envoie du formulaire tant qu'il y a des erreurs
                 if (!isValid) {
                     event.preventDefault();
                     const firstError = document.querySelector('.form-group.error');
-                    if(firstError) firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    if(firstError) firstError.scrollIntoView({ behavior: 'smooth', block: 'center' }); // ici on fait scroll seul la page à l'erreur
                 }
             });
             
+            //Ici on change la couleur de la case en rouge(si erreur) en normal des que l'user tape
             const allInputs = document.querySelectorAll('input, select');
             allInputs.forEach(input => {
                 input.addEventListener('change', function() {

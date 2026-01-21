@@ -8,7 +8,9 @@ class BudgetDAO {
 
 
 /**
- * Sauvegarde un objet Budget en base de données.
+ * Enregistre un nouveau budget dans la base de données.
+ * @param Budget $budget Le budget à enregistrer.
+ * @return bool Succès ou échec de l'opération.
  */
 public function save(Budget $budget): bool {
     $sql = "INSERT INTO budget (famille_id, montant) VALUES (:fid, :montant) RETURNING budget_id";
@@ -35,7 +37,8 @@ public function save(Budget $budget): bool {
 
     /**
      * Récupère le budget associé à une famille donnée.
-     * C'est la méthode principale à utiliser dans ton Contrôleur.
+     * @param int $familleId L'ID de la famille.
+     * @return Budget|null Le budget ou null si non trouvé.
      */
     public function getByFamilleId(int $familleId): ?Budget {
         $dal = DAL::get();
@@ -91,8 +94,9 @@ public function save(Budget $budget): bool {
     }
 
     /**
-     * Permet de créer un budget vide pour une famille qui n'en a pas encore.
-     * (Utile pour l'inscription d'une nouvelle famille)
+     * Crée un nouveau budget pour une famille donnée.
+     * @param int $familleId L'ID de la famille.
+     * @return bool Succès ou échec de l'opération.
      */
     public function create(int $familleId): bool {
         $sql = "INSERT INTO budget (famille_id) VALUES (:fid)";
@@ -106,7 +110,9 @@ public function save(Budget $budget): bool {
     }
     
     /**
-     * Met à jour le montant d'un budget existant
+     * Met à jour un budget existant dans la base de données.
+     * @param Budget $budget Le budget à mettre à jour.
+     * @return bool Succès ou échec de l'opération.
      */
     public function update(Budget $budget): bool {
         $sql = "UPDATE budget SET montant = :montant WHERE budget_id = :id";
