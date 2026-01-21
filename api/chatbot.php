@@ -1,10 +1,10 @@
 <?php
-// Fichier : api/chatbot.php
+//Fichier API pour le chatbot utilisant Mistral AI 
 
 session_start();
 header('Content-Type: application/json');
 
-// --- 1. SÉCURITÉ ---
+// --- SÉCURITÉ --- //
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     http_response_code(405);
     echo json_encode(['reply' => "Méthode non autorisée."]);
@@ -17,7 +17,7 @@ if (!isset($_SESSION['user_id'])) {
     exit;
 }
 
-// --- 2. RÉCUPÉRATION DE L'HISTORIQUE ---
+// --- RÉCUPÉRATION DE L'HISTORIQUE --- //
 $input = json_decode(file_get_contents('php://input'), true);
 $history = $input['history'] ?? [];
 
@@ -26,11 +26,9 @@ if (empty($history) || !is_array($history)) {
     exit;
 }
 
-// =======================================================================
-// 3. CONTEXTE (AIDES + APP + DÉFINITIONS GIR)
-// =======================================================================
+// ----- CONTEXTE (AIDES + APP + DÉFINITIONS GIR) ----- //
 
-// A. DÉFINITION CLAIRE DU GIR
+//  --- DÉFINITION CLAIRE DU GIR --- //
 $contexteDefinitions = "
 DÉFINITION DU GIR (Groupe Iso-Ressources) :
 - Le GIR correspond au niveau de perte d'autonomie d'une personne âgée.
@@ -42,7 +40,7 @@ DÉFINITION DU GIR (Groupe Iso-Ressources) :
 - Important : L'APA (Allocation Personnalisée d'Autonomie) n'est versée que pour les GIR 1, 2, 3 et 4.
 ";
 
-// B. LISTE DES AIDES
+// --- LISTE DES AIDES --- //
 $listeAides = [
     'Aide au Répit' => "Droit au repos pour les aidants (Loi ASV). Docs: Déclaration honneur, Décision incapacité.",
     'APA' => "Allocation personnalisée d'autonomie (+60 ans, GIR 1 à 4). Docs: CNI, Avis impôt, RIB, Certificat médical.",
@@ -56,7 +54,7 @@ $listeAides = [
 $contexteAides = "LISTE AIDES :\n";
 foreach ($listeAides as $nom => $desc) { $contexteAides .= "- $nom : $desc\n"; }
 
-// C. FONCTIONNEMENT APP
+//FONCTIONNEMENT APP
 $contexteApp = "
 FONCTIONNEMENT APP :
 1. BUDGET : Ajouter dépense/revenu via boutons dédiés. Catégorie 'SALAIRE' s'affiche à part. Projets avec tirelire possible.
@@ -64,9 +62,9 @@ FONCTIONNEMENT APP :
 3. DOCUMENTS : Stockage PDF/Images possible.
 ";
 
-// =======================================================================
-// 4. CONFIGURATION MISTRAL
-// =======================================================================
+
+
+// ---- CONFIGURATION MISTRAL ---- //
 $apiKey = '7Lkyv9E68hU8dtBs3ciiZxh9x2UyWtal'; 
 $apiUrl = 'https://api.mistral.ai/v1/chat/completions';
 
@@ -103,11 +101,11 @@ foreach ($historyRecent as $msg) {
 $data = [
     'model' => 'mistral-tiny',
     'messages' => $messagesMistral,
-    'temperature' => 0.3, // On baisse encore la température pour qu'il soit très factuel
+    'temperature' => 0.3, //Temparature du modele (0 = plus précis, 1 = plus créatif) ici 0.3 car on veut de la précision
     'max_tokens' => 350
 ];
 
-// --- 5. ENVOI REQUÊTE ---
+// ---  ENVOI REQUÊTE --- //
 $ch = curl_init($apiUrl);
 curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
 curl_setopt($ch, CURLOPT_POST, true);

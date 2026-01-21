@@ -1,5 +1,5 @@
 <?php
-// framework/Mailer.php
+//Mailer.php : Classe pour l'envoi d'emails via PHPMailer
 
 use PHPMailer\PHPMailer\PHPMailer;
 use PHPMailer\PHPMailer\Exception;
@@ -30,9 +30,16 @@ class Mailer {
         return true;
     }
     
+    /**
+     * Envoie un email de vérification avec un code lorsque l'utilisateur se crée un compte.
+     * @param string $emailDestinataire L'email du destinataire.
+     * @param string $prenom Le prénom du destinataire.
+     * @param string $code Le code de vérification.
+     * @return bool Succès ou échec de l'envoi.
+     */
     public static function envoyerCodeVerification(string $emailDestinataire, string $prenom, string $code): bool {
         
-        // 1. Vérification du quota avant même d'essayer
+        //Vérification du quota d'envoi
         if (!self::checkQuota()) {
             error_log("MAILER : Quota dépassé. Email non envoyé à $emailDestinataire");
             return false; // On retourne false sans faire planter le site
@@ -45,12 +52,12 @@ class Mailer {
             $mail->isSMTP();
             $mail->Host       = 'smtp.gmail.com'; 
             $mail->SMTPAuth   = true;
-            $mail->Username   = 'gir.et.tevoir@gmail.com'; // Ton vrai login
-            $mail->Password   = 'enzdplrzpmhamaol'; 
+            $mail->Username   = 'gir.et.tevoir@gmail.com';
+            $mail->Password   = 'enzdplrzpmhamaol';     //Mot de passe d'application google
             $mail->SMTPSecure = PHPMailer::ENCRYPTION_SMTPS;
             $mail->Port       = 465;
 
-            // Options SSL (Garde ça en local/WAMP, enlève-le si tu passes en production sur un vrai serveur)
+            // Options SSL 
             $mail->SMTPOptions = array(
                 'ssl' => array(
                     'verify_peer' => false,
@@ -60,8 +67,7 @@ class Mailer {
             );
 
             // --- Expéditeur ---
-            // IMPORTANT : Mets la même chose que Username pour éviter le spam
-            $mail->setFrom('gir.et.tevoir@gmail.com', 'GIR & Te Voir'); 
+            $mail->setFrom('gir.et.tevoir@gmail.com', 'GIR & Te Voir'); //Comtpe google GIR & Te Voir
             
             $mail->addAddress($emailDestinataire, $prenom);
 
@@ -70,7 +76,6 @@ class Mailer {
             $mail->CharSet = 'UTF-8';
             $mail->Subject = 'Activez votre compte GIR & Te Voir';
             
-            // Astuce : J'ai ajouté un style pour le bouton/code
             $mail->Body    = "
                 <div style='font-family: Arial, sans-serif; color: #333;'>
                     <h2>Bienvenue $prenom !</h2>
@@ -85,35 +90,41 @@ class Mailer {
 
             $mail->send();
             
-            // Petite pause de sécurité pour Google
-            sleep(1); 
+
+            sleep(1); //securité anti-ban google : pause d'1 seconde entre chaque envoi
             
             return true;
 
         } catch (Exception $e) {
-            // Ne jamais utiliser die() ou var_dump() en prod.
-            // On enregistre l'erreur dans un fichier journal du serveur
+            //Erreur d'envoi
             error_log("MAILER ERREUR : " . $mail->ErrorInfo);
             return false;
         }
     }
 
 
+    /**
+     * Envoie une invitation par email avec un code d'invitation pour ajouter un membre à une famille existante
+     * @param string $emailDestinataire L'email du destinataire.
+     * @param string $code Le code d'invitation.
+     * @param string $role Le rôle prévu pour l'invité.
+     * @return bool Succès ou échec de l'envoi.
+     */
     public static function envoyerInvitation(string $emailDestinataire, string $code, string $role): bool {
         $mail = new PHPMailer(true);
 
         try {
-            // --- Configuration SMTP (Copiez-collez exactement la même que dans envoyerCodeVerification) ---
+            // --- Configuration SMTP
             $mail->isSMTP();
             $mail->Host       = 'smtp.gmail.com'; 
             $mail->SMTPAuth   = true;
-            $mail->Username   = 'gir.et.tevoir@gmail.com'; // Votre email
-            $mail->Password   = 'enzdplrzpmhamaol';        // Votre mot de passe d'application
+            $mail->Username   = 'gir.et.tevoir@gmail.com'; 
+            $mail->Password   = 'enzdplrzpmhamaol';        //Mot de passe d'application google
             $mail->SMTPSecure = PHPMailer::ENCRYPTION_SMTPS;
             $mail->Port       = 465;
             $mail->CharSet    = 'UTF-8';
             
-            // Options SSL si besoin (comme dans l'autre méthode)
+            // Options SSL 
              $mail->SMTPOptions = array(
                 'ssl' => array(
                     'verify_peer' => false,
@@ -129,7 +140,7 @@ class Mailer {
             $mail->isHTML(true);
             $mail->Subject = 'Invitation à rejoindre une famille - GIR & Te Voir';
             
-            // Le corps du mail avec le Code bien visible
+
             $mail->Body = "
                 <html>
                 <body style='font-family: sans-serif;'>

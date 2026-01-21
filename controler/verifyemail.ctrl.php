@@ -2,34 +2,34 @@
 session_start();
 require_once(__DIR__."/../framework/view.class.php");
 require_once(__DIR__."/../model/UtilisateurDAO.php");
-require_once(__DIR__."/../framework/Mailer.php"); // Nécessaire pour l'envoi
+require_once(__DIR__."/../framework/Mailer.php"); 
 
 $view = new View();
 $userDao = new UtilisateurDAO();
 $erreur = "";
-$succes = ""; // Variable pour le message vert
+$succes = ""; 
 
-// 1. Sécurité
+//Sécurité
 if (!isset($_SESSION['mail_a_verifier'])) {
     header("Location: createaccount.ctrl.php");
     exit();
 }
 $email = $_SESSION['mail_a_verifier'];
 
-// --- PARTIE 2 : GESTION DU BOUTON RENVOYER ---
+// --- GESTION DU BOUTON RENVOYER --- //
 if (isset($_GET['action']) && $_GET['action'] === 'resend') {
     
-    // a. On crée un nouveau code
+    //On crée un nouveau code
     $nouveauCode = str_pad(rand(0, 9999), 4, '0', STR_PAD_LEFT);
     
-    // b. On l'enregistre dans la base
+    //On l'enregistre dans la base
     if ($userDao->modifierCode($email, $nouveauCode)) {
         
-        // c. On récupère le prénom pour le mail
+        //On récupère le prénom pour le mail
         $user = $userDao->getByEmail($email);
         $prenom = $user ? $user->getPrenom() : "";
 
-        // d. On renvoie le mail
+        //On renvoie le mail
         if (Mailer::envoyerCodeVerification($email, $prenom, $nouveauCode)) {
             $succes = "Un nouveau code a été envoyé !";
         } else {
@@ -39,9 +39,9 @@ if (isset($_GET['action']) && $_GET['action'] === 'resend') {
         $erreur = "Erreur technique.";
     }
 }
-// ---------------------------------------------
 
-// 3. Vérification du code (Formulaire)
+
+//Vérification du code (Formulaire)
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $code = ($_POST['c1'] ?? '') . ($_POST['c2'] ?? '') . ($_POST['c3'] ?? '') . ($_POST['c4'] ?? '');
 
