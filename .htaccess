@@ -1,0 +1,25 @@
+Options +FollowSymLinks -MultiViews
+RewriteEngine On
+
+# 1. Empêcher l'accès direct aux dossiers (Sécurité)
+Options -Indexes
+
+# 2. RÈGLES DE RÉÉCRITURE (C'est ici que la magie opère)
+
+# Inscription : /inscription -> appelle le fichier createaccount.ctrl.php
+RewriteRule ^inscription$ controler/createaccount.ctrl.php [L,QSA]
+
+# Connexion : /connexion -> appelle le fichier login.ctrl.php
+RewriteRule ^connexion$ controler/login.ctrl.php [L,QSA]
+
+# Aides : /mes-aides -> appelle le fichier aides.ctrl.php
+RewriteRule ^mes-aides$ controler/aides.ctrl.php [L,QSA]
+
+# Simulateur : /simulateur -> appelle le fichier question.ctrl.php
+RewriteRule ^simulateur$ controler/question.ctrl.php [L,QSA]
+
+# Résultats : /resultats -> appelle le fichier result.ctrl.php
+RewriteRule ^resultats$ controler/result.ctrl.php [L,QSA]
+
+# Accueil : /accueil -> appelle home.ctrl.php
+RewriteRule ^accueil$ controler/home.ctrl.php [L,QSA]
