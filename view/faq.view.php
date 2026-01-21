@@ -50,6 +50,13 @@
     <h2>Foire aux questions</h2>
 
     <div class="faq-item">
+        <button class="faq-question">Qu'est-ce qu'une famille GIR & te voir ?</button>
+        <div class="faq-answer">
+            <p>Une famille Gir&TeVoir, c'est un moyen pour vous de centraliser vos informations avec des membres de votre famille/ami·e·s. Grâce à cette famille, plus besoin de courir après les documents chez l'un et les documents chez l'autre : tout est au même endroit.</p>
+        </div>
+    </div>
+
+    <div class="faq-item">
         <button class="faq-question">Comment inviter un proche à rejoindre ma famille GIR & te voir ?</button>
         <div class="faq-answer">
             <p>Pour ajouter un membre dans votre famille vous devez l'inviter dans l'onglet "Mon compte" puis "Ajouter un membre". Entrez son adresse mail et il recevra un code de famille à rentrer lors de l'inscription. Une fois l'inscription validée, il apparaîtra automatiquement dans votre famille.</p>

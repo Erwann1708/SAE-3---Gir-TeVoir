@@ -46,14 +46,14 @@
                     </div>
 
                     <div class="form-group hidden-question" id="sub-q1">
-                        <label>Votre aide est non professionnelle ? <span class="required-star">*</span></label>
+                        <label>Vous proposez une aide professionnelle ? <span class="required-star">*</span></label>
                         <div class="radio-group">
                             <label class="radio-option">
-                                <input type="radio" name="sub-q1_1" value="oui" class="trigger-q2" <?= (isset($d['sub-q1_1']) && $d['sub-q1_1'] == 'oui') ? 'checked' : '' ?>>
+                                <input type="radio" name="sub-q1_1" value="non" class="trigger-q2" <?= (isset($d['sub-q1_1']) && $d['sub-q1_1'] == 'non') ? 'checked' : '' ?>>
                                 <span>Oui</span>
                             </label>
                             <label class="radio-option">
-                                <input type="radio" name="sub-q1_1" value="non" class="trigger-q2" <?= (isset($d['sub-q1_1']) && $d['sub-q1_1'] == 'non') ? 'checked' : '' ?>>
+                                <input type="radio" name="sub-q1_1" value="oui" class="trigger-q2" <?= (isset($d['sub-q1_1']) && $d['sub-q1_1'] == 'oui') ? 'checked' : '' ?>>
                                 <span>Non</span>
                             </label>
                         </div>
@@ -224,7 +224,7 @@
             toggleQuestion('trigger-q2', 'sub-q2');
             toggleQuestion('trigger-q3', 'sub-q3', 'autreNat');
 
-            // --- NOUVEAU : Restauration de la visibilité au chargement ---
+            // ---Restauration de la visibilité au chargement ---
             // On vérifie si les boutons déclencheurs sont cochés, si oui on déclenche l'événement "change"
             const triggers = document.querySelectorAll('.trigger-q1:checked, .trigger-q2:checked, .trigger-q3:checked');
             triggers.forEach(t => {
