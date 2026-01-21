@@ -1,6 +1,10 @@
 <?php
-
 require_once(__DIR__ . '/Role.enum.php');
+
+/**
+ * La classe Utilisateur représente la notion d'utilisateur de l'application. Autrement dit,
+ * un utilisateur contient ces identifiant de connexion et les familles auquels il appartient.
+ */
 class Utilisateur{
     private string $nom;
     private string $prenom;
@@ -8,10 +12,6 @@ class Utilisateur{
     private int $id;
     private string $motDePasse;
     private array $familles;
-
-    
-
-
     private bool $vivant;
 
     public function __construct(string $nom, string $prenom, string $email, string $motDePasse)
@@ -27,8 +27,8 @@ class Utilisateur{
          $this->familles = [];
          $this->vivant = true;
     }
-   
 
+    /* GETTERS / SETTERS */
     public function getNom()
     {
         return $this->nom;
@@ -69,6 +69,10 @@ class Utilisateur{
         $this->prenom = $prenom;
     }
 
+    /*
+    * Cette fonction enlève le hash du mot de passe et vérifie qu'il correspond au mot de
+    * passe entrée par l'utilisateur
+    */
     // Cette méthode reste correcte : $mdp est le clair (du POST), $this->motDePasse est le hash.
     public function verifierMotDePasse(string $mdp): bool
     {
@@ -84,7 +88,6 @@ class Utilisateur{
     public function getMotDePasse(): string {
         return $this->motDePasse;
     }
- 
 
     public function mourir(){
         $this->vivant = false;
@@ -94,11 +97,18 @@ class Utilisateur{
         $this->vivant = true;
     }
 
+    /**
+     * Permet d'ajouter une nouvelle famille auquel l'utilisateur est membre dans
+     * sa liste de famille.
+     */
     public function ajouterFamille(Famille $famille, Role $role)
     {
         $this->familles[] = $famille;
     }
 
+    /**
+     * Permet de supprimer de la liste de famille, la famille en entrée en paramètre. 
+     */
     public function supprimerFamille(Famille $famille)
     {
         foreach ($this->familles as $index => $uneFamille) {
@@ -110,6 +120,10 @@ class Utilisateur{
         }
     }
 
+    /*
+    * Vérifie si l'utilisateur est vivant
+    * ( utilisé uniquement si l'utilisateur est admin dans une famille)
+    */
     public function estVivant()
     {
         return $this->vivant;
