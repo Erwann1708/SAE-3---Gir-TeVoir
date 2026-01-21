@@ -27,7 +27,7 @@
     <div class="container main-content">
         
         <section class="intro-section">
-            <div class="badge-new">Application pour aidants</div>
+            <div class="badge-new">Application pour aidants familiaux</div>
             <h1>Simplifiez l'accompagnement de vos proches</h1>
             <p>Une solution unique pour centraliser les démarches administratives, gérer le budget et coordonner la famille autour de la personne aidée.</p>
         </section>
