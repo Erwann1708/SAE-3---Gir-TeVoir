@@ -11,7 +11,7 @@ require_once(__DIR__ . '/../model/BudgetDAO.php');
 require_once(__DIR__ . '/../model/DepenseDAO.php');
 require_once(__DIR__ . '/../model/Depense.class.php');
 
-// --- 1. VÉRIFICATION DE LA CONNEXION (Nom corrigé : user_id) ---
+// --- 1. VÉRIFICATION DE LA CONNEXION ---
 if (!isset($_SESSION['user_id'])) {
     header('Location: login.ctrl.php');
     exit();
@@ -24,6 +24,8 @@ if (!isset($_SESSION['famille_id'])) {
     header('Location: choixFamille.ctrl.php'); // Ou createaccount si c'est la suite logique
     exit();
 }
+
+//appel des daos
 
 $view = new View();
 $aideDao = new AideDAO();
@@ -51,6 +53,7 @@ switch ($action) {
         exit(); 
 
     // --- UPLOAD FICHIER ---
+    //création du dossier à la base du site pour séparer les fichiers des users par famille
     case 'upload_file':
         $aideId = $_POST['aide_id'];
         if (isset($_FILES['document']) && $_FILES['document']['error'] === 0) {
@@ -76,6 +79,7 @@ switch ($action) {
         exit();
 
     // --- SUPPRESSION DOCUMENT ---
+    //permet la suppréssion du fichier dans le dossier du site et en bd 
     case 'delete_file':
         $fichierId = $_POST['fichier_id'];
         $fichier = $aideDao->getFichierById($fichierId);
@@ -164,6 +168,7 @@ switch ($action) {
         $docs = $_POST['documents'] ?? '';
 
         if (!empty($nom)) {
+            //permet la création d'une aide personnalisée pour pouvoir suivre une aide ou autre chose
             $result = $aideDao->creerAidePersonnalisee($nom, $desc, $lien, $docs, $familleId);
             
             if ($result === 'success') {
@@ -225,6 +230,7 @@ switch ($action) {
         break;
 
     // --- VISUALISATION ---
+    //cherche le lien et l'affiche
     case 'view_file':
         $fichierId = $_GET['id'];
         $fichier = $aideDao->getFichierById($fichierId);

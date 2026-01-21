@@ -147,6 +147,8 @@ if ($page === 'cgu') {
     ";
 }
 
+//montre la page en question en fonction du lien donnée
+
 $view = new View();
 $view->assign('pageTitle', $title);
 $view->assign('content', $content);

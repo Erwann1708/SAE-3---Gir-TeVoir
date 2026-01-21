@@ -11,15 +11,16 @@ if ($_SERVER["REQUEST_METHOD"] != "POST") {
     exit;
 }
 
-// --- MODIFICATION ICI : SAUVEGARDE EN SESSION ---
+// --- SAUVEGARDE EN SESSION ---
 $_SESSION['quiz_data'] = $_POST;
 // -----------------------------------------------
 
+// Réponses liées au statut d'aidant
 $q1_accompagne = $_POST['aidant1'] ?? 'non';
 $q2_non_pro    = $_POST['sub-q1_1'] ?? 'non';
 $q3_quotidien  = $_POST['sub-q1_2'] ?? 'non';
 
-// ... (Le reste de ton code pour les calculs reste identique) ...
+// Informations sur l'aidant et l'aidé
 $fonction      = $_POST['fonction'] ?? 'non'; 
 $age           = isset($_POST['user_age']) ? intval($_POST['user_age']) : 0;
 $pays          = $_POST['pays'] ?? '';
@@ -59,6 +60,8 @@ $isVacancesEligible = $isAidant;
 
 $view = new View();
 
+// On "injecte" les résultats (booléens true/false) dans la vue
+// La vue utilisera ces variables pour afficher "Éligible" (Vert) ou "Non éligible" (Rouge)
 $view->assign('isAidant', $isAidant);
 $view->assign('isApaEligible', $isApaEligible);
 $view->assign('isAshEligible', $isAshEligible);

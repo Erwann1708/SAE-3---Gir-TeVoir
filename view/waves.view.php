@@ -1,5 +1,5 @@
 <style>
-    /* --- 1. LE FOND DÉGRADÉ ANIMÉ --- */
+    /* --- LE FOND DÉGRADÉ ANIMÉ --- */
     .app-background {
         position: fixed;
         top: 0; 
@@ -11,8 +11,8 @@
         animation: gradient 20s ease infinite;
 
         /* --- OPTION ACTIVÉE : "Lumière du Matin" (Blanc -> Jaune très pâle) --- */
-        /* C'est celle que tu as demandée : très lumineux, tire sur le blanc */
-       /*background-image: linear-gradient(315deg, #ffffff 0%, #fffdf2 40%, #fff9db 75%, #ffeaa7 100%);
+        /*très lumineux, tire sur le blanc */
+        /*background-image: linear-gradient(315deg, #ffffff 0%, #fffdf2 40%, #fff9db 75%, #ffeaa7 100%);
 
         /* --- OPTION 2 : "Gris Perle & Peps" (Gris très clair avec une pointe de bleu) --- */
          /*background-image: linear-gradient(315deg, #ffffff 0%, #f1f2f6 50%, #dfe4ea 100%); */
@@ -22,7 +22,7 @@
         
         /* --- OPTION 4 : "Original" (Violets) --- */
         /* background-image: linear-gradient(315deg, #6c5ce7 0%, #a29bfe 40%, #e056fd 70%, #ff79cb 100%); */
-        /*Sable chaud*/
+        /*--- OPTION 4 : Sable chaud ---*/
         /*background-image: linear-gradient(315deg, #ffffff 0%, #fffceb 40%, #fae5b0 75%, #e6cf8b 100%);*/
         
     }

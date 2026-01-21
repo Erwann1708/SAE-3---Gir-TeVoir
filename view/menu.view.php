@@ -242,6 +242,8 @@ body { padding-top: 60px; }
 </header>
 
 <script>
+    //permet le cliqe sur les icones pour aller sur la page
+    //Gère aussi le "responsive" avec le menu burger
   (function() {
     const burgerBtn = document.getElementById('burgerBtn');
     const sideMenu = document.getElementById('sideMenu');
