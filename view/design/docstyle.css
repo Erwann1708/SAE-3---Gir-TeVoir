@@ -1,6 +1,478 @@
 /* =========================================
    1. STRUCTURE GLOBALE & STICKY FOOTER
    ========================================= */
+/* Styles déplacés depuis document.view.php */
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+.btn-doc {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-size: 15px;
+}
+
+/* ACTIONS BAR */
+.doc-actions {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 25px;
+    background: rgba(255, 255, 255, 0.9);
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    align-items: center;
+}
+
+.action-form {
+    display: flex;
+    gap: 15px;
+    flex: 1;
+}
+
+.action-form input[type="text"],
+.action-form input[type="file"] {
+    flex: 1;
+    padding: 12px 15px;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 15px;
+    transition: all 0.2s;
+}
+
+.action-form input[type="text"]:focus,
+.action-form input[type="file"]:focus {
+    outline: none;
+    border-color: #a29bfe;
+    box-shadow: 0 0 0 2px rgba(108, 92, 231, 0.2);
+}
+
+.action-form button[type="submit"] {
+    background: #6c5ce7;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.action-form button[type="submit"]:hover {
+    background: #5549e6;
+    transform: translateY(-1px);
+}
+
+/* DOCUMENT LIST */
+.doc-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.doc-item {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    transition: all 0.2s;
+}
+
+.doc-item:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+}
+
+.doc-icon {
+    width: 100%;
+    height: 180px;
+    background: #f8f9fa;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #6c5ce7;
+    font-size: 48px;
+}
+
+.doc-info {
+    padding: 20px;
+}
+
+.doc-name {
+    font-weight: 600;
+    margin: 0 0 8px 0;
+    color: #2d3436;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.doc-meta {
+    display: flex;
+    justify-content: space-between;
+    color: #95a5a6;
+    font-size: 0.85rem;
+}
+
+.doc-actions-btns {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px solid #f1f2f6;
+}
+
+.doc-actions-btns button {
+    flex: 1;
+    padding: 8px 12px;
+    border: none;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+}
+
+.doc-actions-btns button:hover {
+    transform: translateY(-1px);
+}
+
+.btn-download {
+    background: #00b894;
+    color: white;
+}
+
+.btn-rename {
+    background: #fdcb6e;
+    color: #2d3436;
+}
+
+.btn-delete {
+    background: #ff7675;
+    color: white;
+}
+
+/* EMPTY STATE */
+.empty-msg {
+    text-align: center;
+    padding: 60px 20px;
+    color: #7f8c8d;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.empty-msg i {
+    font-size: 48px;
+    color: #b2bec3;
+    margin-bottom: 15px;
+    display: block;
+}
+
+.empty-msg h3 {
+    color: #2d3436;
+    margin-top: 0;
+}
+
+/* BREADCRUMB */
+.breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    font-size: 0.9rem;
+}
+
+.breadcrumb a {
+    color: #6c5ce7;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.breadcrumb a:hover {
+    color: #5549e6;
+    text-decoration: underline;
+}
+
+.separator {
+    color: #b2bec3;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .doc-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .action-form {
+        flex-direction: column;
+    }
+    
+    .doc-list {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* MODAL */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 500px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #f1f2f6;
+}
+
+.modal-header h2 {
+    margin: 0;
+    color: #2d3436;
+}
+
+.close-modal {
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    color: #b2bec3;
+    transition: color 0.2s;
+}
+
+.close-modal:hover {
+    color: #ff7675;
+}
+
+.modal-body input[type="text"] {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 15px;
+    margin-bottom: 20px;
+}
+
+.modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid #f1f2f6;
+}
+
+.btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.2s;
+}
+
+.btn-primary {
+    background: #6c5ce7;
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #5549e6;
+}
+
+.btn-secondary {
+    background: #dfe6e9;
+    color: #2d3436;
+}
+
+.btn-secondary:hover {
+    background: #b2bec3;
+}
+
+/* FLASH MESSAGES */
+.flash {
+    padding: 15px 20px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    color: white;
+    font-weight: 500;
+    animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateY(-20px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.flash.success {
+    background-color: #00b894;
+}
+
+.flash.error {
+    background-color: #ff7675;
+}
+
+/* Styles pour la page de documents */
+#doc-list-main {
+    margin-top: 20px;
+}
+
+.doc-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    background: white;
+    margin-bottom: 15px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+.doc-info {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.doc-label {
+    font-weight: 700;
+    font-size: 1.15em;
+    color: #2c3e50;
+}
+
+.doc-meta {
+    font-size: 0.9em;
+    color: #7f8c8d;
+}
+
+.doc-btns {
+    display: flex;
+    gap: 10px;
+}
+
+.empty-msg {
+    text-align: center;
+    padding: 40px;
+    color: #7f8c8d;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+/* Styles pour les boutons */
+.btn-doc.purple {
+    background-color: #6c5ce7;
+    color: white;
+}
+
+.btn-doc.red {
+    background-color: #ff7675;
+    color: white;
+}
+
+.btn-doc:hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
+}
+
+/* Styles pour le formulaire d'upload */
+#uploadForm {
+    width: 100%;
+}
+
+/* Styles responsifs */
+@media (max-width: 600px) {
+    .content-area {
+        padding: 15px;
+    }
+
+    .doc-actions {
+        flex-direction: column;
+        padding: 15px;
+    }
+
+    .action-form {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .action-form input, .btn-doc {
+        width: 100%;
+        height: 55px;
+        font-size: 16px;
+    }
+
+    .doc-actions div[style*="width: 1px"] {
+        width: 100% !important;
+        height: 1px !important;
+        margin: 10px 0 !important;
+    }
+
+    .doc-card {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 20px;
+        gap: 20px;
+    }
+
+    .doc-info {
+        text-align: center;
+        border-bottom: 1px solid #f0f0f0;
+        padding-bottom: 15px;
+    }
+
+    .doc-btns {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .doc-btns a, .doc-btns button {
+        width: 100% !important;
+    }
+}
+
+/* Styles pour le body */
 html, body {
     height: 100%;
     margin: 0;
