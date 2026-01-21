@@ -267,6 +267,47 @@
     </main>
 
     <script>
+        // Vérifier si une aide est déjà sélectionnée au chargement de la page
+        document.addEventListener('DOMContentLoaded', function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const action = urlParams.get('action');
+            const aideId = urlParams.get('id');
+            
+            if (action === 'view' && aideId) {
+                // Trouver l'aide correspondante dans la liste
+                <?php if (isset($mesAides) && !empty($mesAides)): ?>
+                    <?php foreach ($mesAides as $aide): ?>
+                        <?php 
+                            $statut = $aide['statut'];
+                            $isRenouvellement = false;
+                            if (isset($aide['rappel_info']) && $aide['rappel_info']) {
+                                $today = date('Y-m-d');
+                                if ($today >= $aide['rappel_info']['date_rappel']) {
+                                    $isRenouvellement = true;
+                                }
+                            }
+                            $descJS = addslashes($aide['description'] ?? "Pas de description.");
+                            $lienJS = addslashes($aide['lien'] ?? ""); 
+                            $docsJS = addslashes($aide['document_requis'] ?? "");
+                            $fichiersJSON = htmlspecialchars(json_encode($aide['fichiers']), ENT_QUOTES, 'UTF-8');
+                        ?>
+                        if (<?php echo $aide['aide_id']; ?> == <?php echo isset($aideSelectionnee) ? $aideSelectionnee['aide_id'] : 'null'; ?>) {
+                            voirDetails(
+                                <?php echo $aide['aide_id']; ?>, 
+                                '<?php echo addslashes($aide['nom']); ?>', 
+                                '<?php echo $statut; ?>', 
+                                <?php echo $isRenouvellement ? 'true' : 'false'; ?>, 
+                                '<?php echo $descJS; ?>', 
+                                '<?php echo $lienJS; ?>', 
+                                '<?php echo $fichiersJSON; ?>', 
+                                '<?php echo $docsJS; ?>'
+                            );
+                        }
+                    <?php endforeach; ?>
+                <?php endif; ?>
+            }
+        });
+
         function voirDetails(id, nom, statutDB, isRenouvellement, description, lien, fichiersJSON, docsString) {
             document.getElementById('section-liste').style.display = 'none';
             document.getElementById('section-detail').style.display = 'block';
