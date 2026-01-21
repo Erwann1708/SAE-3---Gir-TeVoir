@@ -46,6 +46,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             // Authentification réussie
             $_SESSION['user_id'] = $user->getId();
             $_SESSION['user_nom'] = $user->getNom();
+            $_SESSION['user_prenom'] = $user->getPrenom();
 
             // Gestion du cookie "Se rappeler"
             if ($seRappeler) {
