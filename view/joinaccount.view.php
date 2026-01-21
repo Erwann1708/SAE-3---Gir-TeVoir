@@ -37,7 +37,7 @@
       </div>
       <div class="input-group">
         <span class="icon">👥</span>
-        <input type="text" name="code_invitation" placeholder="Code d'invitation (reçu dans le mail d'invitation)" required value="<?= isset($saisie['code_invitation']) && $saisie['code_invitation'] !== '' ? htmlspecialchars($saisie['code_invitation']) : htmlspecialchars($_GET['code'] ?? '') ?>">
+        <input type="text" name="code_invitation" placeholder="Code d'invitation (reçu dans le mail)" required value="<?= isset($saisie['code_invitation']) && $saisie['code_invitation'] !== '' ? htmlspecialchars($saisie['code_invitation']) : htmlspecialchars($_GET['code'] ?? '') ?>">
       </div>
       <div class="input-group">
         <span class="icon">🔒</span>
