@@ -29,10 +29,36 @@ try {
     }
 
     $idFamille = $famille['famille_id'];
-    
     $uploadDir = __DIR__ . "/../view/uploads/$idFamille/";
+
     if (!file_exists($uploadDir)) {
         mkdir($uploadDir, 0777, true);
+    }
+
+    // --- BLOC VISUALISATION DE FICHIER ---
+    if (isset($_GET['voir_fichier'])) {
+        $id = (int) $_GET['voir_fichier'];
+        $stmt = $dal->prepare("SELECT nom FROM fichier WHERE fichier_id = ?");
+        $stmt->execute([$id]);
+        $f = $stmt->fetch(PDO::FETCH_ASSOC);
+
+        if ($f) {
+            $chemin = $uploadDir . $f['nom'];
+            if (file_exists($chemin)) {
+                // Nettoyage de tout buffer pour éviter la corruption du fichier
+                if (ob_get_length()) ob_end_clean();
+
+                $mimeType = mime_content_type($chemin);
+                header("Content-Type: $mimeType");
+                header('Content-Disposition: inline; filename="' . basename($f['nom']) . '"');
+                header("Content-Length: " . filesize($chemin));
+                readfile($chemin);
+                exit;
+            } else {
+                die("Le fichier n'existe pas sur le serveur.");
+            }
+        }
+        die("Fichier introuvable.");
     }
 
     $parent_id = isset($_GET['dossier_id']) ? intval($_GET['dossier_id']) : 0;
@@ -90,9 +116,6 @@ try {
             $_SESSION['feedback'] = ["Fichier trop volumineux (max 10Mo)", "error"];
         } else {
             $nomStocke = uniqid() . '_' . $nomOriginal;
-            $parentIdValue = ($parent_id === 0) ? null : $parent_id;
-            
-            // Insertion en base via le DAO
             if ($dao->saveFichierInDossier($nomStocke, $parent_id, $idFamille, $idUtilisateur)) {
                 if (move_uploaded_file($_FILES['fichier_upload']['tmp_name'], $uploadDir . $nomStocke)) {
                     $_SESSION['feedback'] = ["Fichier téléversé avec succès", "success"];
