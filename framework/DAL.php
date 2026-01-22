@@ -10,8 +10,8 @@ class DAL {
     // Constructeur privé pour le pattern singleton
     //Configuration de la connexion à la base de données PostgreSQL
     private function __construct() {
-        $host = 'db';
-        $port = '5432';
+        $host = getenv('DB_HOST');
+        $port = getenv('DB_PORT');
         $dbName = getenv('DB_NAME');
         $user = getenv('DB_USER');
         $password = getenv('DB_PASS');
