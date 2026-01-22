@@ -1,7 +1,7 @@
 <?php
+
 session_start();
-error_reporting(E_ALL & ~E_DEPRECATED);
-ini_set('display_errors', 1);
+
 
 require_once(__DIR__."/../framework/view.class.php");
 require_once(__DIR__."/../model/DocumentDAO.php");
@@ -13,6 +13,7 @@ try {
     $dao = new DocumentDAO();
     $dal = DAL::get();
     
+    // ---VÉRIFICATION DE LA CONNEXION ---
     if (!isset($_SESSION['user_id'])) {
         header("Location: /view/login.view.php");
         exit();
@@ -20,6 +21,7 @@ try {
 
     $idUtilisateur = $_SESSION['user_id'];
 
+    // Récupération de l'ID de la famille de l'utilisateur
     $stmt = $dal->prepare("SELECT famille_id FROM membre_famille WHERE utilisateur_id = ? LIMIT 1");
     $stmt->execute([$idUtilisateur]);
     $famille = $stmt->fetch(PDO::FETCH_ASSOC);
@@ -166,12 +168,14 @@ try {
         if ($d) { array_unshift($ariane, $d); $curr = $d['parent_id'] ?? 0; } else { $curr = 0; }
     }
 
+    // Récupération des informations utilisateur
     $stmtUser = $dal->prepare("SELECT nom, prenom, email FROM utilisateur WHERE utilisateur_id = ?");
     $stmtUser->execute([$idUtilisateur]);
     $u = $stmtUser->fetch();
     $proprioPage = new Utilisateur($u['nom'], $u['prenom'], $u['email'], '');
     $root = new Repertoire("Contenu", $proprioPage);
 
+    // Récupération des dossiers
     $sqlD = "SELECT d.dossier_id, d.nom AS dossier_nom, u.nom AS user_nom, u.prenom AS user_prenom, u.email 
              FROM dossier d 
              JOIN utilisateur u ON d.utilisateur_id = u.utilisateur_id 
@@ -186,6 +190,7 @@ try {
         $root->ajouter($r);
     }
 
+    // Récupération des fichiers
     $sqlF = "SELECT f.fichier_id, f.nom AS fichier_nom, u.nom AS user_nom, u.prenom AS user_prenom, u.email 
              FROM fichier f 
              JOIN utilisateur u ON f.utilisateur_id = u.utilisateur_id 
@@ -200,6 +205,7 @@ try {
         $root->ajouter($fi);
     }
 
+    //Assignation à la vue
     $view = new View();
     $view->elements = $root->getContenu();
     $view->parent_id = $parent_id;

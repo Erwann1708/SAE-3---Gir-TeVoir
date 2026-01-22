@@ -1,9 +1,21 @@
 <?php
 require_once(__DIR__ . '/../framework/DAL.php');
 
+/**
+ * La classe FichierDAO gère l'accès aux données pour les fichiers.
+ * Elle permet d'effectuer des requêtes SQL pour récupérer, insérer et lier 
+ * des documents stockés en base de données.
+ */
 class FichierDAO {
 
-    // Récupère les fichiers en passant par la table de liaison
+    /**
+     * Récupère la liste des fichiers associés à une aide.
+     * Effectue une jointure via la table de liaison 'documents_aides'.
+     * Retourne un tableau de résultats trié par date de création.
+     * @param int $familleId L'ID de la famille.
+     * @param int $aideId L'ID de l'aide.
+     * @return array Tableau des fichiers associés.
+     */
     public function getFichiersByAide(int $familleId, int $aideId): array {
         $sql = "SELECT f.fichier_id, f.nom, f.date_creation 
                 FROM fichier f
@@ -17,6 +29,11 @@ class FichierDAO {
         return $stmt->fetchAll();
     }
 
+    /**
+     * Récupère les détails complets d'un fichier par son ID.
+     * @param int $fichierId L'ID du fichier.
+     * @return array|null Détails du fichier ou null s'il n'existe pas.
+     */
     public function getFichierById(int $fichierId) {
         $sql = "SELECT nom, contenu FROM fichierAide WHERE fichier_id = :id";
         
@@ -26,7 +43,17 @@ class FichierDAO {
         return $stmt->fetch();
     }
 
-    // Ajoute le fichier ET crée le lien
+    /**
+     * Ajoute un nouveau fichier en base de données et crée les liens nécessaires.
+     * Cette méthode gère l'insertion du fichier, la liaison avec l'aide et
+     * la mise à jour du statut de suivi.
+     * @param int $familleId L'ID de la famille.
+     * @param int $userId L'ID de l'utilisateur.
+     * @param int $aideId L'ID de l'aide.
+     * @param string $nomFichier Le nom du fichier.
+     * @param string $contenuBase64 Le contenu du fichier encodé en base64.
+     * @return bool Succès ou échec de l'opération.
+     */
     public function ajouterFichier(int $familleId, int $userId, int $aideId, string $nomFichier, string $contenuBase64): bool {
         $dal = DAL::get();
         

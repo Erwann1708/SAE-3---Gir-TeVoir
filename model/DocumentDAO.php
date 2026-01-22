@@ -2,10 +2,20 @@
 
 require_once(__DIR__ . '/../framework/DAL.php');
 
-
+/**
+ * La classe DocumentDAO gère la persistance des documents et des dossiers.
+ * Elle permet d'agréger les éléments de l'arborescence (fichiers et répertoires)
+ * pour une famille donnée.
+ */
 class DocumentDAO {
 
 
+    /**
+     * Récupère l'ensemble des documents d'une famille.
+     * Fusionne les résultats des deux types d'éléments dans un seul tableau.
+     * @param int $familleId L'ID de la famille.
+     * @return array Tableau des documents (fichiers et dossiers).
+     */
     public function getDocumentsFamille(int $familleId): array {
 
         return array_merge(
@@ -18,7 +28,11 @@ class DocumentDAO {
 
     }
 
-
+    /**
+     * Récupère les dossiers d'une famille.
+     * @param int $familleId L'ID de la famille.
+     * @return array Tableau des dossiers.
+     */
     public function getDossiersParFamille(int $familleId): array {
 
         $dal = DAL::get();
@@ -31,7 +45,11 @@ class DocumentDAO {
 
     }
 
-
+    /**
+     * Récupère les fichiers d'une famille.
+     * @param int $familleId L'ID de la famille.
+     * @return array Tableau des fichiers.
+     */
     public function getFichiersParFamille(int $familleId): array {
 
         $dal = DAL::get();
@@ -44,6 +62,12 @@ class DocumentDAO {
 
     }
 
+    /**
+     * Crée un dossier simple pour une famille donnée.
+     * @param string $nom Nom du dossier.
+     * @param int $familleId L'ID de la famille.
+     * @return bool Succès ou échec de l'opération.
+     */
     public function creerDossierSimple(string $nom, int $familleId): bool {
     $dal = DAL::get();
     $sql = "INSERT INTO dossier (famille_id, nom) VALUES (:fid, :nom)";
@@ -54,6 +78,15 @@ class DocumentDAO {
 }
 
 
+    /**
+     * Enregistre un fichier dans un dossier spécifique.
+     * Si le dossierId est 0, le fichier est enregistré à la racine (dossier_id NULL).
+     * @param string $nom Nom du fichier.
+     * @param int $dossierId L'ID du dossier (0 pour la racine).
+     * @param int $familleId L'ID de la famille.
+     * @param int $utilisateurId L'ID de l'utilisateur.
+     * @return bool Succès ou échec de l'opération.
+     */
     public function saveFichierInDossier(string $nom, int $dossierId, int $familleId, int $utilisateurId): bool {
     $dal = DAL::get();
 
