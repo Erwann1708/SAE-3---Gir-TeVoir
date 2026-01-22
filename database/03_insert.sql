@@ -83,35 +83,70 @@ END $$;
 
 
 /* ==================================================================
-   3. TON UTILISATEUR SPÉCIFIQUE (Pour te connecter)
+   3. SCÉNARIO SPÉCIFIQUE : THÉO GARNIER (ID 1000)
    ================================================================== */
 
--- Famille et Budget
-INSERT INTO famille (famille_id, nom, code_invitation) VALUES (1000, 'Famille Garnier', 999999);
-INSERT INTO budget (budget_id, famille_id, montant) VALUES (1000, 1000, 5000.00);
-
--- Utilisateur
+-- --- CRÉATION DE L'UTILISATEUR PRINCIPAL (THÉO) ---
 INSERT INTO utilisateur (utilisateur_id, nom, prenom, email, mdp, datenaissance, est_actif) 
 VALUES (1000, 'Garnier', 'Théo', 'admin@test.com', '$2y$12$Pdb.yh.gOeG6Xp5fl1G6xuxDxK6B9OcvSLcVbWrhu.nZyOEp0caJ6', '1990-05-15', TRUE);
 
--- Membre
-INSERT INTO membre_famille (utilisateur_id, famille_id, role, droits) 
-VALUES (1000, 1000, 'ADMIN', TRUE);
-
--- Cookies
 INSERT INTO cookie (utilisateur_id, read_cgu, necessary, functional, performance, ads) 
-VALUES (1000, TRUE, TRUE, TRUE, FALSE, FALSE);
+VALUES (1000, TRUE, TRUE, TRUE, TRUE, TRUE);
 
--- Dépenses
+
+-- === FAMILLE 1 : "Famille Garnier" (Principale) ===
+INSERT INTO famille (famille_id, nom, code_invitation) VALUES (1000, 'Famille Garnier', 999999);
+INSERT INTO budget (budget_id, famille_id, montant) VALUES (1000, 1000, 4500.00);
+
+-- Théo est ADMIN de cette famille
+INSERT INTO membre_famille (utilisateur_id, famille_id, role, droits) VALUES (1000, 1000, 'ADMIN', TRUE);
+
+-- AJOUT DU MEMBRE "AIDÉ" (Mamie Garnier)
+INSERT INTO utilisateur (utilisateur_id, nom, prenom, email, mdp, datenaissance, est_actif) 
+VALUES (1001, 'Garnier', 'Mamie', 'mamie@test.com', '$2y$10$abcdef', '1942-03-12', TRUE);
+
+INSERT INTO membre_famille (utilisateur_id, famille_id, role, droits) 
+VALUES (1001, 1000, 'AIDE', FALSE); -- Role AIDE (Pas de droits admin)
+
+-- AJOUT D'UN AUTRE "AIDANT" (Sophie Garnier)
+INSERT INTO utilisateur (utilisateur_id, nom, prenom, email, mdp, datenaissance, est_actif) 
+VALUES (1002, 'Garnier', 'Sophie', 'sophie@test.com', '$2y$10$abcdef', '1992-07-22', TRUE);
+
+INSERT INTO membre_famille (utilisateur_id, famille_id, role, droits) 
+VALUES (1002, 1000, 'AIDANT', TRUE);
+
+-- Données Famille 1
 INSERT INTO depense (budget_id, utilisateur_id, categorie, nom, montant, date_dep) VALUES 
-(1000, 1000, 'COURSES', 'Supermarché', 124.50, CURRENT_DATE),
-(1000, 1000, 'LOYER', 'Loyer Janvier', 750.00, CURRENT_DATE - INTERVAL '10 days'),
-(1000, 1000, 'MEDICAMENTS', 'Pharmacie', 45.20, CURRENT_DATE - INTERVAL '5 days');
+(1000, 1000, 'LOYER', 'Loyer Mamie', 800.00, CURRENT_DATE - INTERVAL '2 days'),
+(1000, 1002, 'COURSES', 'Courses Sophie', 150.50, CURRENT_DATE - INTERVAL '5 days'),
+(1000, 1000, 'MATERIEL_MEDICAL', 'Location lit médical', 45.00, CURRENT_DATE - INTERVAL '10 days');
 
--- Aide
 INSERT INTO aide (aide_id, budget_id, nom, description, lien, document_requis, montant) 
-VALUES (1000, 1000, 'APA', 'Allocation Personnalisée', 'https://service-public.fr', 'CNI, RIB', 450.00);
+VALUES (1000, 1000, 'APA', 'Allocation Autonomie', 'http://service-public.fr', 'CNI, RIB', 700.00);
 
--- Suivi
 INSERT INTO suivi_aide (aide_id, famille_id, statut, fichier_ajoute) 
-VALUES (1000, 1000, 'EN_ATTENTE', FALSE);
+VALUES (1000, 1000, 'RECU', TRUE);
+
+
+-- === FAMILLE 2 : "Maison de Vacances" (Secondaire) ===
+INSERT INTO famille (famille_id, nom, code_invitation) VALUES (1001, 'Maison Vacances', 888888);
+INSERT INTO budget (budget_id, famille_id, montant) VALUES (1001, 1001, 1200.00);
+
+-- Théo est AUSSI membre de cette famille (ADMIN aussi)
+INSERT INTO membre_famille (utilisateur_id, famille_id, role, droits) VALUES (1000, 1001, 'ADMIN', TRUE);
+
+-- Ajout d'un cousin dans cette famille
+INSERT INTO utilisateur (utilisateur_id, nom, prenom, email, mdp, datenaissance, est_actif) 
+VALUES (1003, 'Garnier', 'Cousin Paul', 'paul.cousin@test.com', '$2y$10$abcdef', '1988-11-01', TRUE);
+
+INSERT INTO membre_famille (utilisateur_id, famille_id, role, droits) VALUES (1003, 1001, 'AIDANT', TRUE);
+
+-- Données Famille 2
+INSERT INTO depense (budget_id, utilisateur_id, categorie, nom, montant, date_dep) VALUES 
+(1001, 1000, 'DIVERS', 'Travaux peinture', 300.00, CURRENT_DATE - INTERVAL '15 days');
+
+INSERT INTO aide (aide_id, budget_id, nom, description, lien, document_requis, montant) 
+VALUES (1001, 1001, 'Ma Prime Adapt', 'Rénovation', 'http://maprimeadapt.fr', 'Devis', 2000.00);
+
+INSERT INTO suivi_aide (aide_id, famille_id, statut, fichier_ajoute) 
+VALUES (1001, 1001, 'A_DEMANDER', FALSE);
