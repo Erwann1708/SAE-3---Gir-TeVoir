@@ -1,5 +1,7 @@
 <?php
+//$debut_script = microtime(true); // Pour le test de perf
 
+//ini_set('display_errors', 1);
 session_start();
 
 require_once(__DIR__ . '/../framework/view.class.php');

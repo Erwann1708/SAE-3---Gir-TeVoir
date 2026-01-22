@@ -1,5 +1,7 @@
 <?php
 // controler/simulator.ctrl.php
+//$debut_script = microtime(true); // Pour le test de perf
+
 
 //Toujours démarrer la session en premier pour récupérer l'utilisateur connecté
 session_start();

@@ -1,4 +1,6 @@
 <?php
+//$debut_script = microtime(true); // Pour le test de perf
+
 // On démarre la session si ce n'est pas déjà fait
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
