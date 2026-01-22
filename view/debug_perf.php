@@ -103,4 +103,5 @@
         
         return response;
     };
+    // C'est dans result,simulator,question et aides
 </script>
